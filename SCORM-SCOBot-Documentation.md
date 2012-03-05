@@ -96,14 +96,18 @@ Default Behavior triggered on 'load' event of Browser Window.  This will begin t
 
 ### Set Totals
 This is required if you are using Interactions and or Objectives.  The internal Progress of the SCO will be calculated so it can set cmi.score.scaled, raw, min and max.  As well as cmi.progress_measure, completion_status, and success_status.  If the total number of Objectives is not supplied it will result in a console error/warning.
+
 ```javascript
-SB.setTotals({
-	totalInteractions: '0',
-	totalObjectives: '0',
-	scoreMin: '0',
-	scoreMax: '0'
-});
-``` 
+var scorm = new SCORM_API({
+ 	debug: true,               // true or false
+	time_type: "GMT",          // UTC, GMT or ""
+ 	exit_type: 'suspend',      // suspend or finish
+ 	success_status: 'unknown'  // passed, failed, unknown
+    }),
+    SB    = new SCOBot({
+ 	interaction_mode: 'state'  // state or journaled
+    });
+```
 
 ### Mode (normal, browse, review)
 ```javascript
