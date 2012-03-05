@@ -214,7 +214,26 @@ SB.setInteraction({
 #### Choice
 
 ```javascript
-// TODO
+SB.setInteraction({
+	id: '2',                                     // {String}
+	type: 'choice',                              // {String}
+	objectives: [                                // {Array}
+		{                                        // {Object}
+			id: '2_1'                            // {String}
+		}
+	],
+	timestamp: startTime,                        // {Object} date start
+	correct_responses: [                         // {Array}
+		{                                        // {Object}
+			pattern: ["a","b"]                   // {Array}
+		}
+	],
+	weighting: '1',                              // {String}
+	learner_response: ["a","c"],                 // {Array}
+	result: 'incorrect',                         // {String} correct, incorrect, neutral
+	latency: endTime,                            // {Object} date end
+	description: 'Which choices would you pick?' // {String} question commonly
+});
 ``` 
 
 #### Matching
