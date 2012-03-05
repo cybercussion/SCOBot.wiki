@@ -297,7 +297,34 @@ SB.setInteraction({
 #### Fill In
 
 ```javascript
-// TODO
+SB.setInteraction({
+	id: '3',                                     // {String}
+	type: 'fill-in',                             // {String}
+	objectives: [                                // {Array}
+		{                                        // {Object}
+		   id: '3_1'                                 // {String}
+		}
+	],
+	timestamp: startTime,                          // {Object} date start
+	correct_responses: [                           // {Array}
+		{                                          // {Object}
+		   pattern: {                                  // {Object}
+			   case_matters: true,                     // {Boolean} (optional)
+			   order_matters: true,                    // {Boolean} (optional)
+			   lang: 'en',                             // {String} 2 or 3 letter lang code (optional)
+			   words: ["car","automobile"]             // {Array} of {String}s
+			}
+		}
+	],
+	weighting: '1',                                // {String}
+	learner_response: {                            // {Object}
+		lang: 'en',                                // {String} 2 or 3 letter lang code
+		words:["car","automobile"]                 // {Array} of {String}s
+	},
+	result: 'correct',                             // {String} correct, incorrect, neutral
+	latency: endTime,                              // {Object} date end
+	description: 'Which choices would you pick?'   // {String} question commonly
+});
 ``` 
 
 #### Long Fill In
