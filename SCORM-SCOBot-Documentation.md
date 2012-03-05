@@ -135,12 +135,22 @@ SB.setBookmark('value');  // {String} up to 1000 chars
 This will return a Bookmark you previously set.  Check your mode to see if you need to do it.
 
 ```javascript
-SB.getBookmark();
+SB.getBookmark();  // Returns {String}
 ``` 
 
 ### Set Suspend Data By Page ID
+You can store a native data object per page.  This can be as simple as some name/value pairs, or as rich as objects, arrays etc ...  All data is stored to an Suspend Data Object then via JSON is encoded to a string when exiting the SCO automatically.  Data is either added or updated based on the Page ID.
+
+```javascript
+SB.setSuspendDataByPageID(id, title, data);  // id: {String} Page ID, title: {String} "Presentation", data: {Object}
+``` 
 
 ### Get Suspend Data By Page ID
+This method will return only the data object back based on the Page ID.
+
+```javascript
+SB.getSuspendDataByPageID(id);  // returns {Object} or 'false'
+``` 
 
 ### Set Interaction
 
