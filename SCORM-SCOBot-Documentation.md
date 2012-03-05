@@ -175,6 +175,11 @@ SB.setObjective({
 ``` 
 
 ### Get Objective
+This will return the above formatted object back to you by ID.
+
+```javascript
+SB.getObjective('id'); // id {String}
+```
 
 ### Set Interaction
 
