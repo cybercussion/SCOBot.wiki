@@ -175,10 +175,11 @@ SB.setObjective({
 ``` 
 
 ### Get Objective
-This will return the above formatted object back to you by ID.  It will return 'false' if its unable to locate an Objective you've requested.
+You can store a native data object per page.  This can be as simple as some name/value pairs, or as rich as objects, arrays etc ...  All data is stored to an Suspend Data Object then via JSON is encoded to a string when exiting the SCO automatically.  Data is either added or updated based on the Page ID.
 
-// Cursed Wiki formatting .. fix this later.
-SB.getObjective('id'); // id {String} returns {Object} or 'false'
+```javascript
+SB.setSuspendDataByPageID(id, title, data);  // id: {String} Page ID, title: {String} "Presentation", data: {Object}
+``` 
 
 
 ### Set Interaction
