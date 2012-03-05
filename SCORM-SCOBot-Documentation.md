@@ -175,10 +175,10 @@ SB.setObjective({
 ``` 
 
 ### Get Objective
-You can store a native data object per page.  This can be as simple as some name/value pairs, or as rich as objects, arrays etc ...  All data is stored to an Suspend Data Object then via JSON is encoded to a string when exiting the SCO automatically.  Data is either added or updated based on the Page ID.
+This will return your objective if it exists.  It will reconstruct the object your originally passed above or respond 'false' letting you know that the objective doesn't exist.
 
 ```javascript
-SB.setSuspendDataByPageID(id, title, data);  // id: {String} Page ID, title: {String} "Presentation", data: {Object}
+SB.getObjective('id');  // id: {String} returns {Object} or 'false'
 ``` 
 
 
