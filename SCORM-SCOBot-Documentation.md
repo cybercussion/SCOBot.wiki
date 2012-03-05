@@ -94,6 +94,17 @@ SB.start();
 ``` 
 Default Behavior triggered on 'load' event of Browser Window.  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success, completion status and will turn the Launch Data into an internal object.
 
+### Set Totals
+This is required if you are using Interactions and or Objectives.  The internal Progress of the SCO will be calculated so it can set cmi.score.scaled, raw, min and max.  As well as cmi.progress_measure, completion_status, and success_status.  If the total number of Objectives is not supplied it will result in a console error/warning.
+```javascript
+SB.setTotals({
+	totalInteractions: '0',
+	totalObjectives: '0',
+	scoreMin: '0',
+	scoreMax: '0'
+});
+``` 
+
 ### Mode (normal, browse, review)
 ```javascript
 SB.getMode();
