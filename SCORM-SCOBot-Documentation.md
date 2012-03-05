@@ -14,21 +14,23 @@ Lastly, you can take along the 'js/scorm/Local_API_1484_11' if you choose.  This
 ### Implementation into your HTML
 These `<script>` tags can be added to your presentation layer to include them in your project(s).
 
-`<script type="text/javascript" src="js/scorm/Local_API_1484_11.js"></script>`
-`<script type="text/javascript" src="js/scorm/SCORM_API.js"></script>`
-`<script type="text/javascript" src="js/scorm/SCOBot.js"></script>`
+```html
+<script type="text/javascript" src="js/scorm/Local_API_1484_11.js"></script>
+<script type="text/javascript" src="js/scorm/SCORM_API.js"></script>
+<script type="text/javascript" src="js/scorm/SCOBot.js"></script>
+```
 
 ### Implementation into your HTML or JavaScript
 I've included the name space and some of the options you can pass into these when they are instantiated.
 
 ```javascript
-var scorm  = new SCORM_API({
+var scorm = new SCORM_API({
  	debug: true,               // true or false
 	time_type: "GMT",          // UTC, GMT or ""
  	exit_type: 'suspend',      // suspend or finish
  	success_status: 'unknown'  // passed, failed, unknown
     }),
-    SB     = new SCOBot({
+    SB    = new SCOBot({
  	interaction_mode: 'state'  // state or journaled
     });
 ```
