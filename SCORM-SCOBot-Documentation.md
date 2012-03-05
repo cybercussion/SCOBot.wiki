@@ -42,3 +42,10 @@ The above could be within `<script>` tags in your HTML, or put into a javascript
 3. exit_type: default is 'suspend'.  You can set this to 'finish' to essentially complete the SCO on exit.
 4. time_type: default is 'GMT'.  You can set this to 'UTC' or empty ''.  This will adjust the time format used by Interaction timestamps.
 5. use_standalone : default is true.  If you set this to false, it won't use the Local_API_1484_11 (LMS mimic)
+
+#### SCOBot Options
+1. interaction_mode : default is 'state'.  Can switch to 'journaled' for interaction history.  Verify your LMS or target LMS can support this.
+2. launch_data_type : default is 'querystring'.  I let you also specify json, however the specification doesn't mention allowing it.
+3. scorm_edition : default is '3rd'.  You could set this to 4th.  This is mostly a 'just in case' as far as specification support switching.
+4. completion_threshold : default is 0.  You could set this to a range between 0 and 1 that you want to default to.  This will be overridden by a value coming from the LMS however (if one is available).
+5. scaled_passing_score : default is 0.7.  You could set this to a range between 0 and 1 that you want to default to.  This will determine the students 'passed' or 'failed' success_status based on calculating the cmi.score.scaled value (lesser or greater than).
