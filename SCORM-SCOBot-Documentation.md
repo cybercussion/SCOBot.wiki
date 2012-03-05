@@ -387,7 +387,35 @@ SB.setInteraction({
 #### LikeRT (Survey)
 
 ```javascript
-// TODO
+SB.setInteraction({
+	id: '9',                                       // {String}
+	type: 'likert',                                // {String}
+	objectives: [                                  // {Array}
+		{                                          // {Object}
+			id: '9_1'                              // {String}
+		}
+	],
+	timestamp: startTime,                          // {Object} date start
+	correct_responses: [
+		{                                          // {Object}
+			pattern: "strongly_agree"              // {String}
+		},
+		{                                          // {Object}
+			pattern: "agree"                       // {String}
+		},
+		{                                          // {Object}
+			pattern: "disagree"                    // {String}
+		},
+		{                                          // {Object}
+			pattern: "strongly_disagree"           // {String}
+		}
+	],
+	weighting: '1',                                // {String}
+	learner_response: "strongly_agree",            // {String} a unique identifier for the group
+	result: 'correct',                             // {String} correct, incorrect, neutral
+	latency: endTime,                              // {Object} date end (optional)
+	description: "Do you like to answer surveys?"  // {String} question commonly
+});
 ``` 
 
 #### Other
