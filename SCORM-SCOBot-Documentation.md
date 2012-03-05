@@ -54,6 +54,7 @@ The above could be within `<script>` tags in your HTML, or put into a javascript
 
 ### Pre-Flight
 It's very important you make considerations about features and support you're going to look into deploying your content on a Learning Management Server.  Not every LMS is created equal, so you'll want to get a base pulse on what SCORM version they support, as this will either narrow or expand the scope of what you'll be able to do.  The differences in SCORM 1.2 and 2004 are highly notable, and there are subtle differences in some of the namespaces available.
+
 1. What SCORM version does your target LMS Support?
 2. If you're using Interactions, do you want them Journaled, or updated (state)?  Interactions and Objectives within the specification allow us to record several interaction types, latency, correct response patterns, responses and result.  Great for quiz's, tests among others.
 3. Puzzled about whats supported?  Take the QUnit (html) files and reference them in a imsmanifest.xml.  Upload them to your LMS and see if any tests fail.  That will give you an idea what your in store for with your production content.  LMS's should adhere to the standard, don't let them water down your content or make it less portable.
