@@ -302,17 +302,17 @@ SB.setInteraction({
 	type: 'fill-in',                             // {String}
 	objectives: [                                // {Array}
 		{                                        // {Object}
-		   id: '3_1'                                 // {String}
+		   id: '3_1'                             // {String}
 		}
 	],
 	timestamp: startTime,                          // {Object} date start
 	correct_responses: [                           // {Array}
 		{                                          // {Object}
 		   pattern: {                                  // {Object}
-			   case_matters: true,                     // {Boolean} (optional)
-			   order_matters: true,                    // {Boolean} (optional)
-			   lang: 'en',                             // {String} 2 or 3 letter lang code (optional)
-			   words: ["car","automobile"]             // {Array} of {String}s
+			   case_matters: true,                 // {Boolean} (optional)
+			   order_matters: true,                // {Boolean} (optional)
+			   lang: 'en',                         // {String} 2 or 3 letter lang code (optional)
+			   words: ["car","automobile"]         // {Array} of {String}s
 			}
 		}
 	],
