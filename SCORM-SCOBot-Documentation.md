@@ -242,24 +242,24 @@ SB.setInteraction({
 SB.setInteraction({
 	id: '6',                                                // {String}
 	type: 'matching',                                       // {String}
-	objectives: [                                               // {Array}
-		{                                                       // {Object}
-			id: '6_1'                                       // {String}
+	objectives: [                                           // {Array}
+		{                                                   // {Object}
+			id: '6_1'                                   // {String}
 		}
 	],
 	timestamp: startTime,                                   // {Object} date start
 	correct_responses: [                                    // {Array}
-		{                                               // {Object}
-			pattern: [                                  // {Array}
-				["tile_1", "target_2"],                 // {Array} of {String}s
+		{                                                   // {Object}
+			pattern: [                                      // {Array}
+				["tile_1", "target_2"],                     // {Array} of {String}s
 				["tile_2", "target_1"],
 				["tile_3", "target_3"]
 			]
 		}
 	],
 	weighting: '1',                                         // {String}
-	learner_response: [                                         // {Array}
-				["tile_1", "target_2"],                 // {Array} of {String}s
+	learner_response: [                                     // {Array}
+				["tile_1", "target_2"],             // {Array} of {String}s
 				["tile_2", "target_1"],
 				["tile_3", "target_3"]
 			],
