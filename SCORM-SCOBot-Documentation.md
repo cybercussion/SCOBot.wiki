@@ -67,5 +67,6 @@ This can often be confusing.  I've opted to describe this the following way, but
 
 ## API Support
 ```javascript
-SB.start();``` 
-(Default Behavior triggered on 'load' event of Browser Window)
+SB.start();
+``` 
+(Default Behavior triggered on 'load' event of Browser Window).  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success and completion status.
