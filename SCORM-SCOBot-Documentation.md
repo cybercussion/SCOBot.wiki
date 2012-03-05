@@ -193,14 +193,14 @@ SB.setInteraction({
 	id: '1',                             // {String}
 	type: 'true-false',                  // {String}
 	objectives: [                        // {Array}
-		{                            // {Object}
-			id: '1_1'            // {String}
+		{                                // {Object}
+			id: '1_1'                    // {String}
 		}
 	],
 	timestamp: startTime,                // {Object} date start
 	correct_responses: [                 // {Array}
-		{                            // {Object}
-			pattern: 'true'      // {String} true or false
+		{                                // {Object}
+			pattern: 'true'              // {String} true or false
 		}
 	],
 	weighting: '1',                      // {String}
