@@ -421,7 +421,34 @@ SB.setInteraction({
 #### Other
 
 ```javascript
-// TODO
+SB.setInteraction({
+	id: '10',                                             // {String}
+	type: 'other',                                        // {String}
+	objectives: [                                         // {Array}
+		{                                                 // {Object}
+			id: '10_1'                                    // {String}
+		}
+	],
+	timestamp: startTime,                                 // {Object} date start
+	correct_responses: [
+		{                                                 // {Object}
+			pattern: "Anything we want."                  // {String}
+		},
+		{
+			pattern: "Almost anything."                   // {String}
+		},
+		{
+			pattern: "Everything."                        // {String}
+		},
+		{
+			pattern: "A ton of stuff!"                    // {String}
+		}
+	],		weighting: '1',                       // {String}
+	learner_response: "Anything we want.",                // {String}
+	result: 'correct',                                    // {String} correct, incorrect, neutral
+	latency: endTime,                                     // {Object} date end (optional)
+	description: "What is the 'other' interaction type?"  // {String} question commonly
+});
 ``` 
 
 ### Get Interaction
