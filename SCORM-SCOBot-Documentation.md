@@ -272,7 +272,26 @@ SB.setInteraction({
 #### Sequencing
 
 ```javascript
-// TODO
+SB.setInteraction({
+	id: '5',                                    // {String}
+	type: 'sequencing',                         // {String}
+	objectives: [                               // {Array}
+		{                                       // {Object}
+			id: '5_1'                           // {String}
+		}
+	],
+	timestamp: startTime,                       // {Object} date start
+	correct_responses: [                        // {Array}
+		{                                       // {Object}
+			pattern: ["c","b","a"]              // {Array}
+		}
+	],
+	weighting: '1',                             // {String}
+	learner_response: ["a","c","b"],            // {Array}
+	result: 'incorrect',                        // {String} correct, incorrect, neutral
+	latency: endTime,                           // {Object} date end (optional)
+	description: 'Place these options in order' // {String}
+});
 ``` 
 
 #### Fill In
