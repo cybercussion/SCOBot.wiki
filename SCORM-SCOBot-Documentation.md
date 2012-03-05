@@ -367,13 +367,13 @@ SB.setInteraction({
 	type: 'numeric',                                    // {String}
 	objectives: [                                       // {Array}
 		{                                               // {Object}
-			id: '8_1'                               // {String}
+			id: '8_1'                                   // {String}
 		}
 	],
 	timestamp: startTime,                               // {Object} date start
 	correct_responses:  [                               // {Array}
 		{                                               // {Object}
-			pattern: "10.5"                         // {String}
+			pattern: "10.5"                             // {String}
 		}
 	],
 	weighting: '1',                                     // {String}
