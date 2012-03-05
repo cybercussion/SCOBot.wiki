@@ -152,7 +152,7 @@ This method will return only the data object back based on the Page ID.
 SB.getSuspendDataByPageID(id);  // returns {Object} or 'false'
 ``` 
 ### Set Objective
-If you are doing assessments, quiz's or have trackable interactions you'll be setting some defined by SCORM 2004.  These can be linked to Interactions covered later.  You'll be responsible for constructing the objective either based on hand coded or authored values.  
+If you are doing assessments, quiz's or have trackable interactions you'll be setting some defined by SCORM 2004.  These can be linked to Interactions covered later.  You'll be responsible for constructing the objective either based on hand coded or authored values.  You may be confused by what some of these are.  Thats totally understandable.  The objective's scaled score is the result of doing math score (raw - min) / (max - min).  The success status, is normally calculated by checking to see if the score.scaled, is greater than the default scaled_passing_score.  There may be a case where scaled passing score isn't provided so you have to default to something.  But thats how 'passed' or 'failed' is figured out.  Progress Measure at this level would typically be the amount completed divided by the total.  Lastly Completion Status, would be the act of checking to see if progress measure exceeds the completion threshold either defaulted at the highest level, or if you've made a overriding value available at this low level (not supported by SCORM directly).
 
 ```javascript
 SB.setObjective({
