@@ -106,4 +106,26 @@ SB.getEntry();
 ``` 
 Some LMS's may not support this and just return an empty string.  Because of this, I coded SCOBot to determine if it got suspend data to put it in a locally set 'resume' mode so its more reliable.  This can stop you from doing a number of things you'd do if you've already done them previously in another session.
 
-Cont'd ....
+### Set Bookmark
+
+### Get Bookmark
+
+### Set Suspend Data By Page ID
+
+### Get Suspend Data By Page ID
+
+### Set Interaction
+
+### Get Interaction
+
+### Set Objective
+
+### Get Objective
+
+### Commit
+
+### Suspend
+
+### Finish
+
+### Timeout
