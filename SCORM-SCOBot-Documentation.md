@@ -244,7 +244,7 @@ SB.setInteraction({
 	type: 'matching',                                       // {String}
 	objectives: [                                           // {Array}
 		{                                                   // {Object}
-			id: '6_1'                               // {String}
+			id: '6_1'                                       // {String}
 		}
 	],
 	timestamp: startTime,                                   // {Object} date start
@@ -259,7 +259,7 @@ SB.setInteraction({
 	],
 	weighting: '1',                                         // {String}
 	learner_response: [                                     // {Array}
-				["tile_1", "target_2"],                 // {Array} of {String}s
+				["tile_1", "target_2"],                     // {Array} of {String}s
 				["tile_2", "target_1"],
 				["tile_3", "target_3"]
 			],
