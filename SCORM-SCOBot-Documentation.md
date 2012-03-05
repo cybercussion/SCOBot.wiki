@@ -177,9 +177,9 @@ SB.setObjective({
 ### Get Objective
 This will return the above formatted object back to you by ID.  It will return 'false' if its unable to locate an Objective you've requested.
 
-```javascript
+// Cursed Wiki formatting .. fix this later.
 SB.getObjective('id'); // id {String} returns {Object} or 'false'
-```
+
 
 ### Set Interaction
 
