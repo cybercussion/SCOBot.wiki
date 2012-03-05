@@ -11,4 +11,4 @@ If you'd like the 'just add water' approach, I've written the 'js/scorm/SCOBot.j
 Lastly, you can take along the 'js/scorm/Local_API_1484_11' if you choose.  This will mimic the LMS so when you run this locally it will still 'talk' to what it thinks is the LMS.  It won't be able to store or persist any of your data between sessions, but it gives you a eye into how things are behaving in your content prior to deploying it.  Right now its not a full enforcement of the 2004 Specification, so you can break some rules, but it does a good job of tracing out the session's CMI object in the browser console as well as other messaging which aid in development.
 
 ## Getting Started
-These <script> tags can be added to your presentation layer to include them in your project(s).
+These `<script>` tags can be added to your presentation layer to include them in your project(s).
