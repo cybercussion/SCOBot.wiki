@@ -239,7 +239,34 @@ SB.setInteraction({
 #### Matching
 
 ```javascript
-// TODO
+SB.setInteraction({
+	id: '6',                                                // {String}
+	type: 'matching',                                       // {String}
+	objectives: [                                               // {Array}
+		{                                                       // {Object}
+			id: '6_1'                                       // {String}
+		}
+	],
+	timestamp: startTime,                                   // {Object} date start
+	correct_responses: [                                    // {Array}
+		{                                               // {Object}
+			pattern: [                                  // {Array}
+				["tile_1", "target_2"],                 // {Array} of {String}s
+				["tile_2", "target_1"],
+				["tile_3", "target_3"]
+			]
+		}
+	],
+	weighting: '1',                                         // {String}
+	learner_response: [                                         // {Array}
+				["tile_1", "target_2"],                 // {Array} of {String}s
+				["tile_2", "target_1"],
+				["tile_3", "target_3"]
+			],
+	result: 'correct',                                      // {String} correct, incorrect, neutral
+	latency: endTime,                                       // {Object} date end (optional)
+	description: "Place these steps in the matching order." // {String} question commonly
+});
 ``` 
 
 #### Sequencing
