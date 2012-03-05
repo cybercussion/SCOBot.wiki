@@ -36,7 +36,7 @@ var scorm = new SCORM_API({
 ```
 The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish, instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
 
-SCORM_API Options -
+#### SCORM_API Options
 1. debug : default is false.  If set to true, will trace messages in the browser console.
 2. throw_alerts : default is false.  This will throw JavaScript alert messages when errors are found.
 3. exit_type: default is 'suspend'.  You can set this to 'finish' to essentially complete the SCO on exit.
