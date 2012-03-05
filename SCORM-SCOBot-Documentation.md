@@ -241,6 +241,13 @@ Interactions (and there are a few types) can be recorded to show a timestamp, la
 ``` 
 
 ### Get Interaction
+The response of this will generate the object highlighted above.
+
+#### Other
+
+```javascript
+SB.getInteraction('id'); // id {String} returns {Object} or 'false'
+``` 
 
 ### Progress
 
