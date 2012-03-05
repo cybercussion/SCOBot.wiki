@@ -37,5 +37,6 @@ I've included the name space and some of the options you can pass into these whe
 
  	interaction_mode: 'state'  // state or journaled
 
-    });`
+    });
+
 a
