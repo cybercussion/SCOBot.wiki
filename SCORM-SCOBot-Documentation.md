@@ -21,7 +21,7 @@ These `<script>` tags can be added to your presentation layer to include them in
 ### Implementation into your HTML or JavaScript
 I've included the name space and some of the options you can pass into these when they are instantiated.
 
-`
+```javascript
 var scorm  = new SCORM_API({
  	debug: true,               // true or false
 	time_type: "GMT",          // UTC, GMT or ""
@@ -31,5 +31,5 @@ var scorm  = new SCORM_API({
     SB     = new SCOBot({
  	interaction_mode: 'state'  // state or journaled
     });
-`
+```
 a
