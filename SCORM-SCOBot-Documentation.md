@@ -22,18 +22,12 @@ These `<script>` tags can be added to your presentation layer to include them in
 I've included the name space and some of the options you can pass into these when they are instantiated.
 
 `
-var scorm  = new SCORM_API({
-
- 	debug: true,               // true or false
-
-	time_type: "GMT",          // UTC, GMT or ""
-
- 	exit_type: 'suspend',      // suspend or finish
-
- 	success_status: 'unknown'  // passed, failed, unknown
-
-    }),
-
+var scorm  = new SCORM_API({\n
+ 	debug: true,               // true or false\n
+	time_type: "GMT",          // UTC, GMT or ""\n
+ 	exit_type: 'suspend',      // suspend or finish\n
+ 	success_status: 'unknown'  // passed, failed, unknown\n
+    }),\n
     SB     = new SCOBot({
  	interaction_mode: 'state'  // state or journaled
     });
