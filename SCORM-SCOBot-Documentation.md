@@ -152,6 +152,23 @@ This method will return only the data object back based on the Page ID.
 SB.getSuspendDataByPageID(id);  // returns {Object} or 'false'
 ``` 
 ### Set Objective
+If you are doing assessments, quiz's or have trackable interactions you'll be setting some defined by SCORM 2004.  These can be linked to Interactions covered later.  You'll be responsible for constructing the objective either based on hand coded or authored values.  
+
+```javascript
+SB.setObjective({
+   id: '1_1',                                             // {String}
+   score: {                                               // {Object}
+	   scaled: '0',                                   // {String}
+	   raw: '0',                                      // {String}
+	   min: '0',                                      // {String}
+	   max: '1'                                       // {String}
+   },
+   success_status: 'unknown',                             // {String} passed, failed, unknown
+   completion_status: 'not attempted',                    // {String} completed, incomplete, not attempted
+   progress_measure: '0',                                 // {String}
+   description: 'The answer is a true false interaction'  // {String}
+}); 
+``` 
 
 ### Get Objective
 
