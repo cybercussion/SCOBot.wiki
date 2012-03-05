@@ -185,6 +185,9 @@ SB.getObjective('id');  // id: {String} returns {Object} or 'false'
 
 ### Set Interaction
 Interactions (and there are a few types) can be recorded to show a timestamp, latency, correct response patterns, responses, results etc ...  The format of these can get interesting because based on each interaction type the behavior or formatting changes.  I didn't want everyone to be subjected to this, so I rolled up a API to allow you to pass an object much like setObjective.  However, due to the diversity of interaction types (true-false, choice, matching, fill-in, long-fill-in, sequencing, likert, numeric other) I have to break down what SCOBot is expecting per.
+For Interaction(s) timestamp its marked using a ISO 8601 time stamp.  Based on the selection above that will be recorded in GMT (From GMT) or UTC (at GMT) or default to a base timestamp free from TZD +/- GMT, or a Z designating UTC.
+Latency is recorded in a PTHMS based format.  I allow you to just pass the date objects from your interactions instead of being bothered with this.  If you pass a start time (timestamp) and a end time (latency) I will calculate and format latency for you.
+Please be mindful of each interaction type, as the formats for what they are expecting differ from type to type.  If you encounter any problems, its most likely due to passing a object where an array was expected as an example.  Console log should help you clear up any issues, since there is a bit of data to convey. 
 
 #### True False
 
