@@ -158,10 +158,10 @@ If you are doing assessments, quiz's or have trackable interactions you'll be se
 SB.setObjective({
    id: '1_1',                                             // {String}
    score: {                                               // {Object}
-	   scaled: '0',                                   // {String}
-	   raw: '0',                                      // {String}
-	   min: '0',                                      // {String}
-	   max: '1'                                       // {String}
+	   scaled: '0',                                       // {String}
+	   raw: '0',                                          // {String}
+	   min: '0',                                          // {String}
+	   max: '1'                                           // {String}
    },
    success_status: 'unknown',                             // {String} passed, failed, unknown
    completion_status: 'not attempted',                    // {String} completed, incomplete, not attempted
