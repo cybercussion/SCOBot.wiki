@@ -38,6 +38,28 @@ var scorm = new SCORM_API({
 ```
 The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish, instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
 
+There are a few events you should listen for in SCOBot so you can tell your SCO Player to similarly kick it's processes off.
+
+```javascript
+// Load (ready) event
+$(SB).on('load', function (e) {
+	player = new Player(); // or player.init();  You customize this!
+	return false;
+});
+// Unload Event
+$(SB).on('unload', function (e) {
+	player.exit();         // You customize this!
+	return false;
+});
+// Exception Event
+$(SB).on('exception', function (e) {
+	// Do something to notify the student there was a exception (SCORM Failure)
+	// This is thrown when the LMS becomes unresponsive or not compliant with SCORM 2004.  Data loss is possible.
+	return false;
+});
+```
+You can place this code similarly in the HTML or JavaScript portions of your code set.
+
 #### SCORM_API Options
 1. debug : default is false.  If set to true, will trace messages in the browser console.
 2. throw_alerts : default is false.  This will throw JavaScript alert messages when errors are found.
