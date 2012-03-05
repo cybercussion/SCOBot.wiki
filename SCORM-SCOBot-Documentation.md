@@ -66,11 +66,12 @@ It's very important you make considerations about features and support you're go
 This can often be confusing.  I've opted to describe this the following way, but it is the THE way.  With-in a imsmanifest.xml, you can enter in Launch Parameters used by the SCO in order to alter its default behavior.  Similarly you can pass in Launch Data via SCORM which allows your content to make a 'cmi.launch_data' call to retrieve it.  This is commonly a 1000 character string in the form of a QueryString like '?name=value&day=tuesday'.  You could pass in things like 'theme=green' or 'grade=11' etc ...  This just gives you options.  I decided to make Launch Parameters more of a SCO Player level behavior, and Launch Data more of a SCORM level behavior.  That way there is a line in the sand and not any cross contamination.  You can however, use it how you want to.
 
 ## API Support
-### Start
+### Start (default)
 ```javascript
 SB.start();
 ``` 
-(Default Behavior triggered on 'load' event of Browser Window).  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success and completion status.
+
+Default Behavior triggered on 'load' event of Browser Window.  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success and completion status.
 
 SCOBot will fire off a few events to assist your ability to 'listen' for when to do certain things.  Here are some samples:
 ```javascript
