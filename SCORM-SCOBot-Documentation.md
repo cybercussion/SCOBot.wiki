@@ -70,27 +70,5 @@ This can often be confusing.  I've opted to describe this the following way, but
 ```javascript
 SB.start();
 ``` 
-
 Default Behavior triggered on 'load' event of Browser Window.  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success and completion status.
-SCOBot will fire off a few events to assist your ability to 'listen' for when to do certain things.  Here are some samples:
-
-```javascript
-// Load (ready) event
-$(SB).on('load', function (e) {
-	player = new Player(); // or player.init();  You customize this!
-	return false;
-});
-
-// Unload Event
-$(SB).on('unload', function (e) {
-	player.exit();         // You customize this!
-	return false;
-});
-
-// Exception Event
-$(SB).on('exception', function (e) {
-	// Do something to notify the student there was a exception (SCORM Failure)
-	// This is thrown when the LMS becomes unresponsive or not compliant with SCORM 2004.  Data loss is possible.
-	return false;
-});
-```
+SCOBot will fire off a few events to assist your ability to 'listen' for when to do certain things.  Here are some samples...
