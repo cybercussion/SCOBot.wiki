@@ -5,6 +5,8 @@ Anyone that starts out with SCORM, thats worked with say Web Services or any oth
 
 All code is ran thru JSLint Multi (via Yahoo Widgets).  I've coded in Aptana 3, however at the time, there is a known bug that seems to reverse the JSLint settings and causes warnings or errors to popup.  I switched back to using JSLint Multi which I highly recommend for monitoring your working JavaScript working folders.
 
+I assume you'll possibly customize this package which is why I left it broke up.  If I minified or packed it into one file, you'd probably thank me for just letting you drop in one file, but I highly recommend you merge, minify and pack it with your own project files.  You'll get a 50 - 80% reduction in file size.  You can use a lot of open tools like jsmin, ports of Dean Edwards Packer, and many examples of HTML and CSS minification.
+
 ## Implementation Choices
 You can choose to run this commando.  You'd only need to attach the 'js/scorm/SCORM_API.js' to your project and write against the standard yourself.  There are lots of checks and balances when you choose to do this.  You will write much code to manage the values your getting, how you'll handle them etc.  The sequence in which you make the calls.  The number of calls.  This would be up front and intimate with the standard.
 
