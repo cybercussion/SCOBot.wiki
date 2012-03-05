@@ -477,9 +477,32 @@ SB.getProgress(); // returns {Object}
 ``` 
 
 ### Commit
+You may need to call commit between page turns.  You may even have a interval in which you commit data to the LMS in the event of a network or power outage.  When you do this, you'll need to call:
+
+```javascript
+SB.commit();
+``` 
 
 ### Suspend
+!! This is a terminating call !!
+This may be your default exit type.  But if you have a navigational option to let them save for later, this would be the method you'd want to call.
+
+```javascript
+SB.suspend();
+``` 
 
 ### Finish
+!! This is a terminating call !!
+This may be your default exit type.  But if you have a "Done" or "Submit" style button in your content you'd want to point it to this method.
+
+```javascript
+SB.finish();
+``` 
 
 ### Timeout
+!! This is a terminating call !!
+Timed session?  This is the method you'd want to call to end it.
+
+```javascript
+SB.timeout();
+``` 
