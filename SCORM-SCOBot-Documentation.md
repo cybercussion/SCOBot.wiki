@@ -159,6 +159,8 @@ SB.getSuspendDataByPageID(id);  // returns {Object} or 'false'
 
 ### Get Interaction
 
+### Progress
+
 ### Commit
 
 ### Suspend
