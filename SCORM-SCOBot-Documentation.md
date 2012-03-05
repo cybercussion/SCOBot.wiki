@@ -189,7 +189,26 @@ Interactions (and there are a few types) can be recorded to show a timestamp, la
 #### True False
 
 ```javascript
-// TODO
+SB.setInteraction({
+	id: '1',                             // {String}
+	type: 'true-false',                  // {String}
+	objectives: [                        // {Array}
+		{                            // {Object}
+			id: '1_1'            // {String}
+		}
+	],
+	timestamp: startTime,                // {Object} date start
+	correct_responses: [                 // {Array}
+		{                            // {Object}
+			pattern: 'true'      // {String} true or false
+		}
+	],
+	weighting: '1',                      // {String}
+	learner_response: 'true',            // {String} true or false
+	result: 'correct',                   // {String} correct, incorrect, neutral
+	latency: endTime,                    // {Object} date end (optional)
+	description: 'This is the question?' // {String} question commonly
+});
 ``` 
 
 #### Choice
