@@ -151,14 +151,13 @@ This method will return only the data object back based on the Page ID.
 ```javascript
 SB.getSuspendDataByPageID(id);  // returns {Object} or 'false'
 ``` 
+### Set Objective
+
+### Get Objective
 
 ### Set Interaction
 
 ### Get Interaction
-
-### Set Objective
-
-### Get Objective
 
 ### Commit
 
