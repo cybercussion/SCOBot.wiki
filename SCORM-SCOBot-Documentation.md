@@ -335,23 +335,23 @@ SB.setInteraction({
 	type: 'long-fill-in',                                  // {String}
 	objectives: [                                          // {Array}
 		{                                                  // {Object}
-			id: '4_1'                                  // {String}
+			id: '4_1'                                      // {String}
 		}
 	],
 	timestamp: startTime,                                  // {Object} date start
 	correct_responses: [                                   // {Array}
 		{                                                  // {Object}
 			pattern: {                                     // {Object}
-				lang: 'en',                            // {String} lang code (optional)
-				case_matters: false,                   // {Boolean} (optional)
-				text: "It's been a long day"           // {String}
+				lang: 'en',                                // {String} lang code (optional)
+				case_matters: false,                       // {Boolean} (optional)
+				text: "It's been a long day"               // {String}
 			}
 		}
 	],
 	weighting: '1',                                          // {String}
 	learner_response: {                                      // {Object}
-		lang: 'en',                                          // {String} lang code (optional)
-		text: "There was one, but it's been a long day."     // {String}
+		lang: 'en',                                              // {String} lang code (optional)
+		text: "There was one, but it's been a long day."         // {String}
 	},
 	result: 'correct',                                       // {String} correct, incorrect, neutral
 	latency: endTime,                                        // {Object} date end (optional)
