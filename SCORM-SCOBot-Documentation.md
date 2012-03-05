@@ -427,8 +427,6 @@ SB.setInteraction({
 ### Get Interaction
 The response of this will generate the object highlighted above.
 
-#### Other
-
 ```javascript
 SB.getInteraction('id'); // id {String} returns {Object} or 'false'
 ``` 
