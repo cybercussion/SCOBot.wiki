@@ -444,7 +444,7 @@ SB.setInteraction({
 			pattern: "A ton of stuff!"                    // {String}
 		}
 	],		
-        weighting: '1',                                       // {String}
+	weighting: '1',                                       // {String}
 	learner_response: "Anything we want.",                // {String}
 	result: 'correct',                                    // {String} correct, incorrect, neutral
 	latency: endTime,                                     // {Object} date end (optional)
