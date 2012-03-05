@@ -92,5 +92,18 @@ This can often be confusing.  I've opted to describe this the following way, but
 ```javascript
 SB.start();
 ``` 
-Default Behavior triggered on 'load' event of Browser Window.  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success and completion status.
-SCOBot will fire off a few events to assist your ability to 'listen' for when to do certain things.  Here are some samples...
+Default Behavior triggered on 'load' event of Browser Window.  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success, completion status and will turn the Launch Data into an internal object.
+
+### Mode (normal, browse, review)
+```javascript
+SB.getMode();
+``` 
+This will let you know what mode your Shareable Content Object (SCO) is in.  This is normally important incase you want to disable entry or behave differently.
+
+### Entry (ab-initio, resume, "")
+```javascript
+SB.getEntry();
+``` 
+Some LMS's may not support this and just return an empty string.  Because of this, I coded SCOBot to determine if it got suspend data to put it in a locally set 'resume' mode so its more reliable.  This can stop you from doing a number of things you'd do if you've already done them previously in another session.
+
+Cont'd ....
