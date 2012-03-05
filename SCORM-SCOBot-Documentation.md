@@ -350,8 +350,8 @@ SB.setInteraction({
 	],
 	weighting: '1',                                          // {String}
 	learner_response: {                                      // {Object}
-		lang: 'en',                                              // {String} lang code (optional)
-		text: "There was one, but it's been a long day."         // {String}
+		lang: 'en',                                          // {String} lang code (optional)
+		text: "There was one, but it's been a long day."     // {String}
 	},
 	result: 'correct',                                       // {String} correct, incorrect, neutral
 	latency: endTime,                                        // {Object} date end (optional)
@@ -362,7 +362,26 @@ SB.setInteraction({
 #### Numeric
 
 ```javascript
-// TODO
+SB.setInteraction({
+	id: '8',                                            // {String}
+	type: 'numeric',                                    // {String}
+	objectives: [                                       // {Array}
+		{                                               // {Object}
+			id: '8_1'                               // {String}
+		}
+	],
+	timestamp: startTime,                               // {Object} date start
+	correct_responses:  [                               // {Array}
+		{                                               // {Object}
+			pattern: "10.5"                         // {String}
+		}
+	],
+	weighting: '1',                                     // {String}
+	learner_response: "10.5",                           // {String}
+	result: 'correct',                                  // {String} correct, incorrect, neutral
+	latency: endTime,                                   // {Object} date end (optional)
+	description: "Fill in a random decimal like 10.5."  // {String} question commonly
+});
 ``` 
 
 #### LikeRT (Survey)
