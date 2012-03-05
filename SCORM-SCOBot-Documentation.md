@@ -37,8 +37,8 @@ var scorm = new SCORM_API({
 The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish, instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
 
 SCORM_API Options -
-* debug : default is false.  If set to true, will trace messages in the browser console.
-* throw_alerts : default is false.  This will throw JavaScript alert messages when errors are found.
-* exit_type: default is 'suspend'.  You can set this to 'finish' to essentially complete the SCO on exit.
-* time_type: default is 'GMT'.  You can set this to 'UTC' or empty ''.  This will adjust the time format used by Interaction timestamps.
-* use_standalone : default is true.  If you set this to false, it won't use the Local_API_1484_11 (LMS mimic)
+1. debug : default is false.  If set to true, will trace messages in the browser console.
+2. throw_alerts : default is false.  This will throw JavaScript alert messages when errors are found.
+3. exit_type: default is 'suspend'.  You can set this to 'finish' to essentially complete the SCO on exit.
+4. time_type: default is 'GMT'.  You can set this to 'UTC' or empty ''.  This will adjust the time format used by Interaction timestamps.
+5. use_standalone : default is true.  If you set this to false, it won't use the Local_API_1484_11 (LMS mimic)
