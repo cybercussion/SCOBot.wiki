@@ -72,8 +72,8 @@ SB.start();
 ``` 
 
 Default Behavior triggered on 'load' event of Browser Window.  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success and completion status.
-
 SCOBot will fire off a few events to assist your ability to 'listen' for when to do certain things.  Here are some samples:
+
 ```javascript
 // Load (ready) event
 $(SB).on('load', function (e) {
