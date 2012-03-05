@@ -192,6 +192,12 @@ Interactions (and there are a few types) can be recorded to show a timestamp, la
 // TODO
 ``` 
 
+#### Choice
+
+```javascript
+// TODO
+``` 
+
 #### Matching
 
 ```javascript
