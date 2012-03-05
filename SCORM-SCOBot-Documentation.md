@@ -156,7 +156,7 @@ If you are doing assessments, quiz's or have trackable interactions you'll be se
 **score.scaled** =  (raw - min) / (max - min).  Note you may have a division by zero issue.
 The **success_status** is normally calculated by checking to see if the **score.scaled**, is greater than the default **scaled_passing_score**.  There may be a case where **scaled_passing_score** isn't provided so you have to default to something.  But thats how 'passed' or 'failed' is figured out.  **progress_measure** at this level would typically be the amount completed in the objective, divided by the total things you could do in this objective (_might just be 1_).
 Lastly, **completion_status**, would be the act of checking to see if progress measure exceeds the **completion_threshold** either defaulted at the highest level, or if you've made a overriding value available at this low level (not supported by SCORM directly).
-Now you might be thinking, why didn't you do the math for me?  It's because SCORM doesn't support completion_threshold and scaled_passing_score at this level that I can't assume these things.  You can have values set at these levels because they differ from the highest level.
+Now you might be thinking, why didn't you do the math for me?  It's because SCORM doesn't support **completion_threshold** and **scaled_passing_score** at this level that I can't assume these things.  You can have values set at these levels because they differ from the highest level.
 
 ```javascript
 SB.setObjective({
