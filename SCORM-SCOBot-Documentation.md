@@ -67,4 +67,5 @@ This can often be confusing.  I've opted to describe this the following way, but
 
 ## API Support
 ```javascript
-SB.start()``` - (default)
+SB.start();``` 
+(Default Behavior triggered on 'load' event of Browser Window)
