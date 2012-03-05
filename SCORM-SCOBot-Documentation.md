@@ -97,7 +97,7 @@ SB.start();
 Default Behavior triggered on 'load' event of Browser Window.  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success, completion status and will turn the Launch Data into an internal object.
 
 ### Set Totals
-This is required if you are using Interactions and or Objectives.  The internal Progress of the SCO will be calculated so it can set cmi.score.scaled, raw, min and max.  As well as cmi.progress_measure, completion_status, and success_status.  If the total number of Objectives is not supplied it will result in a console error/warning.
+This is required if you are using Interactions and or Objectives.  The internal Progress of the SCO will be calculated so it can set cmi.score.scaled, raw, min and max.  As well as cmi.progress_measure, completion_status, and success_status.  If the total number of Objectives is not supplied it will result in a console error/warning.  As a prerequisite you may need to count these values up at creation or author time so that they may be properly set at the beginning.
 
 ```javascript
 SB.setTotals({
@@ -109,20 +109,34 @@ SB.setTotals({
 ```
 
 ### Mode (normal, browse, review)
+
 ```javascript
 SB.getMode();
 ``` 
+
 This will let you know what mode your Shareable Content Object (SCO) is in.  This is normally important incase you want to disable entry or behave differently.
 
 ### Entry (ab-initio, resume, "")
+
 ```javascript
 SB.getEntry();
 ``` 
+
 Some LMS's may not support this and just return an empty string.  Because of this, I coded SCOBot to determine if it got suspend data to put it in a locally set 'resume' mode so its more reliable.  This can stop you from doing a number of things you'd do if you've already done them previously in another session.
 
 ### Set Bookmark
+This will allow you to set up to 1000 characters for a Bookmark.  This could be as simple as a number, or as rich as something further.  Its up to you.
+
+```javascript
+SB.setBookmark('value');  // {String} up to 1000 chars
+``` 
 
 ### Get Bookmark
+This will return a Bookmark you previously set.  Check your mode to see if you need to do it.
+
+```javascript
+SB.getBookmark();
+``` 
 
 ### Set Suspend Data By Page ID
 
