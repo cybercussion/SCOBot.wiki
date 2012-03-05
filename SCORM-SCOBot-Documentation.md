@@ -21,21 +21,21 @@ These `<script>` tags can be added to your presentation layer to include them in
 ### Implementation into your HTML or JavaScript
 I've included the name space and some of the options you can pass into these when they are instantiated.
 
-`var scorm  = new SCORM_API({`
+`var scorm  = new SCORM_API({
 
- 	`debug: true,               // true or false`
+ 	debug: true,               // true or false
 
-	`time_type: "GMT",          // UTC, GMT or ""`
+	time_type: "GMT",          // UTC, GMT or ""
 
- 	`exit_type: 'suspend',      // suspend or finish`
+ 	exit_type: 'suspend',      // suspend or finish
 
- 	`success_status: 'unknown'  // passed, failed, unknown`
+ 	success_status: 'unknown'  // passed, failed, unknown
 
-    `}),`
+    }),
 
-    `SB     = new SCOBot({`
+    SB     = new SCOBot({
 
- 	`interaction_mode: 'state'  // state or journaled`
+ 	interaction_mode: 'state'  // state or journaled
 
-    `});`
+    });`
 a
