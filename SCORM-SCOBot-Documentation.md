@@ -14,6 +14,7 @@ Lastly, you can take along the 'js/scorm/Local_API_1484_11' if you choose.  This
 These `<script>` tags can be added to your presentation layer to include them in your project(s).
 
 `<!-- Full SCORM Package-->`
+
 `<script type="text/javascript" src="js/scorm/Local_API_1484_11.js"></script>`
 `<script type="text/javascript" src="js/scorm/SCORM_API.js"></script>`
 `<script type="text/javascript" src="js/scorm/SCOBot.js"></script>`
