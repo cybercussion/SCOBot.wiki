@@ -51,3 +51,10 @@ The above could be within `<script>` tags in your HTML, or put into a javascript
 3. scorm_edition : default is '3rd'.  You could set this to 4th.  This is mostly a 'just in case' as far as specification support switching.
 4. completion_threshold : default is 0.  You could set this to a range between 0 and 1 that you want to default to.  This will be overridden by a value coming from the LMS however (if one is available).
 5. scaled_passing_score : default is 0.7.  You could set this to a range between 0 and 1 that you want to default to.  This will determine the students 'passed' or 'failed' success_status based on calculating the cmi.score.scaled value (lesser or greater than).
+
+### Pre-Flight
+It's very important you make considerations about features and support you're going to look into deploying your content on a Learning Management Server.  Not every LMS is created equal, so you'll want to get a base pulse on what SCORM version they support, as this will either narrow or expand the scope of what you'll be able to do.  The differences in SCORM 1.2 and 2004 are highly notable, and there are subtle differences in some of the namespaces available.
+1. What SCORM version does your target LMS Support?
+2. If you're using Interactions, do you want them Journaled, or updated (state)?  Interactions and Objectives within the specification allow us to record several interaction types, latency, correct response patterns, responses and result.  Great for quiz's, tests among others.
+3. Puzzled about whats supported?  Take the QUnit (html) files and reference them in a imsmanifest.xml.  Upload them to your LMS and see if any tests fail.  That will give you an idea what your in store for with your production content.  LMS's should adhere to the standard, don't let them water down your content or make it less portable.
+4. Think about the type of content your offering.  If its mostly presentations or things that aren't necessarily scored, you may not be suspending any data.  You can set the 'exit_type' to finish and the 'success_status' to passed.  This will ensure the student is marked completed and scored properly after they view it.
