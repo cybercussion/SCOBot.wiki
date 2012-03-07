@@ -469,6 +469,8 @@ SB.getInteraction('id'); // id {String} returns {Object} or 'false'
 ### Progress
 Every time a objective is set this gets updated.  Its actively calculating the cmi.score.scaled, progress_measure, completion_status and success_status.  It will return back with a response object so if you have in your SCO Player that needs to reflect this information you can retrieve it.
 
+Your Scoring/Progress goals may differ from the ones I present.  You are completely open to adjust these to fit your needs.  In my approach completion status and success status are completely independent. Meaning you could be complete, but fail or incomplete and pass.
+
 ```javascript
 SB.getProgress(); // returns {Object}
 
