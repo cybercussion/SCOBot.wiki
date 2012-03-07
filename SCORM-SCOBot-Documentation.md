@@ -7,6 +7,8 @@ All code is ran thru JSLint Multi (via Yahoo Widgets).  I've coded in Aptana 3, 
 
 I assume you'll possibly customize this package which is why I left it broke up.  If I minified or packed it into one file, you'd probably thank me for just letting you drop in one file, but I highly recommend you merge, minify and pack it with your own project files.  You'll get a 50 - 80% reduction in file size.  You can use a lot of open tools like jsmin, ports of Dean Edwards Packer, and many examples of HTML and CSS minification.
 
+Finally, there is no substitution for ADL's specification and documentation directly.  Though I can say from personal experience, there are some discrepancies and minor misunderstandings that are very easy to get totally wrong.  Because of this I'd like to thank Claude Ostyn's work, Rustici (scorm.com) for offering things to validate my own work.
+
 ## Implementation Choices
 You can choose to run this commando.  You'd only need to attach the 'js/scorm/SCORM_API.js' to your project and write against the standard yourself.  There are lots of checks and balances when you choose to do this.  You will write much code to manage the values your getting, how you'll handle them etc.  The sequence in which you make the calls.  The number of calls.  This would be up front and intimate with the standard.
 
