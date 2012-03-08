@@ -128,6 +128,27 @@ SB.getEntry();
 
 Some LMS's may not support this and just return an empty string.  Because of this, I coded SCOBot to determine if it got suspend data to put it in a locally set 'resume' mode so its more reliable.  This can stop you from doing a number of things you'd do if you've already done them previously in another session.
 
+### Get Comments From LMS
+This is somewhat of a interesting gem in the specification where the SCO has read-only access to see if the Teacher made some comments about the content they are viewing.  They left space for a 'location' which could imply the page that they are viewing, however the LMS has no real vision into the contents page or page id that its viewing.  Never-the-less, if the LMS supported the ability for the teacher to make some comments to the student I set this up to build out an array of comments for you to display in your SCO Player.
+
+```javascript
+SB.get('comments_from_lms');
+// or as an event you can listen to
+$(SB).on('comments_lms', function(e) {
+    //e.data will return {Array} of {Object(s)}
+});
+
+// This will return
+[
+  {
+    comment: 'str value',  {String}
+    location: '2',         {String}
+    timestamp: '2012-03-06T04:06:54.0-08:00' {ISO 8601 Timestamp}
+  }
+  x N
+]
+``` 
+
 ### Set Bookmark
 This will allow you to set up to 1000 characters for a Bookmark.  This could be as simple as a number, or as rich as something further.  Its up to you.
 
