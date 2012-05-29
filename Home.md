@@ -1,7 +1,7 @@
 Hi,
 I'm doing my best to get this project documented.  I use it in several projects and have written hundreds of QUnit tests (and many more could always stand to be written).  I've broken down more Wiki pages to aid in helping you understand this project.  I can't teach you SCORM though, thats something you need to get familiar with on your own.
 
-You can visit the core of the documentation at [SCORM_API Documentation](https://github.com/cybercussion/SCORM_API/wiki/SCORM-SCOBot-Documentation}
+You can visit the core of the documentation at [SCORM_API Documentation](https://github.com/cybercussion/SCORM_API/wiki/SCORM-SCOBot-Documentation)
 
 ### SCORM Support/Guidance links
 * [ADL SCORM 2004 3rd Edition](http://www.adlnet.gov/capabilities/scorm/scorm-2004-3rd#tab-resources)
