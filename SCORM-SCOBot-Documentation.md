@@ -170,8 +170,8 @@ SB.getBookmark();  // Returns {String}
 ``` 
 
 ### Happy Ending
-I realize not everyone does super rich or complex scoring and by popular demand a happy ending...
-This will auto score the student to passed, completed and reflect a 100% score.
+I realize not everyone does super rich or complex scoring, and by popular demand I offer a happy ending...
+This will auto-score the student to passed, completed and reflect a 100% score.  You'll want to call this on some criteria that they've watched your movie past a certain point, or answered a question, or visited the content you provided. Its up to you.  If you use Objectives, and Interactions below, SCOBot does scoring based on this so be aware that forcing completion may conflict with SCOBot's evaluation of their score.
 ```javascript
 SB.happyEnding();  // Returns {String}
 ``` 
