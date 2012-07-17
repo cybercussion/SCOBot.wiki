@@ -164,6 +164,13 @@ This will return a Bookmark you previously set.  Check your mode to see if you n
 SB.getBookmark();  // Returns {String}
 ``` 
 
+### Happy Ending
+I realize not everyone does super rich or complex scoring and by popular demand a happy ending...
+This will auto score the student to passed, completed and reflect a 100% score.
+```javascript
+SB.happyEnding();  // Returns {String}
+``` 
+
 ### Set Suspend Data By Page ID
 You can store a native data object per page.  This can be as simple as some name/value pairs, or as rich as objects, arrays etc ...  All data is stored to an Suspend Data Object then via JSON is encoded to a string when exiting the SCO automatically.  Data is either added or updated based on the Page ID.
 
