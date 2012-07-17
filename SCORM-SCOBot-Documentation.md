@@ -42,17 +42,22 @@ var scorm = new SCORM_API({
 ```
 The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish, instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
 
-There are a few events you should listen for in SCOBot so you can tell your SCO Player to similarly kick it's processes off.
+There are a few events you should listen for in SCOBot so you can tell your SCO Player to similarly kick it's processes off.  Keep in mind my examples below are meant for you to modify.  I typically have a SCO Player or navigation that controls pages in a SCO, but you may just have a single page.  
 
 ```javascript
 // Load (ready) event
 $(SB).on('load', function (e) {
-	player = new Player(); // or player.init();  You customize this!
+        // SCOBot already took care of connection to the LMS and Initialize!
+        // Do everything else you would do to fire up or resume your content here.
+	player = new SCOPlayer(); // or player.init();  You customize this!
 	return false;
 });
 // Unload Event
 $(SB).on('unload', function (e) {
-	player.exit();         // You customize this!
+        // You customize this to fit your needs!
+	player.exit();                                // Tell your SCO Player to wrap up?
+        //SB.setBookmark(player.getCurrentPage());    // Set the current bookmark?
+        //SB.happyEnding();                           // Force student to passed, completed and 100%?
 	return false;
 });
 // Exception Event
