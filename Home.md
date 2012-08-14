@@ -3,8 +3,9 @@ I'm doing my best to get this project documented.  I use it in several projects 
 
 You can visit the core of the documentation at [SCORM_API Documentation](https://github.com/cybercussion/SCORM_API/wiki/SCORM-SCOBot-Documentation)
 
+### Tools:
 I've added a beta tool used to add some transparency to SCORM called "SCOverseer".  This is a bookmarklet that will allow you to display values occurring in a SCO you are testing with out having to wade thru seas of endless line items in the console, or logs on the LMS.
-[Test LMS Page](http://www.hivelms.com/test.html) - see Green Bookmarklet on that page.  I'll find a better home for it later after I formally release it.  Please keep in mind this only works with SCORM 2004 right now.
+[Test LMS Page](http://www.hivelms.com/test.html) - see Green Bookmarklet on that page.  I'll find a better home for it later after I formally release it.  Please keep in mind this bookmarklet only works with SCORM 2004 right now.  I'll try to add support for SCORM 1.2 soon.
 
 ### SCORM Support/Guidance links
 * [ADL SCORM 2004 3rd Edition](http://www.adlnet.gov/capabilities/scorm/scorm-2004-3rd#tab-resources)
