@@ -440,15 +440,6 @@ SB.setInteraction({
 	correct_responses: [
 		{                                          // {Object}
 			pattern: "strongly_agree"              // {String}
-		},
-		{                                          // {Object}
-			pattern: "agree"                       // {String}
-		},
-		{                                          // {Object}
-			pattern: "disagree"                    // {String}
-		},
-		{                                          // {Object}
-			pattern: "strongly_disagree"           // {String}
 		}
 	],
 	weighting: '1',                                // {String}
@@ -474,15 +465,6 @@ SB.setInteraction({
 	correct_responses: [
 		{                                                 // {Object}
 			pattern: "Anything we want."                  // {String}
-		},
-		{
-			pattern: "Almost anything."                   // {String}
-		},
-		{
-			pattern: "Everything."                        // {String}
-		},
-		{
-			pattern: "A ton of stuff!"                    // {String}
 		}
 	],		
 	weighting: '1',                                       // {String}
