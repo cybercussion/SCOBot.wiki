@@ -25,6 +25,10 @@ These `<script>` tags can be added to your presentation layer to include them in
 <script type="text/javascript" src="js/scorm/SCORM_API.js"></script>
 <script type="text/javascript" src="js/scorm/SCOBot.js"></script>
 ```
+or if you want to use the built (packaged) file -
+```html
+<script type="text/javascript" src="js/scorm.bot.pack.js"></script>
+```
 
 ### Implementation into your HTML or JavaScript
 I've included the name space and some of the options you can pass into these when they are instantiated.
