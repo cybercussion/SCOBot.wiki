@@ -172,7 +172,11 @@ This will return a Bookmark you previously set.  Check your mode to see if you n
 ```javascript
 SB.getBookmark();  // Returns {String}
 ``` 
-
+### Grade It
+So, if you set cmi.score.raw, min and max and update cmi.progress_measure as they flip thru your Shareable Content Object, you can call SB.gradeIt() to set the cmi.completion_status, cmi.success_status, and cmi.score.scaled so you don't have to bury that code in your content.  Please note, you need to pass scaled_passing_score and completion_threshold defaults into SCOBot to use this feature if these values will not be present in a imsmanifest.xml (CAM Package).  
+```javascript
+SB.gradeIt();  // Returns {String}
+``` 
 ### Happy Ending
 I realize not everyone does super rich or complex scoring, and by popular demand I offer a happy ending...
 This will auto-score the student to passed, completed and reflect a 100% score.  You'll want to call this on some criteria that they've watched your movie past a certain point, or answered a question, or visited the content you provided. Its up to you.  If you use Objectives, and Interactions below, SCOBot does scoring based on this so be aware that forcing completion may conflict with SCOBot's evaluation of their score.
