@@ -170,6 +170,13 @@ $(SB).on('comments_lms', function(e) {
 ]
 ``` 
 
+### Set Comment From Learner
+The learner is allowed to make comments that are incremented (managed by the LMS).  These include a comment string, a location and a time stamp.
+```javascript
+var dateObj = new Date();
+SB.setCommentFromLearner('Message', 'Location', dateObj);
+``` 
+
 ### Set Bookmark
 This will allow you to set up to 1000 characters for a Bookmark.  This could be as simple as a number, or as rich as something further.  Its up to you.
 
