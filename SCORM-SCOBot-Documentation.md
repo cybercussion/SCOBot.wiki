@@ -41,7 +41,9 @@ var scorm = new SCORM_API({
  	success_status: 'unknown'  // passed, failed, unknown
     }),
     SB    = new SCOBot({
- 	interaction_mode: 'state'  // state or journaled
+ 	interaction_mode: 'state',  // state or journaled
+ 	scaled_passing_score: '0.7', // uses cmi.score.scaled to equate cmi.success_status
+ 	completion_threshold: '1'   // uses cmi.progress_measure to equate cmi.completion_status
     });
 ```
 The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish, instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
@@ -109,6 +111,15 @@ SB.start();
 ```
  
 Default Behavior triggered on 'load' event of Browser Window.  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success, completion status and will turn the Launch Data into an internal object.
+
+### About single calls direct to LMS (un-supported by SCOBot)
+From time to time you may find yourself needing to set/get a value thats not supported by SCOBot.  I felt it wasn't in my best interest to make a renamed API call for a single 'cmi.x' type request.  To do that, do the following:
+```javascript
+scorm.setvalue('cmi.score.raw');
+//or
+scorm.getvalue('cmi.score.raw');
+```
+Depending on your implementation you may do this a bit.  If you find yourself actually having to code logic in your content, send me a email or branch the project and feel free to add the given functionality.
 
 ### Set Totals
 This is required if you are using Interactions and or Objectives.  The internal Progress of the SCO will be calculated so it can set cmi.score.scaled, raw, min and max.  As well as cmi.progress_measure, completion_status, and success_status.  If the total number of Objectives is not supplied it will result in a console error/warning.  As a prerequisite you may need to count these values up at creation or author time so that they may be properly set at the beginning.
