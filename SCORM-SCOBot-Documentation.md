@@ -115,7 +115,7 @@ Default Behavior triggered on 'load' event of Browser Window.  This will begin t
 ### About single calls direct to LMS (un-supported by SCOBot)
 From time to time you may find yourself needing to set/get a value thats not supported by SCOBot.  I felt it wasn't in my best interest to make a renamed API call for a single 'cmi.x' type request.  To do that, do the following:
 ```javascript
-scorm.setvalue('cmi.score.raw');
+scorm.setvalue('cmi.score.raw', 'value'); // Beware of the specification character limits and RO/WO access
 //or
 scorm.getvalue('cmi.score.raw');
 ```
