@@ -1,6 +1,6 @@
 * Unordered list item
-    1. ordered sub-item
-    1. second sub-item
+    * ordered sub-item
+    * second sub-item
 * continues the unordered list
 
 This will give you a general overview of what a SCORM CAM can accomplish.  Though its not necessarily meant to be manually created, you can do this with some basic tools.
