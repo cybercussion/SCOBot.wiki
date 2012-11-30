@@ -56,13 +56,7 @@ This commonly saves the end-user bandwidth by allowing each SCO to pull from an 
 
 *	Evaluate shared files between all SCO’s in your package
 *	Adjust index/player.html file paths to go back a directory to locate their assets from the shared location since they will no longer be relative to the launching file.  This is accomplished by doing a “../” to go backwards in a directory tree.  Example: 
-'''javascript
-<script src=”js/jquery-1.8.3.min.js”>
-'''
-now becomes 
-'''javascript
-<script src=”../shared/js/jquery-1.8.3.min.js”>
-'''
+```html <script src=”js/jquery-1.8.3.min.js”> ``` now becomes ```html <script src=”../shared/js/jquery-1.8.3.min.js”> ```
 *	Consider making sweeping changes to the design of your SCO(s) by including a base path or domain variable to add to all your file paths.  This could even come from launch parameters (above).  Or hard code it.  It all depends on your needs.
 *	Consider at an Authoring level, designating a shared/common asset vs. one that is local.  Possibly even having to promote a file to ‘shared’ and adjusting it for all SCO’s that used it by CAM package.
 
