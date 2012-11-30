@@ -18,7 +18,7 @@ This file has a series of mandatory and optional contents.  This depends greatly
 Note: Please open the imsmanifest.xml to review the XML Formatting.  I will use bullet points here to keep from trying to write markup in my document.
 * **Manifest**
     * **Identifier** – This identifies the manifest and is unique within the manifest.  I’ve often been asked if it has to be globally unique, and based on everything I’ve read, its only unique within the manifest itself.  Identifiers are normally handed out by systems so if your doing this by hand, take care in making sure you don’t duplicate any identifiers in your entire package.  Identifiers do not contain spaces.
-    * Version – You can increment your version as you release the CAM to distinguish between manifests with the same identifier.  Think of this like software releases ..1.0, 1.1, 2.0 etc… This has a max character value of 20.
+    * **Version** – You can increment your version as you release the CAM to distinguish between manifests with the same identifier.  Think of this like software releases ..1.0, 1.1, 2.0 etc… This has a max character value of 20.
     * **Metadata**
         * **Schema** – “ADL SCORM” : This will rarely change.
         * **SchemaVersion** – “2004 3rd Edition” : This will rarely change, unless you plan to publish in 4th edition.  This depends greatly on the LMS Support for SCORM Editions.
@@ -37,29 +37,29 @@ Note: Please open the imsmanifest.xml to review the XML Formatting.  I will use 
                     * **Adlseq:objectiveGHlobalToSystem** (optional) : defaults to true
                     * **Title** – This is a 200 character limit value for the title of your SCO.
                     * _Advanced optional values at this level also include the ability to specify Launch Data, set a completion threshold, scaled passing score, time limit, time limit action and attempt limit.  I will make note of these later in another section._
-    * Resources
-        * Resource
-            * Identifier – Unique ID.  I typically use RES-000, RES-001 etc …
-            * Type – webcontent (I haven’t found another setting for this)
-            * Adlcp:scormType – sco (or asset if your setting up shared dependancies *See comment below about shared assets)
-            * Xml:base – (Optional) but this allows you to specify your folder like “content/QUnit_Tests/” so you don’t have to keep re-entering it per file below.  Keep in mind all these could be stored on a media server so this could be a fully qualified URL to that media server which means you wouldn’t have to include the SCO’s in your CAM package.  Just the imsmanifest.xml. (food for thought)
-            * Href – typically index.html, player.html or whatever your launching file is for the SCO.
-            * Dependency – element (optional)
-            * Identifierref – “common_files” or the name of your shared asset resource
-            * File – element x (number of files used by SCO)
-            * Href – index.html
+    * **Resources**
+        * **Resource**
+            * **Identifier** – Unique ID.  I typically use RES-000, RES-001 etc …
+            * **Type** – webcontent (I haven’t found another setting for this)
+            * **Adlcp:scormType** – sco (or asset if your setting up shared dependancies *See comment below about shared assets)
+            * **Xml:base** – (Optional) but this allows you to specify your folder like “content/QUnit_Tests/” so you don’t have to keep re-entering it per file below.  Keep in mind all these could be stored on a media server so this could be a fully qualified URL to that media server which means you wouldn’t have to include the SCO’s in your CAM package.  Just the imsmanifest.xml. (food for thought)
+            * **Href** – typically index.html, player.html or whatever your launching file is for the SCO.
+            * **Dependency** – element (optional)
+            * **Identifierref** – “common_files” or the name of your shared asset resource
+            * **File** – element x (number of files used by SCO)
+            * **Href** – index.html
 
 ## Shared Assets/Resources
 This typically would be managed by a system, but you can do this manually.
 You may have a case where several SCO’s are using the same core files like Cascading Style Sheets (CSS), JavaScript (JS) or even Hyper Text Markup Language (HTML).  They may even share audio files, images, video’s or beyond.
 This commonly saves the end-user bandwidth by allowing each SCO to pull from an asset pool you include with your CAM Package.  This can save file size on your CAM Package to boot.  The following has to be accomplished to take advantage of this –
 
-*	Evaluate shared files between all SCO’s in your package
-*	Adjust index/player.html file paths to go back a directory to locate their assets from the shared location since they will no longer be relative to the launching file.  This is accomplished by doing a “../” to go backwards in a directory tree.  Example: ```html <script src=”js/jquery-1.8.3.min.js”> ``` now becomes ```html <script src=”../shared/js/jquery-1.8.3.min.js”> ```
-*	Consider making sweeping changes to the design of your SCO(s) by including a base path or domain variable to add to all your file paths.  This could even come from launch parameters (above).  Or hard code it.  It all depends on your needs.
-*	Consider at an Authoring level, designating a shared/common asset vs. one that is local.  Possibly even having to promote a file to ‘shared’ and adjusting it for all SCO’s that used it by CAM package.
+* Evaluate shared files between all SCO’s in your package
+* Adjust index/player.html file paths to go back a directory to locate their assets from the shared location since they will no longer be relative to the launching file.  This is accomplished by doing a “../” to go backwards in a directory tree.  Example: ```html <script src=”js/jquery-1.8.3.min.js”> ``` now becomes ```html <script src=”../shared/js/jquery-1.8.3.min.js”> ```
+* Consider making sweeping changes to the design of your SCO(s) by including a base path or domain variable to add to all your file paths.  This could even come from launch parameters (above).  Or hard code it.  It all depends on your needs.
+* Consider at an Authoring level, designating a shared/common asset vs. one that is local.  Possibly even having to promote a file to ‘shared’ and adjusting it for all SCO’s that used it by CAM package.
 
-Advanced Optional Values
+## Advanced Optional Values
 Every item within the manifest can have a series of parameters added to increase your control over how they behave.
 1. Launch Data – they called this “adlcp:dataFromLMS” within the manifest.  This allows you to pass in (much like parameters) a name=value pairs considered Query String.  You can use this to change the behavior of the SCO as long as the SCO is hooked to actually read the values your making available.  You will need to get with your SCO Developer(s) to document what these parameters are.
 2. Completion Threshold – You can specify in a decimal / percentage form (0-1) on how much content the student needs to view to be considered “complete”.  Example: you set it to 0.9 so the student will either need to complete 90% of there objectives or view 90% of the pages depending on how the SCO is tooled to be “completed”.
