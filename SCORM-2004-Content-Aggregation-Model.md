@@ -22,15 +22,15 @@ This file has a series of mandatory and optional contents.  This depends greatly
 Mandatory parameters with some optional values to consider:
 Note: Please open the imsmanifest.xml to review the XML Formatting.  I will use bullet points here to keep from trying to write markup in my document.
 * Manifest
-1.Identifier – This identifies the manifest and is unique within the manifest.  I’ve often been asked if it has to be globally unique, and based on everything I’ve read, its only unique within the manifest itself.  Identifiers are normally handed out by systems so if your doing this by hand, take care in making sure you don’t duplicate any identifiers in your entire package.  Identifiers do not contain spaces.
-1.	Version – You can increment your version as you release the CAM to distinguish between manifests with the same identifier.  Think of this like software releases ..1.0, 1.1, 2.0 etc… This has a max character value of 20.
-1.	Metadata
-2.	Schema – “ADL SCORM” : This will rarely change.
-2.	SchemaVersion – “2004 3rd Edition” : This will rarely change, unless you plan to publish in 4th edition.  This depends greatly on the LMS Support for SCORM Editions.
-2.	Organizations
-3.	Default – Points to your default organization identifier
-3.	Organization
-4.	Identifier – Unique ID within the manifest.  When manualy doing this, I typically follow a ORG-000, ORG-001 type naming convention so its more easily read.  ORG = organization.
+    * Identifier – This identifies the manifest and is unique within the manifest.  I’ve often been asked if it has to be globally unique, and based on everything I’ve read, its only unique within the manifest itself.  Identifiers are normally handed out by systems so if your doing this by hand, take care in making sure you don’t duplicate any identifiers in your entire package.  Identifiers do not contain spaces.
+    * Version – You can increment your version as you release the CAM to distinguish between manifests with the same identifier.  Think of this like software releases ..1.0, 1.1, 2.0 etc… This has a max character value of 20.
+    * Metadata
+        * Schema – “ADL SCORM” : This will rarely change.
+        * SchemaVersion – “2004 3rd Edition” : This will rarely change, unless you plan to publish in 4th edition.  This depends greatly on the LMS Support for SCORM Editions.
+    * Organizations
+        * Default – Points to your default organization identifier
+        * Organization
+            * Identifier – Unique ID within the manifest.  When manualy doing this, I typically follow a ORG-000, ORG-001 type naming convention so its more easily read.  ORG = organization.
 4.	Adlseq:objectiveGHlobalToSystem (optional) : defaults to true
 4.	Title – This is a 200 character limit value for the title of this tier in your organization.  
 5.	Item – This element can be nested and many levels.  This is typically based on the structure of your TOC (table of contents) and can appear within your structure 0 or more times.  Essentially – if you have 1 or many SCO’s at this level, you could add them here.
