@@ -13,7 +13,7 @@ Along with the manifest, are all the schemas that validate the markup and metada
 
 This entire package needs to be self-contained.  Do not zip the parent folder that houses these files.  If you do, the package may fail to import due to the LMS being unable to locate the imsmanifest.xml in a sub folder of your package.
 
-You will notice a folder called “enVisionMath_Games”.  This is the only folder in that entire package that I placed in this directory.  It contains the Shareable Content Object(s) I plan to bundle with this package.  You can place the files directly in the root of the package, but for organizational purposes I recommend you place the content in a folder that makes sense so you don’t cross-contaminate with all the files required by the CAM.  So to recap – all the other files in this package are required by the CAM to ensure a successful and compatible import.
+You will notice a folder called “content”.  This is the only folder in that entire package that I placed in this directory.  It contains the Shareable Content Object(s) I plan to bundle with this package.  You can place the files directly in the root of the package, but for organizational purposes I recommend you place the content in a folder that makes sense so you don’t cross-contaminate with all the files required by the CAM.  So to recap – all the other files in this package are required by the CAM to ensure a successful and compatible import.
 
  
 Manifest: imsmanifest.xml
@@ -47,7 +47,7 @@ Note: Please open the imsmanifest.xml to review the XML Formatting.  I will use 
 *	Identifier – Unique ID.  I typically use RES-000, RES-001 etc …
 *	Type – webcontent (I haven’t found another setting for this)
 *	Adlcp:scormType – sco (or asset if your setting up shared dependancies *See comment below about shared assets)
-*	Xml:base – (Optional) but this allows you to specify your folder like “enVisionMath_Games/Absorption_of_Blobs/” so you don’t have to keep re-entering it per file below.  Keep in mind all these could be stored on a media server so this could be a fully qualified URL to that media server which means you wouldn’t have to include the SCO’s in your CAM package.  Just the imsmanifest.xml. (food for thought)
+*	Xml:base – (Optional) but this allows you to specify your folder like “content/QUnit_Tests/” so you don’t have to keep re-entering it per file below.  Keep in mind all these could be stored on a media server so this could be a fully qualified URL to that media server which means you wouldn’t have to include the SCO’s in your CAM package.  Just the imsmanifest.xml. (food for thought)
 *	Href – typically index.html, player.html or whatever your launching file is for the SCO.
 *	Dependency – element (optional)
 *	Identifierref – “common_files” or the name of your shared asset resource
