@@ -4,7 +4,7 @@ This will give you a general overview of what a SCORM CAM can accomplish.  Thoug
 
 A CAM is the mechanism of delivering a content package to a Learning Management Server that supports SCORM 2004.  It uses a manifest of information about that package called an imsmanifest.xml.  These include the sequence and navigation describing the organization of your content, resources they use, along with optional parameters to help better control the behaviors of your content.
 
-Along with the manifest, are all the schemas that validate the markup and metadata.  These are required to be found in the root of your package.  It would have been nice if they were in there own folder, but unfortunately the result ends up looking like what you see on the right.  ![CAM Directory](http://cybercussion.com/vault/CAMDirectory.png), right
+![CAM Directory](http://cybercussion.com/vault/CAMDirectory.png) Along with the manifest, are all the schemas that validate the markup and metadata.  These are required to be found in the root of your package.  It would have been nice if they were in there own folder, but unfortunately the result ends up looking like what you see.
 
 This entire package needs to be self-contained.  Do not zip the parent folder that houses these files.  If you do, the package may fail to import due to the LMS being unable to locate the imsmanifest.xml in a sub folder of your package.
 
