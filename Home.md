@@ -2,6 +2,7 @@ Hi,
 I'm doing my best to get this project documented.  I use it in several projects and have written hundreds of QUnit tests (and many more could always stand to be written).  I've broken down more Wiki pages to aid in helping you understand this project.  I can't teach you SCORM though, thats something you need to get familiar with on your own.
 
 You can visit the core of the documentation at [SCORM_API Documentation](https://github.com/cybercussion/SCORM_API/wiki/SCORM-SCOBot-Documentation)
+Or about the [SCORM CAM Packaging](https://github.com/cybercussion/SCORM_API/wiki/SCORM-2004-Content-Aggregation-Model)
 
 ### Tools:
 I've added a beta tool used to add some transparency to SCORM called "SCOverseer".  This is a bookmarklet that will allow you to display values occurring in a SCO you are testing with out having to wade thru seas of endless line items in the console, or logs on the LMS.
