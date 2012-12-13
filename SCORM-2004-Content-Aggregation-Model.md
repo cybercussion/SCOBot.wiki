@@ -34,7 +34,7 @@ Note: Please open the imsmanifest.xml to review the XML Formatting.  I will use 
                     * **Isvisible** (optional) defaults to true, you could hide it from the structure by setting it to false.
                     * **Parameters** (optional) “?name=value&#038;state=WA” -  format to push parameters into the launching file of the SCO, limit 1000.  Passed a theme, grade or other values into the content this way to extend the behavior of a SCO to look or function different when desired. “&#038;” is an entity used as a ampersand.  If just a “&” was used, it would break the XML Markup.
                     * **Structure** (optional) : defaults to hierarchical, limit 200
-                    * **Adlseq:objectiveGHlobalToSystem** (optional) : defaults to true
+                    * **Adlseq:objectiveGlobalToSystem** (optional) : defaults to true
                     * **Title** – This is a 200 character limit value for the title of your SCO.
                     * _Advanced optional values at this level also include the ability to specify Launch Data, set a completion threshold, scaled passing score, time limit, time limit action and attempt limit.  I will make note of these later in another section._
     * **Resources**
