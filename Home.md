@@ -9,6 +9,8 @@ I've added a beta tool used to add some transparency to SCORM called "SCOverseer
 
 [Test LMS Page](http://www.hivelms.com/test.html) - see Green Bookmarklet on that page (drag it to your bookmarks bar).  I'll find a better home for it later after I formally release it.  Please keep in mind this bookmarklet only works with SCORM 2004 right now.  I'll try to add support for SCORM 1.2 soon.
 
+SCOBot and the SCORM_API use the console for logging if they are enabled.  So you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.
+
 ### SCORM Support/Guidance links
 * [ADL SCORM 2004 3rd Edition](http://www.adlnet.gov/capabilities/scorm/scorm-2004-3rd#tab-resources)
 * [Claude Oystn](http://www.scribd.com/doc/59315414/SCORM-Interactions)
