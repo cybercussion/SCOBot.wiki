@@ -32,3 +32,9 @@ You decide what success is.  The content can decide right from wrong, but the fu
 
 ## Complete or Incomplete
 What is progress?  Is it flipping thru pages?  Watching a certain amount of a video? Is it answering at least 8 of the 10 questions?  You really define what progress is within the content.  Developers will implement this, but if you don't define it up front, it may cause re-work later in the project.
+
+### Dependancies
+Within the Content Aggregation Model or CAM (transport package to a Learning Management Server) you can actually pass the completion threshold _excerpt from the xml_:
+``` xml
+<adlcp:completionThreshold>0.75</adlcp:completionThreshold>
+```
