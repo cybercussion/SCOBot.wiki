@@ -2,7 +2,7 @@ I've worked with a variety of phases within developing and managing e-learning c
 
 ## Scoring
 This section is the "planning" part. You should consider the types of presentations your building so you can define your scoring approach.  This requires you to essentially decide if everything get points or percents or fractions of points.  Commonly, when you have 10 questions and there all worth a point, its pretty simple math -
-7 correct out of 10 is 70%.  However, when you increase values of certain questions, they are worth more, because they are more important, or harder than other questions.  You can give something partial credit even so at minimum they get 0, but at maximum they could get 5.  So if they partially get it correct, they receive some value between 0 and 5.
+7 correct out of 10 is 70%.  However, when you increase values of certain questions, they are worth more, because they are more important, or harder than other questions.  You can give something partial credit even so at minimum they get 0, but at maximum they could get 5.  So if they partially get it correct, they receive some value between 0 and 5.  All this rolls up and will later be evaluated to see if the student passes based on the scaled passing score I will cover later.  Essentially, what do you consider to be a passing score?
 
 You can actually just say that they looked at it, and by default thats 100%.  It's really ultimately up to you.
 
