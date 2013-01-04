@@ -13,6 +13,8 @@ _Excerpt from a imsmanifest.xml_:
     </imsss:objectives>
 </imsss:sequencing>
 ```
+This next comment depends so greatly on the implementation, and how the developer uses SCORM.  Commonly, when you force passed, you'd also want to set the scaled score to 100%.  Sometimes, this doesn't happen so you end up with 'passed' and 0% for a score. So if you encounter this, simply instruct the developer to set the scaled score to 1 (aka 100%).
+
 ### Conclusion
 The SCO itself may default, if a scaled passing score is not provided.  You need to convey this to the development team so they can implement it.  You may also note that objectives that are defined within interactions, that they may have there own scaled passing score as well.  SCORM doesn't offer any facet for defining this, so its also something that has to be done at author time, if you have requirements in this area.
 
