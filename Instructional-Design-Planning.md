@@ -13,7 +13,9 @@ _Excerpt from a imsmanifest.xml_:
     </imsss:objectives>
 </imsss:sequencing>
 ```
-
+### Conclusion
 The SCO itself may default, if a scaled passing score is not provided.  You need to convey this to the development team so they can implement it.  You may also note that objectives that are defined within interactions, that they may have there own scaled passing score as well.  SCORM doesn't offer any facet for defining this, so its also something that has to be done at author time, if you have requirements in this area.
+
+You decide what success is.  The content can decide right from wrong, but the full collection of that performance is commonly calculated by the content.  This is why its critical to get these requirements solidified for your development team.
 
 ## Complete or Incomplete
