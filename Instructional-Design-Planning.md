@@ -38,3 +38,4 @@ Within the Content Aggregation Model or CAM (transport package to a Learning Man
 ``` xml
 <adlcp:completionThreshold>0.75</adlcp:completionThreshold>
 ```
+This means the content can compare its progress, to the threshold to decide completed or incomplete.
