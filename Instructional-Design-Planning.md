@@ -7,7 +7,7 @@ This section is the "planning" part. You should consider the types of presentati
 You can actually just say that they looked at it, and by default thats 100%.  It's really ultimately up to you.  Just don't be afraid of a little math.
 
 ### Dependancies
-This depends heavily on your implementation, but if you're having content built by hand, or if its being done by templates or some Content Management System or Author Tool you may need to see what all the capabilities are.
+This depends heavily on your implementation, but if you're having content built by hand, or if its being done by templates or some Content Management System or Author Tool you may need to see what all the capabilities are.  Developers may need information up front, and this directly effects other systems getting them what they need in order to do real-time scoring.
 
 ## Pass or Fail
 Within your content there is an approach to what passes or fails a student.  This may vary from presentation to presentation, but I've seen anything from just forcing the student to passed, to actually calculating and totaling up there performance.  In the design phase of a project, its a great idea to nail this down so developers designing these presentations can take advantage of SCORM to accomplish what is needed.
