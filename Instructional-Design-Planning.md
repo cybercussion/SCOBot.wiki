@@ -1,5 +1,11 @@
 I've worked with a variety of phases within developing and managing e-learning content.  It's not always cut and dry as to what peoples roles are, and we often get into overlap with what we know, what we don't know, and how to get results.  I'd like you (as a Instructional Designer) to not have to completely concern yourselves with the SCORM Standard (or any e-learning standard).  Thats for geeks and tech people.  You're focusing on the design which means itemizing out what makes your content tick.  Developers will use there tools (and mumbo jumbo) to translate that into communication with a Learning Management Server.  I will blend in what I feel should be the base understanding, and will also take it a little beyond so you can connect the dots with these concepts.
 
+## Scoring
+This section is the "planning" part. You should consider the types of presentations your building so you can define your scoring approach.  This requires you to essentially decide if everything get points or percents or fractions of points.  Commonly, when you have 10 questions and there all worth a point, its pretty simple math -
+7 correct out of 10 is 70%.  However, when you increase values of certain questions, they are worth more, because they are more important, or harder than other questions.  You can give something partial credit even so at minimum they get 0, but at maximum they could get 5.  So if they partially get it correct, they receive some value between 0 and 5.
+
+You can actually just say that they looked at it, and by default thats 100%.  It's really ultimately up to you.
+
 ## Pass or Fail
 Within your content there is an approach to what passes or fails a student.  This may vary from presentation to presentation, but I've seen anything from just forcing the student to passed, to actually calculating and totaling up there performance.  In the design phase of a project, its a great idea to nail this down so developers designing these presentations can take advantage of SCORM to accomplish what is needed.
 ### Dependancies
