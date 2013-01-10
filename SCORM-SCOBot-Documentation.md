@@ -46,7 +46,7 @@ var scorm = new SCORM_API({
  	completion_threshold: '1'   // uses cmi.progress_measure to equate cmi.completion_status
     });
 ```
-The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish, instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
+The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish (normal), instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
 
 There are a few events you should listen for in SCOBot so you can tell your SCO Player to similarly kick it's processes off.  Keep in mind my examples below are meant for you to modify.  I typically have a SCO Player or navigation that controls pages in a SCO, but you may just have a single page.  
 
