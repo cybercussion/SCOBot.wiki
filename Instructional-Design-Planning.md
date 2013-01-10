@@ -47,9 +47,11 @@ This means the content can compare its progress, to the threshold to decide comp
 Developers can also default this to a value internally if one is not made available by the above.  But, you need to work out if thats a global value, or something that has to be set per.  Work out those requirements and have the Developers implement it.
 
 ## Exit Types
-This is actually more important than I use to give it credit for.  You have a few exit strategies to consider since they have consequences on how the LMS handles learner attempts and the ability to resume.
+This is actually more important than I use to give it credit for.  You have a few exit strategies to consider since they have consequences on how the LMS handles learner attempts and the ability to resume.  SCORM doesn't really make any claims to how a LMS chooses to manage attempts, but does make it pretty clear about how it should behave based on the exit types used.
 * "" - This is undetermined.  SCO is unable to decide the exit type.
 * "normal" - This is a finish or submit style exit type.
 * "suspend" - Your allowing the student to come back and resume there attempt.
 * "time-out" - You had a timed task, and the time ran out.
 * "logout" - This is depreciated going forward, so I often ignore this as a option, but it will act like normal.
+
+Under the specification **"(undetermined)"**, **normal**, **time-out** and **logout** will create a new attempt of the student re-launches the SCO.  This means a clean attempt.
