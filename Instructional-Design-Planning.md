@@ -48,8 +48,8 @@ Developers can also default this to a value internally if one is not made availa
 
 ## Exit Types
 This is actually more important than I use to give it credit for.  You have a few exit strategies to consider since they have consequences on how the LMS handles learner attempts and the ability to resume.
-1. "" - This is undetermined.  SCO is unable to decide the exit type.
-1. "normal" - This is a finish or submit style exit type.
-1. "suspend" - Your allowing the student to come back and resume there attempt.
-1. "time-out" - You had a timed task, and the time ran out.
-1. "logout" - This is depreciated going forward, so I often ignore this as a option, but it will act like normal.
+* "" - This is undetermined.  SCO is unable to decide the exit type.
+* "normal" - This is a finish or submit style exit type.
+* "suspend" - Your allowing the student to come back and resume there attempt.
+* "time-out" - You had a timed task, and the time ran out.
+* "logout" - This is depreciated going forward, so I often ignore this as a option, but it will act like normal.
