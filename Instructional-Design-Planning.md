@@ -54,4 +54,4 @@ This is actually more important than I use to give it credit for.  You have a fe
 * "time-out" - You had a timed task, and the time ran out.
 * "logout" - This is depreciated going forward, so I often ignore this as a option, but it will act like normal.
 
-Under the specification **"(undetermined)"**, **normal**, **time-out** and **logout** will create a new attempt of the student re-launches the SCO.  This means a clean attempt.
+Under the specification **"(undetermined)"**, **normal**, **time-out** and **logout** will create a new attempt of the student re-launches the SCO.  This means a clean attempt.  SCORM Makes no rules on how a LMS stores prior attempts or even if they have to.  Food for thought.
