@@ -86,7 +86,7 @@ You can place this code similarly in the HTML or JavaScript portions of your cod
 1. interaction_mode : default is 'state'.  Can switch to 'journaled' for interaction history.  Verify your LMS or target LMS can support this.
 2. launch_data_type : default is 'querystring'.  I let you also specify json, however the specification doesn't mention allowing it.
 3. scorm_edition : default is '3rd'.  You could set this to 4th.  This is mostly a 'just in case' as far as specification support switching.
-4. completion_threshold : default is 0.  You could set this to a range between 0 and 1 that you want to default to.  This will be overridden by a value coming from the LMS however (if one is available).
+4. completion_threshold : default is 0.  You could set this to a range between 0 and 1 that you want to default to.  This will be overridden by a value coming from the LMS however (if one is available).  I can't tell you what complete is, your team must decide this.
 5. scaled_passing_score : default is 0.7.  You could set this to a range between 0 and 1 that you want to default to.  This will determine the students 'passed' or 'failed' success_status based on calculating the cmi.score.scaled value (lesser or greater than).
 6. Using Flash as a presentation layer?  I haven't written a (ActionScript) AS2 or AS3 Class for you to use yet, but its just ExternalInterface calls.  You just have to be careful because some rogue characters can mess up the XML communication that is used by ExternalInterface.
 
