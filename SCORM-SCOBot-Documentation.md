@@ -78,7 +78,7 @@ You can place this code similarly in the HTML or JavaScript portions of your cod
 #### SCORM_API Options
 1. debug : default is false.  If set to true, will trace messages in the browser console.
 2. throw_alerts : default is false.  This will throw JavaScript alert messages when errors are found.
-3. exit_type: default is 'suspend'.  You can set this to 'finish' to essentially complete the SCO on exit.
+3. exit_type: default is 'suspend'.  You can set this to 'normal' to essentially complete the SCO on exit.
 4. time_type: default is 'GMT'.  You can set this to 'UTC' or empty ''.  This will adjust the time format used by Interaction timestamps.
 5. use_standalone : default is true.  If you set this to false, it won't use the Local_API_1484_11 (LMS mimic)
 
