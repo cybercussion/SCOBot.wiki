@@ -55,3 +55,5 @@ This is actually more important than I use to give it credit for.  You have a fe
 * "logout" - This is depreciated going forward, so I often ignore this as a option, but it will act like normal.
 
 Under the specification **"(undetermined)"**, **normal**, **time-out** and **logout** will create a new attempt of the student re-launches the SCO.  This means a clean attempt.  SCORM Makes no rules on how a LMS stores prior attempts or even if they have to.  Food for thought.
+###What does this mean? 
+So when a student launches a SCO, they start off with a clean slate. They are in "ab-intio" (the beginning) of there session.  If the exit in anything else other than suspend, when they come back it will reset the attempt, and start a new one.  So any prior data, answers etc ... will be gone. 
