@@ -37,7 +37,7 @@ I've included the name space and some of the options you can pass into these whe
 var scorm = new SCORM_API({
  	debug: true,               // true or false
 	time_type: "GMT",          // UTC, GMT or ""
- 	exit_type: 'suspend',      // suspend or finish
+ 	exit_type: 'suspend',      // suspend or normal
  	success_status: 'unknown'  // passed, failed, unknown
     }),
     SB    = new SCOBot({
