@@ -1,4 +1,4 @@
-This will give you a general overview of what a SCORM CAM can accomplish.  Though its not necessarily meant to be manually created, you can do this with some basic tools.
+This will give you a general overview of what a SCORM CAM can accomplish. _Note: You may also hear this called a "PIF" a Package Interchange File._  Though its not necessarily meant to be manually created, you can do this with some basic tools.
 * A zipping tool (commonly built into the operating system)
 * A text editor like notepad, text edit, or something more advanced like Ultraedit, Oxygen, or Aptana Studio for editing the XML manifest.
 
