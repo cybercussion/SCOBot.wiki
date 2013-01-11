@@ -6,8 +6,6 @@ A CAM is the mechanism of delivering a content package to a Learning Management 
 
 ![CAM Directory](http://cybercussion.com/vault/CAMDirectory.png "CAM Directory")
 
-<img src="http://cybercussion.com/vault/CAMDirectory.png" title="CAM Directory" style="float: right;" />
-
 Along with the manifest, are all the schemas that validate the markup and metadata.  These are required to be found in the root of your package.  It would have been nice if they were in there own folder, but unfortunately the result ends up looking like what you see.
 
 This entire package needs to be self-contained.  Do not zip the parent folder that houses these files.  If you do, the package may fail to import due to the LMS being unable to locate the imsmanifest.xml in a sub folder of your package.
