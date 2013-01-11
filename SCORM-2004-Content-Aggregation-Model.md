@@ -4,7 +4,7 @@ This will give you a general overview of what a SCORM CAM can accomplish. _Note:
 
 A CAM is the mechanism of delivering a content package to a Learning Management Server that supports SCORM 2004.  It uses a manifest of information about that package called an imsmanifest.xml.  These include the sequence and navigation describing the organization of your content, resources they use, along with optional parameters to help better control the behaviors of your content.
 
-<div style="float: right;" markdown="1">
+<div style="float: right;">
 ![CAM Directory](http://cybercussion.com/vault/CAMDirectory.png "CAM Directory")
 </div>
 
