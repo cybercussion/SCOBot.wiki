@@ -33,7 +33,7 @@ The SCO itself may default, if a scaled passing score is not provided.  You need
 
 You decide what success is.  The content can decide right from wrong, but the full collection of that performance is commonly calculated by the content.  This is why its critical to get these requirements solidified for your development team.
 
-## Complete or Incomplete
+## Complete or Incomplete (or unknown)
 What is progress?  Is it flipping thru pages?  Watching a certain amount of a video? Is it answering at least 8 of the 10 questions?  You really define what progress is within the content.  Developers will implement this, but if you don't define it up front, it may cause re-work later in the project.
 
 You can really decide whats pushing the progress of the student based on a few approaches or use cases.
