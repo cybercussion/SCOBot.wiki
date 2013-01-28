@@ -3,7 +3,7 @@
 I'm doing my best to get this project documented.  I use it in several projects and have written hundreds of QUnit tests (and many more could always stand to be written).  I've broken down more Wiki pages to aid in helping you understand this project.  I can't teach you SCORM though, thats something you need to get familiar with on your own.
 
 You can visit the core of the documentation at [SCOBot Documentation](https://github.com/cybercussion/SCORM_API/wiki/SCORM-SCOBot-Documentation)
-Or about the [SCORM CAM Packaging](https://github.com/cybercussion/SCORM_API/wiki/SCORM-2004-Content-Aggregation-Model)
+Or about the [SCORM CAM Packaging.](https://github.com/cybercussion/SCORM_API/wiki/SCORM-2004-Content-Aggregation-Model)
 I've also included some base Instructional value to some of the decision making that goes into an approach building content.  This will be on-going for a little while, but you can view that [here.](https://github.com/cybercussion/SCORM_API/wiki/Instructional-Design-Planning)
 
 ### Tools:
