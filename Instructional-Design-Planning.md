@@ -48,6 +48,7 @@ Within the Content Aggregation Model or CAM (transport package to a Learning Man
 <adlcp:completionThreshold>0.75</adlcp:completionThreshold>
 ```
 This means the content can compare its progress, to the threshold to decide completed or incomplete.
+**Be aware, if you set completion threshold, the LMS will maintain the completion status if the SCO doesn't set one.**
 
 ### Conclusion
 Developers can also default this to a value internally if one is not made available by the above.  But, you need to work out if that's a global value, or something that has to be set per.  Work out those requirements and have the Developers implement it.
