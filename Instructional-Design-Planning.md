@@ -36,6 +36,12 @@ You decide what success is.  The content can decide right from wrong, but the fu
 ## Complete or Incomplete
 What is progress?  Is it flipping thru pages?  Watching a certain amount of a video? Is it answering at least 8 of the 10 questions?  You really define what progress is within the content.  Developers will implement this, but if you don't define it up front, it may cause re-work later in the project.
 
+You can really decide whats pushing the progress of the student based on a few approaches or use cases.
+* **Page Turns** - you can increment the progress as the student turns thru the pages in the SCO.
+* **Last Page** - you just set the progress to 100% on the very last page (no tracked progress though)
+* **% of Video** - you might have a single page SCO with a video.  You could base it on how much of the video they watched.
+* **Objectives** - Based on how many Objectives they completed within your SCO. 
+
 ### Dependencies
 Within the Content Aggregation Model or CAM (transport package to a Learning Management Server) you can actually pass the completion threshold _excerpt from the xml_:
 ``` xml
