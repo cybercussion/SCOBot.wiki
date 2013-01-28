@@ -6,6 +6,11 @@ This section is the "planning" part. You should consider the types of presentati
 
 You can actually just say that they looked at it, and by default that's 100%.  It's really ultimately up to you.  Just don't be afraid of a little math.
 
+Some example approaches and use cases:
+* **Objectives** - You've defined objectives per interaction, and all the scoring will be rolled up and calculated by SCOBot.
+* **DIY** - You could have a question per page. Its just a matter of incrementing the "correct" + 1 each time.  Then correct divided by total = your scaled score.  The correct total will equal your raw score.  Max can equal your total questions and min can equal zero. If scaled is greater than or equal to scaled passing score, they are passed.  Else, they are failed.
+* **Auto-Score** - You can't be bothered with math, everyone wins.  Set scaled score to 1, and success status to passed. I call this a happy ending.
+
 ### Dependencies
 This depends heavily on your implementation, but if you're having content built by hand, or if its being done by templates or some Content Management System or Author Tool you may need to see what all the capabilities are.  Developers may need information up front, and this directly effects other systems getting them what they need in order to do real-time scoring.
 
