@@ -67,6 +67,12 @@ $(SB).on('unload', function (e) {
         //SB.happyEnding();                           // Force student to passed, completed and 100%?
 	return false;
 });
+// Message Event
+$(SB).on('message', function (e) {
+        // Required by time_limit_action, if its "message" you need to present the student with it
+	player.showMessage(e.text); // Time Limit Exceeded!, or do your own.
+	return false;
+});
 // Exception Event
 $(SB).on('exception', function (e) {
 	// Do something to notify the student there was a exception (SCORM Failure)
