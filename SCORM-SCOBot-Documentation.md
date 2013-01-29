@@ -16,6 +16,17 @@ If you'd like the 'just add water' approach, I've written the 'js/scorm/SCOBot.j
 
 Lastly, you can take along the 'js/scorm/Local_API_1484_11' if you choose.  This will mimic the LMS so when you run this locally it will still 'talk' to what it thinks is the LMS.  It won't be able to store or persist any of your data between sessions, but it gives you a eye into how things are behaving in your content prior to deploying it.  Right now its not a full enforcement of the 2004 Specification, so you can break some rules, but it does a good job of tracing out the session's CMI object in the browser console as well as other messaging which aid in development.
 
+## Getting Aquatinted 
+SCOBot is going to do a lot of automatic stuff. It will be taking care of load, and unload.  It will self, start, and self exit.  You can still supplement your SCO with exit, finish, submit, save, save for later or other types of buttons to give the user some control.
+If max_time_allowed is supported, be aware SCOBot will automatically start the timer.  You can tell it to not do that, so you can control the view, and when it starts.
+The SCORM_API will auto commit on a Terminate call.  So don't feel like you have to double down on commit calls.  SCOBot will manage the exit type based on your default preferences, or if a time limit is hit.
+SCOBot also pools together launch data, comments from learner and student into objects, and as you'll see below will do time conversion to and from SCORM for you.  Please be aware of the differences between ISO 8601 Timestamps and Duration.  Those will be covered below, but rest assured its taking care of it.
+If you have any issues, or find any miscalculations within the project feel free to log a issue as others have done.
+
+About unloading; SCOBot will send a unload event your SCO Player can listen to.  That will allow you to wrap up calls you need to make, then SCOBot will fire your default exit, commit and terminate.
+
+I wanted to note one issue that came up with "use strict" on a LMS that was using "callee.caller" fishing for what was calling the LMS API's.  because of ```use strict``` that was blocking that request which was resulting in errors.  Please feel free to comment those lines out if your working with a legacy system and don't have control over them making those calls.
+
 ## Getting Started
 ### Implementation into your HTML
 These `<script>` tags can be added to your presentation layer to include them in your project(s).
