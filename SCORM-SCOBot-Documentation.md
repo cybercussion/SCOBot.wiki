@@ -109,7 +109,7 @@ I decided to make Launch Parameters more of a SCO Player level behavior(themes, 
 ### Start (default)
 
 ```javascript
-SB.start();
+SB.start(); // Note: SCOBot does this automatically
 ```
  
 Default Behavior triggered on 'load' event of Browser Window.  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success, completion status and will turn the Launch Data into an internal object.
@@ -150,6 +150,14 @@ SB.getEntry();
 ``` 
 
 Some LMS's may not support this and just return an empty string.  Because of this, I coded SCOBot to determine if it got suspend data to put it in a locally set 'resume' mode so its more reliable.  This can stop you from doing a number of things you'd do if you've already done them previously in another session.
+
+### Start Timer
+If you decided to start the timer your self, for SCO's that make use of max_time_allowed, you can kick this off yourself.  Note, you can't stop this once it starts
+
+```javascript
+SB.startTimer();
+```
+Based on the time_limit_action, you will either exit, or continue.  You will either get a message, or no message.  So if you use this feature, understand that SCOBot will fire messages informing you to take action at your player level.  SCOBot makes no attempt to pop alert boxes.  SCOBot will fire a event like unload, if we are commanded to exit, so you can wrap up your player activities, then terminate.
 
 ### Get Comments From LMS
 This is somewhat of a interesting gem in the specification where the SCO has read-only access to see if the Teacher made some comments about the content they are viewing.  They left space for a 'location' which could imply the page that they are viewing, however the LMS has no real vision into the contents page or page id that its viewing.  Maybe a teacher could type one in, or maybe its somehow tied to values in a imsmanifest...  Never-the-less, if the LMS supported the ability for the teacher to make some comments to the student I set this up to build out an array of comments for you to display in your SCO Player.
