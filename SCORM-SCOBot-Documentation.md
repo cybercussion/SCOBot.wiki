@@ -137,9 +137,11 @@ SB.setTotals({
 
 ### Mode (normal, browse, review)
 
+
 ```javascript
 SB.getMode();
 ``` 
+
 
 This will let you know what mode your Shareable Content Object (SCO) is in.  This is normally important incase you want to disable entry or behave differently.
 
