@@ -25,7 +25,7 @@ If you have any issues, or find any miscalculations within the project feel free
 
 About unloading; SCOBot will send a unload event your SCO Player can listen to.  That will allow you to wrap up calls you need to make, then SCOBot will fire your default exit, commit and terminate.
 
-I wanted to note one issue that came up with "use strict" on a LMS that was using "callee.caller" fishing for what was calling the LMS API's.  because of ```use strict``` that was blocking that request which was resulting in errors.  Please feel free to comment those lines out if your working with a legacy system and don't have control over them making those calls.
+I wanted to note one issue that came up with "use strict" on a LMS that was using "callee.caller" fishing for what was calling the LMS API's.  because of ```use strict``` that was blocking that request which was resulting in errors.  Please feel free to comment those lines out if you're working with a legacy system and don't have control over them making those calls.
 
 ## Getting Started
 ### Implementation into your HTML
