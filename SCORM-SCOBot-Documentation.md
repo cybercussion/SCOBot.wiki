@@ -137,13 +137,16 @@ SB.setTotals({
 
 ### Mode (normal, browse, review)
 
+
 ```javascript
 SB.getMode();
 ``` 
 
+
 This will let you know what mode your Shareable Content Object (SCO) is in.  This is normally important incase you want to disable entry or behave differently.
 
 ### Entry (ab-initio, resume, "")
+
 
 ```javascript
 SB.getEntry();
@@ -151,7 +154,9 @@ SB.getEntry();
 
 Some LMS's may not support this and just return an empty string.  Because of this, I coded SCOBot to determine if it got suspend data to put it in a locally set 'resume' mode so its more reliable.  This can stop you from doing a number of things you'd do if you've already done them previously in another session.
 
+
 ### Start Timer
+
 If you decided to start the timer your self, for SCO's that make use of max_time_allowed, you can kick this off yourself.  Note, you can't stop this once it starts
 
 ```javascript
