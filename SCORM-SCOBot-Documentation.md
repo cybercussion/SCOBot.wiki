@@ -157,6 +157,7 @@ If you decided to start the timer your self, for SCO's that make use of max_time
 ```javascript
 SB.startTimer();
 ```
+
 Based on the time_limit_action, you will either exit, or continue.  You will either get a message, or no message.  So if you use this feature, understand that SCOBot will fire messages informing you to take action at your player level.  SCOBot makes no attempt to pop alert boxes.  SCOBot will fire a event like unload, if we are commanded to exit, so you can wrap up your player activities, then terminate.
 
 ### Get Comments From LMS
