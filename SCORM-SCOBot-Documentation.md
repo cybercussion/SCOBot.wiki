@@ -90,6 +90,10 @@ $(SB).on('continue', function (e) {
 	player.continue(); // Advance past a page?  Do nothing?  Up to you.
 	return false;
 });
+// Comments from LMS
+$(SB).on('comments_lms', function(e) {
+    //e.data will return {Array} of {Object(s)}
+});
 // Exception Event
 $(SB).on('exception', function (e) {
 	// Do something to notify the student there was a exception (SCORM Failure)
