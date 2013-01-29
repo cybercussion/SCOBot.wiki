@@ -73,6 +73,12 @@ $(SB).on('message', function (e) {
 	player.showMessage(e.text); // Time Limit Exceeded!, or do your own.
 	return false;
 });
+// Continue Event
+$(SB).on('continue', function (e) {
+        // Required by time_limit_action, if its "continue" you may need to make a choice what to do.
+	player.continue(); // Advance past a page?  Do nothing?  Up to you.
+	return false;
+});
 // Exception Event
 $(SB).on('exception', function (e) {
 	// Do something to notify the student there was a exception (SCORM Failure)
