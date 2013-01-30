@@ -3,15 +3,15 @@
 I'm doing my best to get this project documented.  I use it in several projects and have written hundreds of QUnit tests (and many more could always stand to be written).  I've broken down more Wiki pages to aid in helping you understand this project.  I can't teach you SCORM though, thats something you need to get familiar with on your own.
 
 You can visit the core of the documentation at [SCOBot Documentation](https://github.com/cybercussion/SCORM_API/wiki/SCORM-SCOBot-Documentation)
-Or about the [SCORM CAM Packaging.](https://github.com/cybercussion/SCORM_API/wiki/SCORM-2004-Content-Aggregation-Model)
-I've also included some base Instructional value to some of the decision making that goes into an approach building content.  This will be on-going for a little while, but you can view that [here.](https://github.com/cybercussion/SCORM_API/wiki/Instructional-Design-Planning)
+or about the [SCORM CAM Packaging.](https://github.com/cybercussion/SCORM_API/wiki/SCORM-2004-Content-Aggregation-Model)
+I've also included some base Instructional value to some of the decision making that goes into an approach for building content.  This will be on-going for a little while, but you can view that [here.](https://github.com/cybercussion/SCORM_API/wiki/Instructional-Design-Planning)
 
 ### Tools:
-I've added a beta tool used to add some transparency to SCORM called "SCOverseer".  This is a bookmarklet that will allow you to display values occurring in a SCO you are testing with out having to wade thru seas of endless line items in the console, or logs on the LMS.
+I've added a beta tool used to add some transparency to SCORM called "SCOverseer".  This is a bookmarklet that will allow you to display values occurring in a SCO you are testing without having to wade thru seas of endless line items in the console, or logs on the LMS.
 
-[Test LMS Page](http://www.hivelms.com/test.html) - see Green Bookmarklet on that page (drag it to your bookmarks bar).  I'll find a better home for it later after I formally release it.  Please keep in mind this bookmarklet only works with SCORM 2004 right now.  I'll try to add support for SCORM 1.2 soon.
+[Test LMS Page](http://www.hivelms.com/test.html) - see the Green Bookmarklet on that page (drag it to your bookmarks bar).  I'll find a better home for it later after I formally release it.  Please keep in mind this bookmarklet only works with SCORM 2004 right now, but I'll try to add support for SCORM 1.2 soon.
 
-SCOBot and the SCORM_API use the console for logging if they are enabled.  So you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.
+SCOBot and the SCORM_API use the console for logging, if they are enabled, so that you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.
 
 ### SCORM Support/Guidance links
 * [ADL SCORM 2004 3rd Edition](http://www.adlnet.gov/capabilities/scorm/scorm-2004-3rd#tab-resources)
