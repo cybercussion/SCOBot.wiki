@@ -19,5 +19,6 @@ SCOBot and the SCORM_API use the console for logging, if they are enabled, so th
 * [Visual Guide SCORM 1.2 & 2004](http://bit.ly/zKxBFr)
 * [SCORM Poster](http://scorm.com/wp-content/assets/scorm_ref_poster/RusticiSCORMPoster.pdf)  Please note: at the time I linked this there are some discrepancies in this document.
 * [Brandon Bradley's XMind Diagram](http://www.xmind.net/share/brandonbradley/xmind-421310/)
+* [Gist example: CMI Object Post session](https://gist.github.com/4675334)
 * [LMS Runtime](http://scorm.com/scorm-explained/technical-scorm/run-time/)
 * [Test Wrapper](http://www.ostyn.com/standards/scorm/samples/scorm2004testwrapwrap.htm)
