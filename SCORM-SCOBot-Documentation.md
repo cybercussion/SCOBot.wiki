@@ -141,12 +141,12 @@ SB.start(); // Note: SCOBot does this automatically
  
 Default Behavior triggered on 'load' event of Browser Window.  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success, completion status and will turn the Launch Data into an internal object.
 
-### About single calls direct to LMS (un-supported by SCOBot)
-From time to time you may find yourself needing to set/get a value thats not supported by SCOBot.  I felt it wasn't in my best interest to make a renamed API call for a single 'cmi.x' type request.  To do that, do the following:
+### About single calls direct to LMS aka 1:1 calls
+From time to time you may find yourself needing to set/get a value thats not supported by a SCOBot API directly.  I felt it wasn't in my best interest to make a renamed API call for a single 'cmi.x' type request.  To do that, do the following:
 ```javascript
-scorm.setvalue('cmi.score.raw', 'value'); // Beware of the specification character limits and RO/WO access
+SB.setvalue('cmi.learner_preferences.audio_level', '0.4'); // Beware of the specification character limits and RO/WO access
 //or
-scorm.getvalue('cmi.score.raw');
+SB.getvalue('cmi.learner_preferences.audio_captioning');
 ```
 Depending on your implementation you may do this a bit.  If you find yourself actually having to code logic in your content, send me a email or branch the project and feel free to add the given functionality.
 
