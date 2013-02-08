@@ -49,7 +49,8 @@ var scorm = new SCORM_API({
  	debug: true,               // true or false
 	time_type: "GMT",          // UTC, GMT or ""
  	exit_type: 'suspend',      // suspend, finish
- 	success_status: 'unknown'  // passed, failed, unknown
+ 	success_status: 'unknown',  // passed, failed, unknown
+        cmi: your_own_runtime_data  // optional way to pass in a customize runtime object for non-LMS
     }),
     SB    = new SCOBot({
  	interaction_mode: 'state',  // state or journaled
@@ -117,6 +118,7 @@ You can place this code similarly in the HTML or JavaScript portions of your cod
 3. exit_type: default is 'suspend'.  You can set this to 'finish' to essentially complete the SCO on exit.
 4. time_type: default is 'GMT'.  You can set this to 'UTC' or empty ''.  This will adjust the time format used by Interaction timestamps.
 5. use_standalone : default is true.  If you set this to false, it won't use the Local_API_1484_11 (LMS mimic)
+6. cmi: default is null.  If you have a non-LMS solution, you can force runtime data similar to that found in Local_API_1484_11.js with any threshold, behavior changes.  Or this is where you'd push in the runtime data retrieved from local storage, cookie or server call.
 
 #### SCOBot Options
 1. interaction_mode : default is 'state'.  Can switch to 'journaled' for interaction history.  Verify your LMS or target LMS can support this.
