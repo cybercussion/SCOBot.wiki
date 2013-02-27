@@ -340,7 +340,7 @@ SB.setInteraction({
 	timestamp: startTime,                        // {Object} date start
 	correct_responses: [                         // {Array}
 		{                                        // {Object}
-			pattern: ["a","b"]                   // {Array}
+			pattern: ["a","b"]                   // {Array} of short identifier types SPM: 10
 		}
 	],
 	weighting: '1',                              // {String}
