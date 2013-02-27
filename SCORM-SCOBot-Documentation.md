@@ -327,6 +327,8 @@ SB.setInteraction({
 ``` 
 
 #### Choice
+The order of short identifiers in the answer (pattern or response) is insignificant
+This is a lot like Sequence, but this is where they have distinction
 
 ```javascript
 SB.setInteraction({
@@ -385,6 +387,7 @@ SB.setInteraction({
 ``` 
 
 #### Sequencing
+The order of short identifiers in the answer (pattern or response) is significant
 
 ```javascript
 SB.setInteraction({
