@@ -56,7 +56,8 @@ var scorm = new SCORM_API({
  	interaction_mode: 'state',  // state or journaled
  	scaled_passing_score: '0.7', // uses cmi.score.scaled to equate cmi.success_status
  	completion_threshold: '1',   // uses cmi.progress_measure to equate cmi.completion_status
-        initiate_timer: false       // if max_time_allowed, you can set the timer vs. SCOBot
+        initiate_timer: false,       // if max_time_allowed, you can set the timer vs. SCOBot
+        scorm_strict: true           // Setting this to false will turn off the attempts to truncate data that exceeds the SPM's commonly supported by LMS's.
     });
 ```
 The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish, instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
@@ -128,6 +129,7 @@ You can place this code similarly in the HTML or JavaScript portions of your cod
 5. scaled_passing_score : default is 0.7.  You could set this to a range between 0 and 1 that you want to default to.  This will determine the students 'passed' or 'failed' success_status based on calculating the cmi.score.scaled value (lesser or greater than).
 6. Using Flash as a presentation layer?  I haven't written a (ActionScript) AS2 or AS3 Class for you to use yet, but its just ExternalInterface calls.  You just have to be careful because some rogue characters can mess up the XML communication that is used by ExternalInterface.
 7. initiate_timer: default is true.  You can set this to false if you want to kick the timer off yourself.  Like if you want to make sure everything is fully loaded before you start it.  Else SCOBot will manage it the moment it finishes the 'start' method post load.
+8. scorm_strict: default is true.  Certain times you may exceed limits accidentally.  If this happens, data gets lost.  This is a ongoing effort as of March 2013 to begin to truncate areas of common problems so you don't lose student data or interactivity.  If you don't care about this, set it to false.
 
 ### Pre-Flight
 It's very important you make considerations about features and support you're going to look into deploying your content on a Learning Management Server.  Not every LMS is created equal, so you'll want to get a base pulse on what SCORM version they support, as this will either narrow or expand the scope of what you'll be able to do.  The differences in SCORM 1.2 and 2004 are highly notable, and there are subtle differences in some of the namespaces available.
