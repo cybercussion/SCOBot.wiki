@@ -496,7 +496,7 @@ SB.setInteraction({
 			pattern: {                                  // {Object}
  				order_matters: false,                   // {Boolean}
 				answers: [                              // {Array}
-  					["step_1", {min: 5, max: 6}],       // {Arraya} that accepts {String} or {Object} number range
+  					["step_1", {min: 5, max: 6}],       // {Array} that accepts {String} or {Object} number range
 					["step_2", "answer_1"],
  	 	 	 	 	["step_3", "answer_3"]
  	 	 	 	]
@@ -504,7 +504,7 @@ SB.setInteraction({
 		}
 	],
 	weighting: '1',                                     // {String}
-	learner_response: "10.5",                           // {String}
+	learner_response: "10.5",                           // {Array}  // Need to correct this example. Coming soon!
 	result: 'correct',                                  // {String} correct, incorrect, neutral
 	latency: endTime,                                   // {Object} date end (optional)
 	description: "Fill in a random decimal like 10.5."  // {String} question commonly
