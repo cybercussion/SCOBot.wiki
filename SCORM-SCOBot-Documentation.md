@@ -479,6 +479,33 @@ SB.setInteraction({
 });
 ``` 
 
+#### Performance
+
+```javascript
+SB.setInteraction({
+	id: '7',                                            // {String}
+	type: 'performance',                                    // {String}
+	objectives: [                                       // {Array}
+		{                                               // {Object}
+			id: '7_1'                                   // {String}
+		}
+	],
+	timestamp: startTime,                               // {Object} date start
+	correct_responses:  [                               // {Array}
+		{                                               // {Object}
+			pattern: {                                  // {Object} only one allowed
+  				min: 10,
+				max: 11
+			}
+		}
+	],
+	weighting: '1',                                     // {String}
+	learner_response: "10.5",                           // {String}
+	result: 'correct',                                  // {String} correct, incorrect, neutral
+	latency: endTime,                                   // {Object} date end (optional)
+	description: "Fill in a random decimal like 10.5."  // {String} question commonly
+});
+``` 
 #### Numeric
 
 ```javascript
