@@ -494,11 +494,12 @@ SB.setInteraction({
 	correct_responses:  [                               // {Array}
 		{                                               // {Object}
 			pattern: {                               // {Object}
- 				order_matters: false,           // {Boolean}
-				answers: [                            // Array
-  					["step_1", {min: 5, max: 6}],  // accepts {String} or {Object} range
+ 				order_matters: false,                 // {Boolean}
+				answers: [                               // Array
+  					["step_1", {min: 5, max: 6}],     // accepts {String} or {Object} range
 					["step_2", "answer_1"],
  	 	 	 	 	["step_3", "answer_3"]
+ 	 	 	 	]
 			}
 		}
 	],
