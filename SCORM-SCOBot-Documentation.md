@@ -494,9 +494,9 @@ SB.setInteraction({
 	correct_responses:  [                               // {Array}
 		{                                               // {Object}
 			pattern: {                             // {Object} // only one allowed
-                             min: 10,
-                             max: 11
-                        }
+  				min: 10,
+				max: 11
+			}
 		}
 	],
 	weighting: '1',                                     // {String}
