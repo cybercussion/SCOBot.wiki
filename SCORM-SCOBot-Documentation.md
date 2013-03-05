@@ -493,10 +493,10 @@ SB.setInteraction({
 	timestamp: startTime,                               // {Object} date start
 	correct_responses:  [                               // {Array}
 		{                                               // {Object}
-			pattern: {                               // {Object}
+			pattern: {                                  // {Object}
  				order_matters: false,                   // {Boolean}
-				answers: [                                 // Array
-  					["step_1", {min: 5, max: 6}],       // accepts {String} or {Object} range
+				answers: [                              // Array
+  					["step_1", {min: 5, max: 6}],       // accepts {String} or {Object} number range
 					["step_2", "answer_1"],
  	 	 	 	 	["step_3", "answer_3"]
  	 	 	 	]
@@ -524,7 +524,7 @@ SB.setInteraction({
 	timestamp: startTime,                               // {Object} date start
 	correct_responses:  [                               // {Array}
 		{                                               // {Object}
-			pattern: {                                  // {Object} only one allowed
+			pattern: {                                  // {Object} number range, only one allowed
   				min: 10,
 				max: 11
 			}
