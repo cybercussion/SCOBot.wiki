@@ -484,7 +484,7 @@ SB.setInteraction({
 ```javascript
 SB.setInteraction({
 	id: '7',                                            // {String}
-	type: 'performance',                                    // {String}
+	type: 'performance',                                // {String}
 	objectives: [                                       // {Array}
 		{                                               // {Object}
 			id: '7_1'                                   // {String}
