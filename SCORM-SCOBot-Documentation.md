@@ -495,8 +495,8 @@ SB.setInteraction({
 		{                                               // {Object}
 			pattern: {                                  // {Object}
  				order_matters: false,                   // {Boolean}
-				answers: [                              // Array
-  					["step_1", {min: 5, max: 6}],       // accepts {String} or {Object} number range
+				answers: [                              // {Array}
+  					["step_1", {min: 5, max: 6}],       // {Arraya} that accepts {String} or {Object} number range
 					["step_2", "answer_1"],
  	 	 	 	 	["step_3", "answer_3"]
  	 	 	 	]
