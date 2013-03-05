@@ -493,7 +493,7 @@ SB.setInteraction({
 	timestamp: startTime,                               // {Object} date start
 	correct_responses:  [                               // {Array}
 		{                                               // {Object}
-			pattern: {                              // {Object} only one allowed
+			pattern: {                                  // {Object} only one allowed
   				min: 10,
 				max: 11
 			}
