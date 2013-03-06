@@ -46,6 +46,62 @@ function lmsConnected() {
     API.path.Initialize("");
     API.startTime = new Date().getTime();
 }
+
+// centisecsToISODuration for SCORM 2004
+function centisecsToISODuration(n, bPrecise) {
+    var str = "P",
+        nCs = Math.max(n, 0),
+        nY = 0,
+        nM = 0,
+        nD = 0,
+        nH,
+        nMin;
+    // Next set of operations uses whole seconds
+    //with (Math) { //argumentatively considered harmful
+    nCs = Math.round(nCs);
+    if (bPrecise === true) {
+        nD = Math.floor(nCs / 8640000);
+    } else {
+        nY = Math.floor(nCs / 3155760000);
+        nCs -= nY * 3155760000;
+        nM = Math.floor(nCs / 262980000);
+        nCs -= nM * 262980000;
+        nD = Math.floor(nCs / 8640000);
+    }
+    nCs -= nD * 8640000;
+    nH = Math.floor(nCs / 360000);
+    nCs -= nH * 360000;
+    nMin = Math.floor(nCs / 6000);
+    nCs -= nMin * 6000;
+    //}
+    // Now we can construct string
+    if (nY > 0) {
+        str += nY + "Y";
+    }
+    if (nM > 0) {
+        str += nM + "M";
+    }
+    if (nD > 0) {
+        str += nD + "D";
+    }
+    if ((nH > 0) || (nMin > 0) || (nCs > 0)) {
+        str += "T";
+        if (nH > 0) {
+            str += nH + "H";
+        }
+        if (nMin > 0) {
+            str += nMin + "M";
+        }
+        if (nCs > 0) {
+            str += (nCs / 100) + "S";
+        }
+    }
+    if (str === "P") {
+        str = "PT0H0M0S";
+    }
+    // technically PT0S should do but SCORM test suite assumes longer form.
+    return str;
+}
 // initSCO Method
 function initSCO() {
     // Search for LMS API
@@ -73,10 +129,14 @@ function initSCO() {
 
 // Exit SCO Method
 function exitSCO() {
+    var session_secs;
+    API.endTime = new Date().getTime();
     API.path.SetValue('cmi.completion_status', "completed");
     API.path.SetValue('cmi.success_status', 'passed');
     API.path.SetValue('cmi.score.scaled', '1');
     // Could save session time, but it would take a little more code.
+    session_secs = (API.endTime - API.startTime) / 1000;
+    API.path.SetValue('cmi.session_time", centisecsToISODuration(session_secs * 100, true));
     API.path.Commit("");
     API.path.Terminate("");
 }
