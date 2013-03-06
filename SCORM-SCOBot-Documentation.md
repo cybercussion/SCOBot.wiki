@@ -504,10 +504,14 @@ SB.setInteraction({
 		}
 	],
 	weighting: '1',                                     // {String}
-	learner_response: "10.5",                           // {Array}  // Need to correct this example. Coming soon!
+	learner_response: [,                                // {Array}
+		["step_1", "5.148"],
+		["step_2", "answer_1"],
+		["step_3", "answer_3]
+	]
 	result: 'correct',                                  // {String} correct, incorrect, neutral
 	latency: endTime,                                   // {Object} date end (optional)
-	description: "Fill in a random decimal like 10.5."  // {String} question commonly
+	description: "Match some values and fill in a decimal."  // {String} question commonly
 });
 ``` 
 #### Numeric
