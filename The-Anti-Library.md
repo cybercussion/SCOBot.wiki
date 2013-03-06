@@ -7,7 +7,7 @@ This really depends on what your doing.  I often poke fun at 'powerpoint' SCO's 
 1. You may already have a proven/tested system of executing content.  Re-writing something custom could open yourself up to issues, but you can duplicate that consistency.
 2. You may be benefiting from a up or down conversion from SCORM 1.2 to 2004 or vice versa.  You may even have a library that also support AICC.  All these swiss army knife type approaches are hitting your bandwidth though.
 3. Looking for richer feedback, logging and get/set management all rolled up is handy.  As you'll see below there is next to no error control vs. what you'd get with a library.
-4. For the features you are using, you don't want them buried all over your content objects.
+4. For the features you are using, you don't want SCORM logic buried all over your content objects.
 
 ## Bandwidth
 If bandwidth is a concern for you, and all you are doing is loading, initializing, setting a score, completion, and success then committing and terminating, then no hauling around everything is a bit extreme.
