@@ -556,9 +556,9 @@ SB.setInteraction({
 		}
 	],
 	timestamp: startTime,                          // {Object} date start
-	correct_responses: [
+	correct_responses: [                            // {Array} ** Only supports 1 correct answer pattern
 		{                                          // {Object}
-			pattern: "strongly_agree"              // {String}
+			pattern: "strongly_agree"              // {String} SPM 10
 		}
 	],
 	weighting: '1',                                // {String}
