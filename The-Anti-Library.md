@@ -6,13 +6,14 @@ This really depends on what your doing.  I often poke fun at 'powerpoint' SCO's 
 ## Lets first talk about possible benefits from a library:
 1. You may already have a proven/tested system of executing content.  Re-writing something custom could open yourself up to issues, but you can duplicate that consistency.
 2. You may be benefiting from a up or down conversion from SCORM 1.2 to 2004 or vice versa.  You may even have a library that also support AICC.  All these swiss army knife type approaches are hitting your bandwidth though.
+3. Looking for richer feedback, logging and get/set management all rolled up is handy.  As you'll see below there is next to no error control vs. what you'd get with a library.
 
 ## Bandwidth
 If bandwidth is a concern for you, and all you are doing is loading, initializing, setting a score, completion, and success then committing and terminating, then no hauling around everything is a bit extreme.
 Specially with mobile devices and low bandwidth situations you'd want to maximize your approach.  Now you may not of even known what the bare minimum even was, and actually its mostly just Initialize and Terminate.  However, if you want to see a score, success and completion listed as well as possibly session time, you'll have to do just a little more work.
 
 ## Example
-Please note the following example is void of error management, and mostly assumes a connection.
+Please note the following example is void of error management, and mostly assumes a connection.  That could be tacked on, but for now its going to try to connect to the API_1484_11 (LMS) and then initialize.  On exit, it will set the exit type, completion, success, score scaled, commit and terminate.
 ``` javascript
 var API {
         connection: false,
