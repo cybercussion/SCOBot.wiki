@@ -315,9 +315,9 @@ SB.setInteraction({
 		}
 	],
 	timestamp: startTime,                // {Object} date start
-	correct_responses: [                 // {Array}
+	correct_responses: [                 // {Array} ** Only supports one correct answer **
 		{                                // {Object}
-			pattern: 'true'              // {String} true or false
+			pattern: 'true'              // {String} true or false 
 		}
 	],
 	weighting: '1',                      // {String}
@@ -342,9 +342,9 @@ SB.setInteraction({
 		}
 	],
 	timestamp: startTime,                        // {Object} date start
-	correct_responses: [                         // {Array}
+	correct_responses: [                         // {Array} ** Only supports 10 patterns **
 		{                                        // {Object}
-			pattern: ["a","b"]                   // {Array} of short identifier types SPM: 10 and a max length of 36
+			pattern: ["a","b"]                   // {Array} of short identifier types SPM: 10, max length of 36
 		}
 	],
 	weighting: '1',                              // {String}
@@ -369,8 +369,8 @@ SB.setInteraction({
 	timestamp: startTime,                                   // {Object} date start
 	correct_responses: [                                    // {Array}
 		{                                                   // {Object}
-			pattern: [                                      // {Array}
-				["tile_1", "target_2"],                     // {Array} of {String}s
+			pattern: [                                      // {Array} ** Only supports 5 patterns **
+				["tile_1", "target_2"],                     // {Array} of {String} Short Identifiers SPM 10 with a max length of 36
 				["tile_2", "target_1"],
 				["tile_3", "target_3"]
 			]
