@@ -47,7 +47,7 @@ function lmsConnected() {
     API.startTime = new Date().getTime();
 }
 
-// centisecsToISODuration for SCORM 2004
+// centisecsToISODuration for SCORM 2004 (Needed for Session Time)
 function centisecsToISODuration(n, bPrecise) {
     var str = "P",
         nCs = Math.max(n, 0),
