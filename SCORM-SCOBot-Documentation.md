@@ -303,6 +303,9 @@ For Interaction(s) timestamp its marked using a ISO 8601 time stamp.  Based on t
 Latency is recorded in a PTHMS based format.  I allow you to just pass the date objects from your interactions instead of being bothered with this.  If you pass a start time (timestamp) and a end time (latency) I will calculate and format latency for you.
 Please be mindful of each interaction type, as the formats for what they are expecting differ from type to type.  If you encounter any problems, its most likely due to passing a object where an array was expected as an example.  Console log should help you clear up any issues, since there is a bit of data to convey. 
 _Special Note: There are some "min[:]max" style formatting for numeric response patterns that are not implemented yet.  If you encounter a need for this, it will need to be extended further to support that._
+
+Please keep in mind the values that exceed the SPM (Smallest Permitted Maximum) could knock out you of compliance which in turns shaves down your portability to other LMS systems.  You can make decisions to break these, if you know the LMS supports more.  The LMS may truncate the values, as a result.  ADL makes mention that this is the lowest number they want people to support, but they can choose to support a higher number.
+
 #### True False
 
 ```javascript
