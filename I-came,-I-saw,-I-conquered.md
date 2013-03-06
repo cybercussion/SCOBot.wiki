@@ -136,7 +136,7 @@ function exitSCO() {
     API.path.SetValue('cmi.score.scaled', '1');
     // Could save session time, but it would take a little more code.
     session_secs = (API.endTime - API.startTime) / 1000;
-    API.path.SetValue('cmi.session_time", centisecsToISODuration(session_secs * 100, true));
+    API.path.SetValue('cmi.session_time', centisecsToISODuration(session_secs * 100, true));
     API.path.Commit("");
     API.path.Terminate("");
 }
