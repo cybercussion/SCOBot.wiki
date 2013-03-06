@@ -1,4 +1,5 @@
-I often get asked > Do I really need a library or framework for my content?
+I often get asked...
+> Do I really need a library or framework for my content?
 
 This really depends on what your doing.  I often poke fun at 'powerpoint' SCO's that simply act as presentations, but normally go the extra extent of giving the student credit for visiting it.  And you're right, there isn't much reason to lug around 30+ Kilobytes of infrastructure if your only using <1% of it.  These presentations do have a valid place in learning.
 
@@ -11,6 +12,7 @@ If bandwidth is a concern for you, and all you are doing is loading, initializin
 Specially with mobile devices and low bandwidth situations you'd want to maximize your approach.  Now you may not of even known what the bare minimum even was, and actually its mostly just Initialize and Terminate.  However, if you want to see a score, success and completion listed as well as possibly session time, you'll have to do just a little more work.
 
 ## Example
+Please note the following example is void of error management, and mostly assumes a connection.
 ``` javascript
 var API {
         connection: false,
