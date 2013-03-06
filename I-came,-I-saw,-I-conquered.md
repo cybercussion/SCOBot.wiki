@@ -1,0 +1,85 @@
+I often get asked > Do I really need a library or framework for my content?
+
+This really depends on what your doing.  I often poke fun at 'powerpoint' SCO's that simply act as presentations, but normally go the extra extent of giving the student credit for visiting it.  And you're right, there isn't much reason to lug around 30+ Kilobytes of infrastructure if your only using <1% of it.  These presentations do have a valid place in learning.
+
+## Lets first talk about possible benefits from a library:
+1. You may already have a proven/tested system of executing content.  Re-writing something custom could open yourself up to issues, but you can duplicate that consistency.
+2. You may be benefiting from a up or down conversion from SCORM 1.2 to 2004 or vice versa.  You may even have a library that also support AICC.  All these swiss army knife type approaches are hitting your bandwidth though.
+
+## Bandwidth
+If bandwidth is a concern for you, and all you are doing is loading, initializing, setting a score, completion, and success then committing and terminating, then no hauling around everything is a bit extreme.
+Specially with mobile devices and low bandwidth situations you'd want to maximize your approach.  Now you may not of even known what the bare minimum even was, and actually its mostly just Initialize and Terminate.  However, if you want to see a score, success and completion listed as well as possibly session time, you'll have to do just a little more work.
+
+## Example
+``` javascript
+var API {
+        connection: false,
+        path: false,
+        startTime: {}
+    };
+
+// FindAPI Method
+function findAPI(win) {
+    var attempts = 0, limit = 500;
+    while ((!win.API && !win.API_1484_11) && (win.parent) && (win.parent !== win) && (attempts <= limit)) {
+        attempts += 1;
+        win = win.parent;
+    }
+    if (win.API_1484_11) {//SCORM 2004-specific API.
+        API.version = "2004";
+        //Set version
+        API.path = win.API_1484_11;
+    /*} else if (win.API) {//SCORM 1.2-specific API
+        API.version = "1.2";
+        //Set version
+        API.path = win.API;*/
+    } else {
+        return false;
+    }
+    return true;
+}
+
+// LMS Connected Method
+function lmsConnected() {
+    API.path.Initialize("");
+    API.startTime = new Date().getTime();
+}
+// initSCO Method
+function initSCO() {
+    // Search for LMS API
+    var win;
+    try {
+        win = window.parent;
+        if (win && win !== window) {
+            findAPI(window.parent);
+        }
+    } catch (e) {/* Cross Domain issue */
+    }
+    if (!API.path) {
+        try {
+            win = window.top.opener;
+            findAPI(win);
+        } catch (ee) {/* Cross domain issue */}
+    }
+    if (API.path) {
+        API.connection = true;
+        lmsConnected();
+        return true;
+    }
+    // I was unable to locate an API for communication;
+}
+
+// Exit SCO Method
+function exitSCO() {
+    API.path.SetValue('cmi.completion_status', "completed");
+    API.path.SetValue('cmi.success_status', 'passed');
+    API.path.SetValue('cmi.score.scaled', '1');
+    // Could save session time, but it would take a little more code.
+    API.path.Commit("");
+    API.path.Terminate("");
+}
+
+// Events for Load/Unload
+$(window).bind('load', initSCO);
+$(window).bind('unload', exitSCO);
+```
