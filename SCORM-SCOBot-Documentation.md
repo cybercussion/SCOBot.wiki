@@ -403,9 +403,9 @@ SB.setInteraction({
 		}
 	],
 	timestamp: startTime,                       // {Object} date start
-	correct_responses: [                        // {Array}
+	correct_responses: [                        // {Array} ** Only supports 5 patterns
 		{                                       // {Object}
-			pattern: ["c","b","a"]              // {Array}
+			pattern: ["c","b","a"]              // {Array} Short Identifiers SPM 10, max length 36
 		}
 	],
 	weighting: '1',                             // {String}
@@ -556,7 +556,7 @@ SB.setInteraction({
 		}
 	],
 	timestamp: startTime,                          // {Object} date start
-	correct_responses: [                            // {Array} ** Only supports 1 correct answer pattern
+	correct_responses: [                           // {Array} ** Only supports 1 correct answer pattern
 		{                                          // {Object}
 			pattern: "strongly_agree"              // {String} SPM 10
 		}
