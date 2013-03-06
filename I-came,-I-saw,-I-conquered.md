@@ -131,6 +131,7 @@ function initSCO() {
 function exitSCO() {
     var session_secs;
     API.endTime = new Date().getTime();
+    API.path.SetValue('cmi.exit', 'normal');
     API.path.SetValue('cmi.completion_status', "completed");
     API.path.SetValue('cmi.success_status', 'passed');
     API.path.SetValue('cmi.score.scaled', '1');
