@@ -491,11 +491,11 @@ SB.setInteraction({
 		}
 	],
 	timestamp: startTime,                               // {Object} date start
-	correct_responses:  [                               // {Array}
+	correct_responses:  [                               // {Array} Support for 5
 		{                                               // {Object}
 			pattern: {                                  // {Object}
  				order_matters: false,                   // {Boolean}
-				answers: [                              // {Array}
+				answers: [                              // {Array} Up to 125 choice(10), literal(250)
   					["step_1", {min: 5, max: 6}],       // {Array} that accepts {String} or {Object} number range
 					["step_2", "answer_1"],
  	 	 	 	 	["step_3", "answer_3"]
