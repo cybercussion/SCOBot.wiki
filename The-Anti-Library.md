@@ -13,6 +13,8 @@ This really depends on what your are doing.  I often poke fun at 'powerpoint' SC
 If bandwidth is a concern for you, and all you are doing is loading, initializing, setting a score, completion, and success then committing and terminating, then no hauling around everything is a bit extreme.
 Specially with mobile devices and low bandwidth situations you'd want to maximize your approach.  Now you may not of even known what the bare minimum even was, and actually its mostly just Initialize and Terminate.  However, if you want to see a score, success and completion listed as well as possibly session time, you'll have to do just a little more work.
 
+Couple solutions to lighten the load and take advantage of the users caching ability would be to point all your content to CDN's or a central media server.  You gain a dependency on that domain/server being available, but it beats pushing the same file into all your SCO's.  Sites like Cloudflare.com are great examples of free ways to host or work with already hosted scripts like http://cdnjs.com.
+
 ## Example
 Please note the following example is void of error management, and mostly assumes a connection.  That could be tacked on, but for now its going to try to connect to the API_1484_11 (LMS) and then initialize.  On exit, it will set the exit type, completion, success, score scaled, commit and terminate.
 ``` javascript
