@@ -1,7 +1,7 @@
 I often get asked...
 > Do I really need a library or framework for my content?
 
-This really depends on what your doing.  I often poke fun at 'powerpoint' SCO's that simply act as presentations, but normally go the extra extent of giving the student credit for visiting it.  And you're right, there isn't much reason to lug around 30+ Kilobytes of infrastructure if your only using <1% of it.  That said, these type of presentations do have a valid place in learning.
+This really depends on what your are doing.  I often poke fun at 'powerpoint' SCO's that simply act as presentations, but normally go the extra extent of giving the student credit for visiting it.  And you're right, there isn't much reason to lug around 30+ Kilobytes of infrastructure if you're only using <1% of it.  That said, these type of presentations do have a valid place in learning.
 
 ## Lets first talk about possible benefits from a library:
 1. You may already have a proven/tested system of executing content.  Re-writing something custom could open yourself up to issues, but you can duplicate that consistency.
