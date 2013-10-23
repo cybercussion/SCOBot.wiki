@@ -9,7 +9,7 @@ I've also included some base Instructional value to some of the decision making 
 ### Tools:
 I've added a beta tool used to add some transparency to SCORM called "SCOverseer".  This is a bookmarklet that will allow you to display values occurring in a SCO you are testing without having to wade thru seas of endless line items in the console, or logs on the LMS.
 
-[Test LMS Page](http://www.hivelms.com/test.html) - see the Green Bookmarklet on that page (drag it to your bookmarks bar).  I'll find a better home for it later after I formally release it.  Please keep in mind this bookmarklet only works with SCORM 2004 right now, but I'll try to add support for SCORM 1.2 soon.
+[SCOverseer](http://www.cybercussion.com/bookmarklets/SCORM/) - see the Bookmarklet button on that page (drag it to your bookmarks bar).  Directions on page.
 
 SCOBot and the SCORM_API use the console for logging, if they are enabled, so that you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.
 
