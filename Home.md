@@ -2,7 +2,8 @@
 
 ***
 
-I'm doing my best to get this project documented.  I use it in several projects and have written hundreds of QUnit tests (and many more could always stand to be written).  I've broken down more Wiki pages to aid in helping you understand this project.  I can't teach you SCORM though, thats something you need to get familiar with on your own.
+Developers, purpose of this is to take the heat of implementing SCORM in your content.  I realize a lot of people are using 3rd Party tools now to construct content, but I know there are still quite a bit of people building custom games, quizzes and tests.
+This project is meant to encompass as full implementation capability of SCORM 2004 covering all the basics, plus supplying friendly API's to allow you to more easily record Interactions, Objectives and roll up the scoring.
 
 You can visit the core of the documentation at [SCOBot Documentation](https://github.com/cybercussion/SCORM_API/wiki/SCORM-SCOBot-Documentation)
 or about the [SCORM CAM Packaging.](https://github.com/cybercussion/SCORM_API/wiki/SCORM-2004-Content-Aggregation-Model)
