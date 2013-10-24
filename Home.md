@@ -36,3 +36,5 @@ Look, I realize 90%+ of SCORM users treat the content like a "I was here" scenar
 * [Gist example: CMI Object Post session](https://gist.github.com/4675334)
 * [LMS Runtime](http://scorm.com/scorm-explained/technical-scorm/run-time/)
 * [Test Wrapper](http://www.ostyn.com/standards/scorm/samples/scorm2004testwrapwrap.htm)
+
+![Bot](http://cybercussion.com/SCOBot/css/img/SCOBot_wall_right.jpg) 
