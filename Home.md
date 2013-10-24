@@ -4,6 +4,11 @@
 
 Developers, purpose of this is to take the heat of implementing SCORM in your content.  I realize a lot of people are using 3rd Party tools now to construct content, but I know there are still quite a bit of people building custom games, quizzes and tests.
 This project is meant to encompass as full implementation capability of SCORM 2004 covering all the basics, plus supplying friendly API's to allow you to more easily record Interactions, Objectives and roll up the scoring.
+I wanted to trim down the round trips to updating, zipping and uploading content just to see if your SCORM call works.  So a couple notes on this:
+
+* Use the built QUnit in this project to test your LMS.  Maybe even write your own SCORM tests specific to your needs.
+* Check out the console as mentioned prior.  Even in local mode if you've included the Local_API_1484_11.js, you will see trace messages so you don't have to round trip the LMS with every change you make.
+* Try out the bookmarklet below when all is hidden in the black box that is the LMS. 
 
 You can visit the core of the documentation at [SCOBot Documentation](https://github.com/cybercussion/SCORM_API/wiki/SCORM-SCOBot-Documentation)
 or about the [SCORM CAM Packaging.](https://github.com/cybercussion/SCORM_API/wiki/SCORM-2004-Content-Aggregation-Model)
