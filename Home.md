@@ -35,6 +35,9 @@ You may find yourself looking into this if your customer(s) desire to host their
 * AICC HACP may be another option to consider.
 ![Documentation](http://cybercussion.com/SCOBot/css/img/SCORM_Same_Origin_Policy.jpg) 
 
+### Server-side Scripting Languages in SCO's
+The "S" in SCO is shareable.  So even if you know the LMS is using PHP, and you put a PHP file in your SCO.  You could not take this SCO to a .NET or other server. You can point to a service however, but always be mindful not to limit the portability of your content.  You may also even need to be aware of website blacklisting or firewalls preventing the student from venturing outside of approved domains.
+
 ### The Anti Library/Framework
 Look, I realize 90%+ of SCORM users treat the content like a "I was here" scenario.  You want to know they viewed your lecture video or otherwise.  You may default them to 100%, passed and get an idea of how much time they spent viewing your Content Object.  Due to the nature if trying to support SCORM 2004 and 1.2 this project hit 30KB packed.  I've seen other libraries reach over 200KB+ in size.  If performance is important to you, always consider whether you need to carry around an API set.  If you are only using 5% of it, you may want to consider rolling you own.  To that end, I built a quick [page.](https://github.com/cybercussion/SCOBot/wiki/The-Anti-Library) to comment on that approach.
 
