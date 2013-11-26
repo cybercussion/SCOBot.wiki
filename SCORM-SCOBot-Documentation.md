@@ -1,5 +1,8 @@
 # SCORM/SCOBot Documentation
 ## About
+
+> First and foremost - this is not the SCORM 2004 Runtime Environment.  This is a library for the Shareable Content Object.  It enables the lookup of the SCORM 2004 RTE provided by the Learning Management System, and then provides controls, mechanisms, logging and failsafes to deal with that communication.
+
 The SCORM_API, SCOBot, and Local_API_1484_11 were put together to assist anyone looking to implement SCORM in their content.  The specification is rather large, and after several years working with it myself, I opted to try and get ahead of it last year after working with several projects that left me in a lurch.  Anyone knows much of the physical JavaScript written in the early 2000's is (for a lack of a better term)... 'hard on the eyes'.  I wanted to blend in JSLint, JQuery, QUnit and dive into the specification(s) for SCORM.  It started off actually building a JSON based object to work with on the LMS side (API_1484_11).  I decided I had one side almost finished, why not try to do the same for the content side.
 Anyone that starts out with SCORM, thats worked with say Web Services or any other point to point communication, will be blissfully surprised how unfortunately boiled down the standard gets described.  They'll tell you "just Initialize, Get/Set Value, Commit and Terminate".  Sure, those are API's you can call, but they don't tell you much of what you have to do to get that to all work.  So this is a manifestation of that, and my attempt to modernize the code along the way.
 
