@@ -111,32 +111,20 @@ $(scorm).on('StoreData', function(e) {
      // or request the user to fill in some information/login OpenID or otherwise
 });
 
-// Optional for locally logging get/set value
-$(scorm).on('getvalue'), function(e) {
+// Optional for locally logging get/set value. (very chatty in log)
+$(scorm).on('setvalue, getvalue'), function(e) {
      /* returns:
      {
        n : 'namespace',
        v : 'value',
        error: {
-           ec: 'error code',
+           code: 'error code',
            message: 'The error message',
-           d: 'Diagnostic from lms
+           diagnostic: 'Diagnostic from lms'
        }
      }
      */
-});
-$(scorm).on('setvalue'), function(e) {
-     /* returns:
-     {
-       n : 'namespace',
-       v : 'value',
-       error: {
-           ec: 'error code',
-           message: 'The error message',
-           d: 'Diagnostic from lms
-       }
-     }
-     */
+     // route to your logging
 });
 ```
 You can place this code similarly in the HTML or JavaScript portions of your code set.
