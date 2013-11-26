@@ -124,7 +124,7 @@ $(scorm).on('setvalue, getvalue'), function(e) {
        }
      }
      */
-     // route to your logging
+     // route to you're logging.  Remember SCOBot will trace out real errors if debug is enabled.
 });
 ```
 You can place this code similarly in the HTML or JavaScript portions of your code set.
