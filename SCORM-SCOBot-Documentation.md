@@ -120,7 +120,7 @@ $(scorm).on('getvalue'), function(e) {
        error: {
            ec: 'error code',
            message: 'The error message',
-           d: 'Diagnostic from lmd
+           d: 'Diagnostic from lms
        }
      }
      */
@@ -133,7 +133,7 @@ $(scorm).on('setvalue'), function(e) {
        error: {
            ec: 'error code',
            message: 'The error message',
-           d: 'Diagnostic from lmd
+           d: 'Diagnostic from lms
        }
      }
      */
