@@ -16,6 +16,9 @@ You can visit the core of the documentation at [SCOBot Documentation](https://gi
 or about the [SCORM CAM Packaging.](https://github.com/cybercussion/SCORM_API/wiki/SCORM-2004-Content-Aggregation-Model)
 I've also included some base Instructional value to some of the decision making that goes into an approach for building content.  This will be on-going for a little while, but you can view that [here.](https://github.com/cybercussion/SCORM_API/wiki/Instructional-Design-Planning)
 
+### Roadmap:
+![Documentation](http://cybercussion.com/SCOBot/css/img/Tiers.jpg) 
+
 ### Tools:
 I've added a beta tool used to add some transparency to SCORM called "SCOverseer".  This is a bookmarklet that will allow you to display values occurring in a SCO you are testing without having to wade thru seas of endless line items in the console, or logs on the LMS.
 
