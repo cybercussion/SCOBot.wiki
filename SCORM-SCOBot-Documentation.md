@@ -110,6 +110,34 @@ $(scorm).on('StoreData', function(e) {
      // consider the fact you'd need to salt and pepper it with some identifiers
      // or request the user to fill in some information/login OpenID or otherwise
 });
+
+// Optional for locally logging get/set value
+$(scorm).on('getvalue'), function(e) {
+     /* returns:
+     {
+       n : 'namespace',
+       v : 'value',
+       error: {
+           ec: 'error code',
+           message: 'The error message',
+           d: 'Diagnostic from lmd
+       }
+     }
+     */
+});
+$(scorm).on('setvalue'), function(e) {
+     /* returns:
+     {
+       n : 'namespace',
+       v : 'value',
+       error: {
+           ec: 'error code',
+           message: 'The error message',
+           d: 'Diagnostic from lmd
+       }
+     }
+     */
+});
 ```
 You can place this code similarly in the HTML or JavaScript portions of your code set.
 
