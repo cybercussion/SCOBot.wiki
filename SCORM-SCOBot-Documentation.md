@@ -8,7 +8,7 @@ Anyone that starts out with SCORM, thats worked with say Web Services or any oth
 
 All code is managed by PHPStorm (jetbrains) with InspectionJS, and JSLint.
 
-I assume you'll possibly customize this package which is why I left it broke up.  If I minified or packed it into one file, you'd probably thank me for just letting you drop in one file, but I highly recommend you merge, minify and pack it with your own project files.  You'll get a 50 - 80% reduction in file size.  You can use a lot of open tools like jsmin, ports of Dean Edwards Packer, and many examples of HTML and CSS magnification.  I have started to include the 'pack' and 'min' file when I release if you opt to just use this file standalone.  I'm also considering dropping it on a CDN in the event you want to utilize it that way too.  I'll update a link to that when I reach that milestone.
+I include a min and packed version for those that one a one file drop in.  'packed' is insurance on servers that don't support gzipping.  The encoding may potentially cost a little process decoding on the client, but I ultimately leave that up to everyones discretion.  Most modern servers support gzipping so using the min file may be of interest.  Bottom line minifying and merging the files saves you 60-80% depending on the implementation and gzip support.
 
 Finally, there is no substitution for ADL's specification and documentation directly.  Though I can say from personal experience, there are some discrepancies and minor misunderstandings that are very easy to get totally wrong.  Because of this I'd like to thank Claude Ostyn's work, Rustici (scorm.com) for offering things to validate my own work.
 
