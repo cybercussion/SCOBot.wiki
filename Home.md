@@ -28,7 +28,7 @@ I've added a beta tool used to add some transparency to SCORM called "SCOverseer
 
 SCOBot and the SCORM_API use the console for logging, if they are enabled, so that you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.
 
-[SCOZipper](https://dl.dropboxusercontent.com/u/3459294/SCOZipper.zip) - (Mac only).  Are you sick of zipping up each SCO by hand, only to find out the LMS is complaining about how you zipped it?  Need to just re-zip a bunch of SCO's you edited in a directory?  Launch it, choose Folders, highlight the SCO(s) you want to zip and hit "Choose".  It will zip up each directory and ignore (.bak, .old, .DS_Store, .svn, .git) files.  If you have any requests for feedback, let me know.
+[SCOZipper](https://dl.dropboxusercontent.com/u/3459294/SCOZipper.zip) - (Mac only).  Are you sick of zipping up each SCO by hand, only to find out the LMS is complaining about how you zipped it?  Need to just re-zip a bunch of SCO's you edited in a directory?  Launch it, choose Folders, highlight the SCO(s) you want to zip and hit "Choose".  It will zip up each directory and ignore (.bak, .old, .DS_Store, .svn, .git) files.  If you have any requests or feedback, let me know.
 
 ### Cross Domain Warning
 You may find yourself looking into this if your customer(s) desire to host their content from a central server using a different domain than your LMS. Try to look into the following:
