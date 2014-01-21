@@ -41,6 +41,7 @@ You may find yourself looking into this if your customer(s) desire to host their
 
 ### Accurate time in JavaScript?
 I've done more cross-browser testing, and the QUnits I've setup will throw an error(s) on the latency if it doesn't match "PT5M" (which in english is 5 minutes).  FireFox, and IE seem to throw different times up like 'PT4M59.55S'.  So if you happen to be using the QUnit to test SCORM on a LMS or otherwise, don't be alarmed if you see differences in the browsers ability to report time.  I've found a quick fix for this was to set milliseconds instead of set minutes against the Date object in JavaScript.  So at least for the purpose of cross-browser unit tests, something to watch out for.  
+[Performance test](http://jsperf.com/time-to-iso8601-duration "Time Calculation Test") with some alternative time computations and showing the difference with division vs. multiplication. 
 
 ### Server-side Scripting Languages in SCO's
 The "S" in SCO is shareable.  So even if you know the LMS is using PHP, and you put a PHP file in your SCO, you could not take this SCO to a .NET or other server. You can point to a service however, but always be mindful not to limit the portability of your content.  You may also even need to be aware of website blacklisting or firewalls/parental controls preventing the student from venturing outside of approved domains.
