@@ -1,5 +1,5 @@
 This will give you a general overview of what a SCORM CAM can accomplish. _Note: You may also hear this called a "PIF" a Package Interchange File._  Though its not necessarily meant to be manually created, you can do this with some basic tools.
-* A zipping tool (commonly built into the operating system)
+* A zipping tool (commonly built into the operating system).  Tip: Some LMS's are lets say temperamental about the format of the zip.  Hidden files like .DS_Store, .svn, .git etc.. can some times cause the package to invalidate.  I have a SCOZipper tool for OS X (Mac) linked back on the Wiki Home page.
 * A text editor like notepad, text edit, or something more advanced like Ultraedit, Oxygen, or Aptana Studio for editing the XML manifest.
 
 A CAM is the mechanism of delivering a content package to a Learning Management Server that supports SCORM 2004.  It uses a manifest of information about that package called an imsmanifest.xml.  These include the sequence and navigation describing the organization of your content, resources they use, along with optional parameters to help better control the behaviors of your content.
