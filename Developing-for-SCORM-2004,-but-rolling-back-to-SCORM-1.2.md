@@ -13,3 +13,48 @@ So if you are absolutely looking for a way to build a SCORM version agnostic cou
 Commonly content developers save answers, arrays, and other delimited formats via Suspend Data.  This is still an effective place to ensure you can recall the student entry, or place objects back where the student left them. Ultimately, this may have you re-packaging your content if you don't take this into consideration up front.
 
 Comments are normally over looked, but there is no 'appending' support.  This is just a bulk 4096 character string with no ability to append comments.  You would have to come up with a manager to maintain it, but a LMS is supposed to be able to read from this string.  Alternatively, you could manage it in the SCO itself and display these in review mode as an option.
+
+## Advanced Technical Detail
+### Comment Differences
+
+* Comments From Learner: (4096 character String)
+* Comments From LMS: (4096 character String)
+* No Append ability like in SCORM 2004 and no direct support for location or timestamp.  These queries will result in a 'false' response.
+
+## Location (Bookmarking)
+
+* SCORM 1.2 uses cmi.core.lesson_location, and it is reduced to 100 characters vs 1000 in SCORM 2004
+
+### Max Time Allowed (apart of student data)
+
+* Optionally supported
+* SCORM 1.2 responds with '0000:00:00'.  SCOBot normalized this so its 'like' a response from SCORM 2004
+
+### Objectives
+
+* In SCORM 1.2 this is a optionally implemented feature.
+* cmi.objectives.n.score.scaled is unsupported.  Result will respond 'false'.
+* cmi.objectives.n.progress_measure is unsupported.  Result will respond 'false'.
+* cmi.objectives.n.description is unsupported.  Result will respond 'false'.
+* cmi.objectives.n.completion_status and success_status merged into 'status'.  You can choose which status type you prefer to record by setting the SCOBot default 'scorm_status_persist' to "success_status" or "completion_status"
+
+### Interactions
+
+* In SCORM 1.2 this is an optionally implemented feature.
+* All interactions are write-only.  If you were planning on reading back data stored like in SCORM 2004, you may want to consider the implications delivering your content on SCORM 1.2.  Suspend Data a viable option.
+* cmi.interactions._count and _children readable, as is cmi.interactions.n.objectives._count.
+* cmi.interactions.n.type does not support 'long-fill-in' or 'other'.
+* cmi.interactions.n.correct_responses.n.pattern had different delimiter formats than SCORM 2004 (more simple).
+* cmi.interactions.n.student_response vs learner_response (name space change in SCORM 2004)
+* cmi.interactions.n.latency and time in simple [HH]HH:MM:SS.SS formats
+* cmi.interactions.n.result uses "wrong" vs "incorrect" in SCORM 2004.  And no support for 'unknown'.
+
+### Suspend Data
+
+* Reduced to 4096 characters in SCORM 1.2
+
+### Student Preferences and Data
+
+* These were optionally implemented in SCORM 1.2
+
+There are more subtle namespace differences, but above highlights some of the major differences.
