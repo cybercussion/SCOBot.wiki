@@ -21,7 +21,7 @@ Comments are normally over looked, but there is no 'appending' support.  This is
 * Comments From LMS: (4096 character String)
 * No Append ability like in SCORM 2004 and no direct support for location or timestamp.  These queries will result in a 'false' response.
 
-## Location (Bookmarking)
+### Location (Bookmarking)
 
 * SCORM 1.2 uses cmi.core.lesson_location, and it is reduced to 100 characters vs 1000 in SCORM 2004
 
