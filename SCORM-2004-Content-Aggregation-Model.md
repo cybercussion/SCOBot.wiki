@@ -71,4 +71,6 @@ Every item within the manifest can have a series of parameters added to increase
 1. **Scaled Passing Score** – You can specify in a decimal / percentage from (0 – 1) how the student has to do to “pass”.  Example: you specify 0.6 so the student will need to score 60% or higher to be considered “passed”.
 1. **Limit Conditions** – You can specify how many times the student can view the SCO by setting an “attemptLimit”.  This attempt limit is managed by the LMS.  Also you can set an “attemptAbsoluteDurationLimit” in the PTHMS time format for how long the student has to complete the SCO.  This is managed by the SCO.  So you will need to verify that the LMS supports the attempt limit parameter, and that the SCO your attempting to place a time limit on, actually has the timer implemented.  Else, these may just be suggestions.
 1. **Flow Control** - You can specify whether or not the SCO is allowed to auto-advance to the next SCO, and or if you want to limit there movement forward only or even their ability to choose.
-1. More to come ....
+
+### Examples
+[Sequence & Navigation: Prerequisite Example with status and scoring](https://gist.github.com/cybercussion/11192402)
