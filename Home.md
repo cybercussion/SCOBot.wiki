@@ -10,7 +10,7 @@ I wanted to trim down the round trips to updating, zipping and uploading content
 * Use the built QUnit in this project to test your LMS.  Maybe even write your own SCORM tests specific to your needs.
 * Check out the console as mentioned prior.  Even in local mode if you've included the Local_API_1484_11.js, you will see trace messages so you don't have to round trip the LMS with every change you make.
 * Try out the bookmarklet below when all is hidden in the black box that is the LMS.
-* Project was geared at SCORM 2004, but will fall back to SCORM 1.2.  Updates coming later which will more fully support that.  Although, due to character limits, and consolidated statuses within the specification, it may require scrutiny.
+* Project was geared at SCORM 2004, but will fall back to SCORM 1.2.  Although, due to character limits, and consolidated statuses within the specification, it may require scrutiny.  There is a SCORM Breakdown PDF linked below to gauge the impact.
 
 You can visit the core of the documentation at [SCOBot Documentation](https://github.com/cybercussion/SCORM_API/wiki/SCORM-SCOBot-Documentation)
 or about the [SCORM CAM Packaging.](https://github.com/cybercussion/SCORM_API/wiki/SCORM-2004-Content-Aggregation-Model)
