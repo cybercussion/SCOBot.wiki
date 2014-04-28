@@ -60,7 +60,7 @@ In order for some legacy LMS systems to attempt to research who/what is calling 
 ### SCORM 1.2 deployment not marked 'completed' on LMS
 SCORM 1.2 uses a single 'lesson_status' which comprises of 'passed, failed, completed, incomplete'.  Due to this, some LMS systems will not mark the SCO completed as a result if the last status was 'passed'.
 
-### SCORM Support/Guidance links
+## SCORM Support/Guidance links
 * [SCOBot SCORM Standards Breakdown](http://bit.ly/1lGMN8p)
 * [ADL SCORM 2004 3rd Edition](http://www.adlnet.gov/capabilities/scorm/scorm-2004-3rd#tab-resources)
 * [Claude Oystn](http://www.scribd.com/doc/59315414/SCORM-Interactions)
