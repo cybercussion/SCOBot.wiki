@@ -53,7 +53,7 @@ Look, I realize 90%+ of SCORM users treat the content like a "I was here" scenar
 ### Flash course in a SCO
 Case reported where data was not saving.  The LMS had a HTTPS / SSL and it was reported on IE 8.  There are some documented issues with the cache header in this situation.  Common fix, is to correct the servers headers.  Documented link - [no-cache issue via HTTPS/SSL](http://helpx.adobe.com/flash-player/kb/flash-player-issues-secure-sockets.html#main_Data_Lloading_fails_when_using_a_no_cache_header_Pragma)
 
-### "use strict" aka Strict Mode in JavaScript blocks `callee.caller`
+### Strict Mode in JavaScript blocks `callee.caller`
 In order for some legacy LMS systems to attempt to research who/what is calling the SCORM API/API_1484_11, they make this reference.  With the compiled SCOBot packed or minified code this will fail.  Work around would be to download the source code, and remove the `"use strict";` statement from the function objects. See
 [Strict Mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions_and_function_scope/Strict_mode).
 
