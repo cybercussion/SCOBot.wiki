@@ -57,6 +57,8 @@ Case reported where data was not saving.  The LMS had a HTTPS / SSL and it was r
 In order for some legacy LMS systems to attempt to research who/what is calling the SCORM API/API_1484_11, they make this reference.  With the compiled SCOBot packed or minified code this will fail.  Work around would be to download the source code, and remove the `"use strict";` statement from the function objects. See
 [Strict Mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions_and_function_scope/Strict_mode).
 
+### SCORM 1.2 deployment not marked 'completed' on LMS
+SCORM 1.2 uses a single 'lesson_status' which comprises of 'passed, failed, completed, incomplete'.  Due to this, some LMS systems will not mark the SCO completed as a result if the last status was 'passed'.
 
 ### SCORM Support/Guidance links
 * [SCOBot SCORM Standards Breakdown](http://bit.ly/1lGMN8p)
