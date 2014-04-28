@@ -53,7 +53,7 @@ Look, I realize 90%+ of SCORM users treat the content like a "I was here" scenar
 ### Flash course in a SCO data not saving
 The LMS had a HTTPS / SSL and it was reported on IE 8.  There are some documented issues with the cache header in this situation.  Common fix, is to correct the servers headers.  Documented link - [no-cache issue via HTTPS/SSL](http://helpx.adobe.com/flash-player/kb/flash-player-issues-secure-sockets.html#main_Data_Lloading_fails_when_using_a_no_cache_header_Pragma)
 
-## `<body>` events reliability bug
+### `<body>` events reliability bug
 It was spotted that certain legacy mozilla deployments were having issues with the JavaScript event 'on unload' firing on the body tag.  SCOBot shifts this to 'window' instead.
 
 ### Strict Mode in JavaScript blocks `arguments.callee.caller`
