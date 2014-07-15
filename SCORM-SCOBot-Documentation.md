@@ -310,14 +310,15 @@ SB.setObjective({
 }); 
 ``` 
 
+#### Note: Updating an Objective
+You only have to send the items that updated for an objective and don't have to resend the whole object like above.  One common mistake I've seen over the years, is developers take a shortcut and just keep re-posting unchanged information.  So an efficiency here to limit the SCORM chatter would be to only update the items that have changed.
+
 ### Get Objective
 This will return your objective if it exists.  It will reconstruct the object your originally passed above or respond 'false' letting you know that the objective doesn't exist.
 
 ```javascript
 SB.getObjective('id');  // id: {String} returns {Object} or 'false'
 ``` 
-
-
 
 ### Set Interaction
 Interactions (and there are a few types) can be recorded to show a timestamp, latency, correct response patterns, responses, results etc ...  The format of these can get interesting because based on each interaction type the behavior or formatting changes.  I didn't want everyone to be subjected to this, so I rolled up a API to allow you to pass an object much like setObjective.  However, due to the diversity of interaction types (true-false, choice, matching, fill-in, long-fill-in, sequencing, likert, numeric other) I have to break down what SCOBot is expecting per.
@@ -351,6 +352,9 @@ SB.setInteraction({
 	description: 'This is the question?' // {String} question commonly
 });
 ``` 
+
+#### Note: Updating an Interaction
+You only have to send the items that updated for an interaction, and don't have to resend the whole object like above.  One common mistake I've seen over the years, is developers take a shortcut and just keep re-posting unchanged information.  In some cases with interactions this results in SCORM Errors to be triggered because your attempting to align to objectives already posted.  So an efficiency here to limit the SCORM chatter would be to only update the items that have changed.
 
 #### Choice
 The order of short identifiers in the answer (pattern or response) is insignificant
