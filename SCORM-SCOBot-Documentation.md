@@ -52,16 +52,16 @@ I've included the name space and some of the options you can pass into these whe
 
 ```javascript
 var scorm = new SCORM_API({
- 	debug: true,               // true or false
-	time_type: "GMT",          // UTC, GMT or ""
- 	exit_type: 'suspend',      // suspend, finish
- 	success_status: 'unknown',  // passed, failed, unknown
+        debug: true,               // true or false
+        time_type: "GMT",          // UTC, GMT or ""
+        exit_type: 'suspend',      // suspend, finish
+        success_status: 'unknown',  // passed, failed, unknown
         cmi: your_own_runtime_data  // optional way to pass in a customize runtime object for non-LMS
     }),
     SB    = new SCOBot({
- 	interaction_mode: 'state',  // state or journaled
- 	scaled_passing_score: '0.7', // uses cmi.score.scaled to equate cmi.success_status
- 	completion_threshold: '1',   // uses cmi.progress_measure to equate cmi.completion_status
+        interaction_mode: 'state',  // state or journaled
+        scaled_passing_score: '0.7', // uses cmi.score.scaled to equate cmi.success_status
+        completion_threshold: '1',   // uses cmi.progress_measure to equate cmi.completion_status
         initiate_timer: false,       // if max_time_allowed, you can set the timer vs. SCOBot
         scorm_strict: true           // Setting this to false will turn off the attempts to truncate data that exceeds the SPM's commonly supported by LMS's.
     });
