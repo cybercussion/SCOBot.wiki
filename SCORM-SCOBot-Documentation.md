@@ -3,21 +3,22 @@
 
 > First and foremost - this is not the SCORM 2004 Runtime Environment.  This is a library for the Shareable Content Object.  It enables the lookup of the SCORM 2004 RTE provided by the Learning Management System, and then provides controls, mechanisms, logging and failsafes to deal with that communication.
 
-The SCORM_API, SCOBot, and Local_API_1484_11 were put together to assist anyone looking to implement SCORM in their content.  The specification is rather large, and after several years working with it myself, I opted to try and get ahead of it last year after working with several projects that left me in a lurch.  Anyone knows much of the physical JavaScript written in the early 2000's is (for a lack of a better term)... 'hard on the eyes'.  I wanted to blend in JSLint, JQuery, QUnit and dive into the specification(s) for SCORM.  It started off actually building a JSON based object to work with on the LMS side (API_1484_11).  I decided I had one side almost finished, why not try to do the same for the content side.
+The SCORM_API, SCOBot, and Local_API_1484_11 were put together to assist anyone looking to implement SCORM in their content.  The specification is rather large, and after several years working with it myself, I opted to try and get ahead of it last year after working with several projects that left me in a lurch.  Anyone knows much of the physical JavaScript written in the early 2000's is (for a lack of a better term)... 'hard on the eyes'.  I wanted to blend in JSLint, JQuery (optional as of 4.0.0), QUnit and dive into the specification(s) for SCORM.  It started off actually building a JSON based object to work with on the LMS side (API_1484_11).  I decided I had one side almost finished, why not try to do the same for the content side.
 Anyone that starts out with SCORM, thats worked with say Web Services or any other point to point communication, will be blissfully surprised how unfortunately boiled down the standard gets described.  They'll tell you "just Initialize, Get/Set Value, Commit and Terminate".  Sure, those are API's you can call, but they don't tell you much of what you have to do to get that to all work.  So this is a manifestation of that, and my attempt to modernize the code along the way.
 
-All code is managed by PHPStorm (jetbrains) with InspectionJS, and JSLint.
+All code is managed by PHPStorm (jetbrains) with InspectionJS, and JSLint.  And now via git added grunt, travis.
+This is tricky to because there are a few purposeful failing tests, but the feedback travis adds is similar to what you'd get in a IDE.
 
 I include a min and packed version for those that one a one file drop in.  'packed' is insurance on servers that don't support gzipping.  The encoding may potentially cost a little process decoding on the client, but I ultimately leave that up to everyones discretion.  Most modern servers support gzipping so using the min file may be of interest.  Bottom line minifying and merging the files saves you 60-80% depending on the implementation and gzip support.
 
 Finally, there is no substitution for ADL's specification and documentation directly.  Though I can say from personal experience, there are some discrepancies and minor misunderstandings that are very easy to get totally wrong.  Because of this I'd like to thank Claude Ostyn's work, Rustici (scorm.com) for offering things to validate my own work.
 
 ## Implementation Choices
-You can choose to run this commando.  You'd only need to attach the 'js/scorm/SCORM_API.js' to your project and write against the standard yourself.  There are lots of checks and balances when you choose to do this.  You will write much code to manage the values your getting, how you'll handle them etc.  The sequence in which you make the calls.  The number of calls.  This would be up front and intimate with the standard.
+You can choose to run this commando.  You'd only need to attach the 'js/scorm/SCOBotBase.js' or 'js/scorm/SCORM_API.js'(in 3.x.x) to your project and write against the standard yourself.  There are lots of checks and balances when you choose to do this.  You will write much code to manage the values your getting, how you'll handle them etc.  The sequence in which you make the calls.  The number of calls.  This would be up front and intimate with the standard.
 
-If you'd like the 'just add water' approach, I've written the 'js/scorm/SCOBot.js' to be used in conjunction with the 'js/scorm/SCORM_API.js'.  This will 'auto-pilot' its way thru initialization coming embedded with load and unload events.  It will retrieve your Bookmarking, Suspended Data, Mode type, Entry type and manage your completion/success status and progress measure if you choose to let it.
+If you'd like the 'just add water' approach, I've written the 'js/scorm/SCOBot.js' to be used in conjunction with the 'js/scorm/SCOBotBase.js'.  This will 'auto-pilot' its way thru initialization coming embedded with load and unload events.  It will retrieve your Bookmarking, Suspended Data, Mode type, Entry type and manage your completion/success status and progress measure if you choose to let it.
 
-Lastly, you can take along the 'js/scorm/Local_API_1484_11' if you choose.  This will mimic the LMS so when you run this locally it will still 'talk' to what it thinks is the LMS.  It won't be able to store or persist any of your data between sessions, but it gives you a eye into how things are behaving in your content prior to deploying it.  Right now its not a full enforcement of the 2004 Specification, so you can break some rules, but it does a good job of tracing out the session's CMI object in the browser console as well as other messaging which aid in development.
+Lastly, you can take along the 'js/scorm/SCOBot_API_1484_11' if you choose.  This will mimic the LMS so when you run this locally it will still 'talk' to what it thinks is the LMS.  It won't be able to store or persist any of your data between sessions, but it gives you a eye into how things are behaving in your content prior to deploying it.  Right now its not a full enforcement of the 2004 Specification, so you can break some rules, but it does a good job of tracing out the session's CMI object in the browser console as well as other messaging which aid in development.
 
 ## Chatter
 This may come up in a meeting especially if the Learning Management System is using a non-cached implementation.  The main reason is each request is a round-trip to the back end server.  These start to stack up, and due to DNS lag (among other things) it can literally freeze up the end-user experience.  It's extremely important to watch how much your talking to SCORM, and this includes posting redundant data (to suspend data, interactions, objectives etc ...).  A cached implementation is not effected by this server lag.  One way to find out if your LMS is experiencing this lag is to check out the SCOverseer bookmarklet linked on this project and see what the Runtime Environment (RTE) lag is.
@@ -37,6 +38,14 @@ I wanted to note one issue that came up with "use strict" on a LMS that was usin
 ### Implementation into your HTML
 These `<script>` tags can be added to your presentation layer to include them in your project(s).
 
+#### 4.0.0
+```html
+<script type="text/javascript" src="js/scorm/SCOBotUtil.js"></script>
+<script type="text/javascript" src="js/scorm/SCOBot_API_1484_11.js"></script>
+<script type="text/javascript" src="js/scorm/SCOBotBase.js"></script>
+<script type="text/javascript" src="js/scorm/SCOBot.js"></script>
+```
+#### 3.x.x
 ```html
 <script type="text/javascript" src="js/scorm/Local_API_1484_11.js"></script>
 <script type="text/javascript" src="js/scorm/SCORM_API.js"></script>
@@ -135,7 +144,7 @@ $(scorm).on('setvalue, getvalue'), function(e) {
 ```
 You can place this code similarly in the HTML or JavaScript portions of your code set.
 
-#### SCORM_API Options
+#### SCOBotBase Options
 1. debug : default is false.  If set to true, will trace messages in the browser console.
 2. throw_alerts : default is false.  This will throw JavaScript alert messages when errors are found.
 3. exit_type: default is 'suspend'.  You can set this to 'finish' to essentially complete the SCO on exit.
