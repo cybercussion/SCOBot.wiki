@@ -61,7 +61,8 @@ or if you want to use the built (packaged) file -
 I've included the name space and some of the options you can pass into these when they are instantiated.
 
 ```javascript
-var scorm = new SCORM_API({
+// var scorm = new SCORM_API ({    // in 3.x.x
+var scorm = new SCOBotBase({       // in 4.0.0
         debug: true,               // true or false
         time_type: "GMT",          // UTC, GMT or ""
         exit_type: 'suspend',      // suspend, finish
