@@ -1,23 +1,13 @@
-Recently, it came to my attention there are other popular frameworks being made. This is happening in
-a garage, back room at your favorite tech giant, or some theoretical new paradigm thats all the rage.
-One unfortunate side effect of using a framework, or added libraries, is you end up with a lot of unnecessary
-overlap with functionality possibly present in your own work, or those other extensions or plugins you've 
-also adopted.  To my knowledge I haven't seen anything that really deals with the fact that you could be
-using something that already detects objects vs an arrays, or returns a random number, formats data etc ...
-You'd end up with having to create wrappers and hooks to fully pull it off, or just quit
-replicating so much code everywhere.  Course sometimes you actually have to get your hands dirty.
+Recently, it came to my attention there are other popular frameworks being made. A side effect of adopting paradigms or working on large scale products is most often it will not always be jQuery.
 
 jQuery is a great go-to library for solving cross-browser issues, traversing the DOM, but often if we're 
 forcing someone to adopt jQuery in a project they already had a framework in, just to use SCOBot, we
-should pull out the dependency if its reasonable.
-Solving problems is why front end, and backend frameworks even exist.  But, if you're unfamiliar with even
-having any of the symptoms a framework is trying to solve, you may just find yourself exploring why people
-are building, and most often giving these things away for free.
+should pull out the dependency if its reasonable.  Doing the math below, it seemed feasible.
 
 You also may just be finally looking under the hood and or curious as to what this framework you've used 
-for the past few years is even doing.
+for the past few years is even doing.  You may even be surprised by it.  You may not even realize the symptoms the framework is solving because you didn't even know you had the problem to begin with.
 
-SCOBot makes use of the following jQuery functionality which in some respects has proven API's that had to
+SCOBot made use of the following jQuery functionality which in some respects has proven API's that had to
 hold up to the test of time, and generous contributions by the open source community.
 
 * $.extend
@@ -36,6 +26,7 @@ Doesn't appear like much, but it actually was quite a bit.  After a rough estima
 lines of code that SCOBot was directly relying on.  If you were to actually trim out comments and such it
 wasn't really all that much.
 
+###Event System
 ... Then came listening and triggering events, and they are fired on / from JavaScript objects.  Native
 JavaScript does not allow you to do this, you can only 'listen' to DOM Elements.  Researched several examples
 of this online, and not withstanding browser compatibilty located an implemenation that seemed to asist with a 
