@@ -47,25 +47,25 @@ Total size of the code after you minify/pack was 3.9KB vs having the larger JQue
 
 ###Mac OS X 10.9.4
 
-*Safari 7.0.5 OK
-*FireFox 30.0 OK
-*Chrome 36.0.1985.125 OK
+* Safari 7.0.5 OK
+* FireFox 30.0 OK
+* Chrome 36.0.1985.125 OK
 
 ###Windows XP
 
-*IE 8.0.6001.18702 OK
-*Chrome 35.0.1916.153 m OK
-*FireFox 20.0.1 OK
+* IE 8.0.6001.18702 OK
+* Chrome 35.0.1916.153 m OK
+* FireFox 20.0.1 OK
 
 ###Windows 7
  
-*IE 8 OK
-*IE 9 Untested
-*Chrome 36.0.1985.125 m OK
-*FireFox 31 OK
+* IE 8 OK
+* IE 9 Untested
+* Chrome 36.0.1985.125 m OK
+* FireFox 31 OK
 
 ###Windows 8.1
 
-*IE 11.0.9600.16663 OK
-*Chrome 35.0.1916.114 m OK
-*FireFox 31.0 OK
+* IE 11.0.9600.16663 OK
+* Chrome 35.0.1916.114 m OK
+* FireFox 31.0 OK
