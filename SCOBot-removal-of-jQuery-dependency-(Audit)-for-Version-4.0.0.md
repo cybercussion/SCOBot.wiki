@@ -5,7 +5,7 @@ forcing someone to adopt jQuery in a project they already had a framework in, ju
 should pull out the dependency if its reasonable.  Doing the math below, it seemed feasible.
 
 You also may just be finally looking under the hood and or curious as to what this framework you've used 
-for the past few years is even doing.  You may even be surprised by it.  You may not even realize the symptoms the framework is solving because you didn't even know you had the problem to begin with.
+for the past few years is even doing.  You may even be surprised by it.  You may not even realize the symptoms the framework is solving, because you didn't even know you had the problem to begin with.
 
 SCOBot made use of the following jQuery functionality which in some respects has proven API's that had to
 hold up to the test of time, and generous contributions by the open source community.
