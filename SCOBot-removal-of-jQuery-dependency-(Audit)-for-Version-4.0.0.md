@@ -56,7 +56,7 @@ FireFox 20.0.1..........OK
 
 Windows 7 - 
 IE 8....................OK (cosmetic timestamp differences)
-IE 9....................
+IE 9....................Untested
 Chrome 36.0.1985.125 m..OK
 FireFox 31..............OK
 
