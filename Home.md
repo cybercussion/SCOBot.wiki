@@ -32,6 +32,9 @@ SCOBot and the SCORM_API use the console for logging, if they are enabled, so th
 
 [SCOZipper](https://dl.dropboxusercontent.com/u/3459294/SCOZipper.zip) - (Mac only).  Are you sick of zipping up each SCO by hand, only to find out the LMS is complaining about how you zipped it?  Need to just re-zip a bunch of SCO's you edited in a directory?  Launch it, choose Folders, highlight the SCO(s) you want to zip and hit "Choose".  It will zip up each directory and ignore (.bak, .old, .DS_Store, .svn, .git) files.  If you have any requests or feedback, let me know.
 
+![SCOBot Packager](http://cybercussion.com/css/img/scobot-packager.png  "SCOBot Packager")
+Cross-Platform PC/Mac SCOBot Packager in beta.  
+
 ### Cross Domain Warning
 You may find yourself looking into this if your customer(s) desire to host their content from a central server using a different domain than your LMS. Try to look into the following:
 * Easiest and least complicated solution is to find out if you can point an HTML file to the CSS, JS, or other binaries to the media server?  This would allow you to push a simple HTML file to the LMS, but it's taking all the assets from the media server.  This gets around the cross-domain issue.  This would also make your CAM packages very lightweight!  This also would have to be done at Author-time or you would need to go back and point to CDN's or the media server.  Other bonuses to this approach allow you to have a greater amount of caching vs. forcing the end user to download framework/libraries and other scripts over and over.
