@@ -58,3 +58,5 @@ Comments are normally over looked, but there is no 'appending' support.  This is
 * These were optionally implemented in SCORM 1.2
 
 There are more subtle namespace differences, but above highlights some of the major differences.
+
+More info in a PDF: [Namespace Breakdown](http://bit.ly/1lGMN8p)
