@@ -1,7 +1,8 @@
 ![Documentation](http://cybercussion.com/SCOBot/css/img/SCOBot.png) 
 
 ***
-So you just build some content, and then your client asks > Hey, does this use SCORM??
+So you just build some content, and then your client asks 
+> Hey, does this use SCORM??
 
 Do you have to use SCORM?  Absolutely not, but more often than not if a goal of portability is in mind you'll need to adopt a popular and or widely adopted standard.
 
