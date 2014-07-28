@@ -1,6 +1,9 @@
 ![Documentation](http://cybercussion.com/SCOBot/css/img/SCOBot.png) 
 
 ***
+So you just build some content, and then your client asks > Hey, does this use SCORM??
+
+Do you have to use SCORM?  Absolutely not, but more often than not if a goal of portability is in mind you'll need to adopt a popular and or widely adopted standard.
 
 Developers, 
 The purpose of this is to take the heat of implementing SCORM in your content.  I realize a lot of people are using 3rd Party tools now to construct content, but I know there are still quite a bit of people building custom games, quizzes and tests.
