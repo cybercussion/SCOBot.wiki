@@ -60,3 +60,5 @@ Total size of the code after you minify/pack was 3.9KB vs having the larger JQue
 * IE 11.0.9600.16663 OK
 * Chrome 35.0.1916.114 m OK
 * FireFox 31.0 OK
+
+Please open an issue if you encounter something not currently tested for.
