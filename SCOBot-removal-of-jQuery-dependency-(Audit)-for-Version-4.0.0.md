@@ -62,3 +62,4 @@ Total size of the code after you minify/pack was 3.9KB vs having the larger JQue
 * FireFox 31.0 OK
 
 Please open an issue if you encounter something not currently tested for.
+Whether we like it or not, we still have institutions using old software (maybe on new hardware) and we have to roll with the punches.  The code base attempts to incorporate much of the best practices and approaches to solving the support for the above.
