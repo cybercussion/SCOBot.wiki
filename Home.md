@@ -58,6 +58,12 @@ The "S" in SCO is shareable.  So even if you know the LMS is using PHP, and you 
 Look, I realize 90%+ of SCORM users treat the content like a "I was here" scenario.  You want to know they viewed your lecture video or otherwise.  You may default them to 100%, passed and get an idea of how much time they spent viewing your Content Object.  Due to the nature if trying to support SCORM 2004 and 1.2 this project hit 39KB packed.  I've seen other libraries reach over 200KB+ in size.  If performance is important to you, always consider whether you need to carry around an API set.  If you are only using 5% of it, you may want to consider rolling you own.  To that end, I built a quick [page.](https://github.com/cybercussion/SCOBot/wiki/The-Anti-Library) to comment on that approach.
 
 ## General Problems
+
+### HTTP, HTTPS, and Local
+Protocol-relative paths is where you opt to ship with a protocol free script or asset reference.  If you package up the QUnit tests and they all point to http and serve the SCO on a https connection any CDN or media server request will fail.  Switch the paths to "//" vs "http://" and now it will work for http and https.
+However, now locally this will fail because its looking for file:// and these files aren't locally.
+Things to keep in mind.
+
 ### Flash course in a SCO data not saving
 The LMS had a HTTPS / SSL and it was reported on IE 8.  There are some documented issues with the cache header in this situation.  Common fix, is to correct the servers headers.  Documented link - [no-cache issue via HTTPS/SSL](http://helpx.adobe.com/flash-player/kb/flash-player-issues-secure-sockets.html#main_Data_Lloading_fails_when_using_a_no_cache_header_Pragma)
 
