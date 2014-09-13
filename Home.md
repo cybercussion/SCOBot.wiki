@@ -68,7 +68,7 @@ Things to keep in mind.
 The LMS had a HTTPS / SSL and it was reported on IE 8.  There are some documented issues with the cache header in this situation.  Common fix, is to correct the servers headers.  Documented link - [no-cache issue via HTTPS/SSL](http://helpx.adobe.com/flash-player/kb/flash-player-issues-secure-sockets.html#main_Data_Lloading_fails_when_using_a_no_cache_header_Pragma)
 
 ### `<body>` events reliability bug
-It was spotted that certain legacy mozilla deployments were having issues with the JavaScript event 'on unload' firing on the body tag.  SCOBot shifts this to 'window' instead, but for IE 8 'document' is used for reliability.  this is now managed through SCOBotUtil.js, and is baked in if you use the full SCOBot package.
+It was spotted that certain legacy mozilla deployments were having issues with the JavaScript event 'on unload' firing on the body tag.  SCOBot shifts this to 'window' instead, but for IE 8 'document' is used for reliability.  this is now managed through SCOBotUtil.js, and is baked in if you use the full SCOBot package.  This is a fairly popular issue with other libraries.
 
 ### Strict Mode in JavaScript blocks `arguments.callee.caller`
 In order for some legacy LMS systems to attempt to research who/what is calling the SCORM API/API_1484_11, they make this reference.  With the compiled SCOBot packed or minified code this will fail.  Work around would be to download the source code, and remove the `"use strict";` statement from the function objects. See
