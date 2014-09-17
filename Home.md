@@ -86,6 +86,9 @@ In order for some legacy LMS systems to attempt to research who/what is calling 
 ### SCORM 1.2 deployment not marked 'completed' on LMS
 SCORM 1.2 uses a single 'lesson_status' which comprises of 'passed, failed, completed, incomplete'.  Due to this, some LMS systems will not mark the SCO completed as a result if the last status was 'passed'.
 
+### Mime-types stressing server or service API's support
+Utilizing file types like JSON on a legacy system may pose an issue.  Because of this its normally recommended you use '.js' vs '.json' to keep your compatibility/portability up.  You may even be using a RESTful API which speaks JSON and when you request the file it causes issues.  These area all issues that occur server-side so they may be more challenging to get fixed.  
+
 ## SCORM Support/Guidance links
 * [SCOBot SCORM Standards Breakdown](http://bit.ly/1lGMN8p)
 * [ADL SCORM 2004 3rd Edition](http://www.adlnet.gov/capabilities/scorm/scorm-2004-3rd#tab-resources)
