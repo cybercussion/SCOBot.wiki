@@ -73,6 +73,9 @@ e.preventDefault(); // in button click function
 ### Flash course in a SCO data not saving
 The LMS had a HTTPS / SSL and it was reported on IE 8.  There are some documented issues with the cache header in this situation.  Common fix, is to correct the servers headers.  Documented link - [no-cache issue via HTTPS/SSL](http://helpx.adobe.com/flash-player/kb/flash-player-issues-secure-sockets.html#main_Data_Lloading_fails_when_using_a_no_cache_header_Pragma)
 
+### Flash movie misbehaving in IE 11
+[ActiveX Filtering](http://ie.microsoft.com/testdrive/browser/activexfiltering/about.html) can prevent it working.  More on this [here](http://www.infoworld.com/article/2609519/microsoft-windows/ie11-leaves-flash-media-hanging-on-youtube--more-major-sites.html)
+
 ### `<body>` events reliability bug
 It was spotted that certain legacy mozilla deployments were having issues with the JavaScript event 'on unload' firing on the body tag.  SCOBot shifts this to 'window' instead, but for IE 8 'document' is used for reliability.  this is now managed through SCOBotUtil.js, and is baked in if you use the full SCOBot package.  This is a fairly popular issue with other libraries.
 
