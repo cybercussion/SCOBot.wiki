@@ -64,7 +64,7 @@ Protocol-relative paths is where you opt to ship with a protocol free script or 
 However, now locally this will fail because its looking for file:// and these files aren't locally.
 Things to keep in mind.
 
-### <a href="#"... triggers unload event
+### `<a href="#"`... triggers unload event
 Any HTML links possibly used by bootstrap buttons or other, may cause a '#' to get tacked on to your SCO.  This can often cause a false positive and may cause your SCO to terminate due to the unload event firing.
 Workaround:
 ```javascript
