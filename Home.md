@@ -64,6 +64,12 @@ Protocol-relative paths is where you opt to ship with a protocol free script or 
 However, now locally this will fail because its looking for file:// and these files aren't locally.
 Things to keep in mind.
 
+### <a href="#"... triggers unload event
+Any HTML links possibly used by bootstrap buttons or other, may cause a '#' to get tacked on to your SCO.  This can often cause a false positive and may cause your SCO to terminate due to the unload event firing.
+Workaround:
+`javascript`
+e.preventDefault(); // in button click function
+```
 ### Flash course in a SCO data not saving
 The LMS had a HTTPS / SSL and it was reported on IE 8.  There are some documented issues with the cache header in this situation.  Common fix, is to correct the servers headers.  Documented link - [no-cache issue via HTTPS/SSL](http://helpx.adobe.com/flash-player/kb/flash-player-issues-secure-sockets.html#main_Data_Lloading_fails_when_using_a_no_cache_header_Pragma)
 
