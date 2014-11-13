@@ -172,6 +172,34 @@ You can place this code similarly in the HTML or JavaScript portions of your cod
 7. initiate_timer: default is true.  You can set this to false if you want to kick the timer off yourself.  Like if you want to make sure everything is fully loaded before you start it.  Else SCOBot will manage it the moment it finishes the 'start' method post load.
 8. scorm_strict: default is true.  Certain times you may exceed limits accidentally.  If this happens, data gets lost.  This is a ongoing effort as of March 2013 to begin to truncate areas of common problems so you don't lose student data or interactivity.  If you don't care about this, set it to false.
 
+### Injecting SCOBot Into a Page
+Say you have a page that didn't previously support SCORM.  At minimum it needs to initialize, set score, status, completion, commit and terminate.  Example below is a quickly to make that happen.
+
+```html
+<!-- Inject into HTML Pages to make SCORM compliant -->
+<script src="js/scorm.bot.pack.js"></script>
+<script>
+    var scorm = new SCOBotBase({ 
+            debug: false,               // true or false
+            time_type: "GMT",           // UTC, GMT or ""
+            exit_type: 'finish',        // suspend, finish
+            success_status: 'passed',   // passed, failed, unknown
+        }),
+        SB    = new SCOBot({
+            interaction_mode: 'journaled',  // state or journaled
+            scaled_passing_score: '0.7',    // uses cmi.score.scaled to equate cmi.success_status
+            completion_threshold: '1',      // uses cmi.progress_measure to equate cmi.completion_status
+        });
+
+    SCOBotUtil.addEvent(SB, 'load', function(e) {
+        // SCOBot is ready, lets auto-score
+        SB.happyEnding();
+        //SB.commit(); // SCOBot will Commit on Terminate.  Auto event on unload.
+    });
+</script>
+<!-- End -->
+```
+
 ### Pre-Flight
 It's very important you make considerations about features and support you're going to look into deploying your content on a Learning Management Server.  Not every LMS is created equal, so you'll want to get a base pulse on what SCORM version they support, as this will either narrow or expand the scope of what you'll be able to do.  The differences in SCORM 1.2 and 2004 are highly notable, and there are subtle differences in some of the namespaces available.
 
