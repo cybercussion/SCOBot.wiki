@@ -180,15 +180,16 @@ Say you have a page that didn't previously support SCORM.  At minimum it needs t
 <script src="js/scorm.bot.pack.js"></script>
 <script>
     var scorm = new SCOBotBase({ 
-            debug: false,               // true or false
-            time_type: "GMT",           // UTC, GMT or ""
-            exit_type: 'finish',        // suspend, finish
-            success_status: 'passed',   // passed, failed, unknown
+            debug: false,                  // true or false
+            time_type: "GMT",              // UTC, GMT or ""
+            exit_type: 'finish',           // suspend, finish
+            success_status: 'passed',      // passed, failed, unknown
+            completion_status: 'completed' // completed, incomplete, not attempted, unknown
         }),
         SB    = new SCOBot({
             interaction_mode: 'journaled',  // state or journaled
             scaled_passing_score: '0.7',    // uses cmi.score.scaled to equate cmi.success_status
-            completion_threshold: '1',      // uses cmi.progress_measure to equate cmi.completion_status
+            completion_threshold: '1'      // uses cmi.progress_measure to equate cmi.completion_status
         });
 
     SCOBotUtil.addEvent(SB, 'load', function(e) {
