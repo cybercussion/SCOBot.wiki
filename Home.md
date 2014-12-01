@@ -30,7 +30,7 @@ I've added a beta tool used to add some transparency to SCORM called "SCOverseer
 
 [SCOverseer](http://www.cybercussion.com/bookmarklets/SCORM/ "SCOverseer") - see the Bookmarklet button on that page (drag it to your bookmarks bar).  Directions on page.
 
-SCOBot can use the console for logging if they are enabled, so that you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.  
+SCOBot can use the console for logging if enabled, so that you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.  
 
 ![SCOverseer](http://cybercussion.com/SCOBot/css/img/frustrated.jpg "Frustrated?")
 
