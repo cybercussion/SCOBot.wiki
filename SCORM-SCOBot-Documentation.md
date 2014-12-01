@@ -87,7 +87,7 @@ There are a few events you should listen for in SCOBot so you can tell your SCO 
 ```javascript
 // Load (ready) event
 //$(SB).on('load', function (e) {                     // in 3.x.x
-SCOBotUtil.addEvent(SB, 'load', function(e) {         // in 4.0.0
+SCOBotUtil.addEvent(SB, 'load', function(e) {         // in 4.x.x
 	// SCOBot already took care of connection to the LMS and Initialize!
 	// Do everything else you would do to fire up or resume your content here.
 	player = new SCOPlayer(); // or player.init();  You customize this!
@@ -95,7 +95,7 @@ SCOBotUtil.addEvent(SB, 'load', function(e) {         // in 4.0.0
 });
 // Unload Event
 //$(SB).on('unload', function (e) {                   // in 3.x.x
-SCOBotUtil.addEvent(SB, 'unload', function(e) {       // in 4.0.0
+SCOBotUtil.addEvent(SB, 'unload', function(e) {       // in 4.x.x
 	// You customize this to fit your needs!
 	player.exit();                                // Tell your SCO Player to wrap up?
 	//SB.setBookmark(player.getCurrentPage());    // Set the current bookmark?
@@ -130,7 +130,7 @@ SCOBotUtil.addEvent(SB, 'exception', function(e) {       // in 4.x.x
 });
 
 // Optional for locally ran instances (no LMS)
-//$(scorm).on('StoreData', function(e) {                 // in 3.x.x
+//$(scorm).on('StoreData', function(e) {                    // in 3.x.x
 SCOBotUtil.addEvent(scorm, 'StoreData', function(e) {       // in 4.x.x
 	// route e.runtimedata to a server, or local storage?
 	// local storage would allow persistence just on there computer.
