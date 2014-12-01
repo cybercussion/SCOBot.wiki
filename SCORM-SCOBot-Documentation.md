@@ -88,15 +88,15 @@ There are a few events you should listen for in SCOBot so you can tell your SCO 
 // Load (ready) event
 //$(SB).on('load', function (e) {                     // in 3.x.x
 SCOBotUtil.addEvent(SB, 'load', function(e) {         // in 4.0.0
-        // SCOBot already took care of connection to the LMS and Initialize!
-        // Do everything else you would do to fire up or resume your content here.
+	// SCOBot already took care of connection to the LMS and Initialize!
+	// Do everything else you would do to fire up or resume your content here.
 	player = new SCOPlayer(); // or player.init();  You customize this!
 	return false;
 });
 // Unload Event
 //$(SB).on('unload', function (e) {                   // in 3.x.x
 SCOBotUtil.addEvent(SB, 'unload', function(e) {       // in 4.0.0
-        // You customize this to fit your needs!
+	// You customize this to fit your needs!
 	player.exit();                                // Tell your SCO Player to wrap up?
         //SB.setBookmark(player.getCurrentPage());    // Set the current bookmark?
         //SB.happyEnding();                           // Force student to passed, completed and 100%?
@@ -105,21 +105,21 @@ SCOBotUtil.addEvent(SB, 'unload', function(e) {       // in 4.0.0
 // Message Event *optional*
 //$(SB).on('message', function (e) {                   // in 3.x.x
 SCOBotUtil.addEvent(SB, 'message', function(e) {       // in 4.0.0
-        // Required by time_limit_action, if its "message" you need to present the student with it
+	// Required by time_limit_action, if its "message" you need to present the student with it
 	player.showMessage(e.text); // Time Limit Exceeded!, or do your own.
 	return false;
 });
 // Continue Event *optional*
 //$(SB).on('continue', function (e) {                 // in 3.x.x
 SCOBotUtil.addEvent(SB, 'continue', function(e) {       // in 4.0.0
-        // Required by time_limit_action, if its "continue" you may need to make a choice what to do.
+	// Required by time_limit_action, if its "continue" you may need to make a choice what to do.
 	player.continue(); // Advance past a page?  Do nothing?  Up to you.
 	return false;
 });
 // Comments from LMS *optional*
 //$(SB).on('comments_lms', function(e) {                    // in 3.x.x
 SCOBotUtil.addEvent(SB, 'comments_lms', function(e) {       // in 4.0.0
-    //e.data will return {Array} of {Object(s)}
+	//e.data will return {Array} of {Object(s)}
 });
 // Exception Event
 //$(SB).on('exception', function (e) {                   // in 3.x.x
@@ -132,10 +132,10 @@ SCOBotUtil.addEvent(SB, 'exception', function(e) {       // in 4.0.0
 // Optional for locally ran instances (no LMS)
 //$(scorm).on('StoreData', function(e) {                 // in 3.x.x
 SCOBotUtil.addEvent(scorm, 'StoreData', function(e) {       // in 4.0.0
-     // route e.runtimedata to a server, or local storage?
-     // local storage would allow persistence just on there computer.
-     // consider the fact you'd need to salt and pepper it with some identifiers
-     // or request the user to fill in some information/login OpenID or otherwise
+	// route e.runtimedata to a server, or local storage?
+	// local storage would allow persistence just on there computer.
+	// consider the fact you'd need to salt and pepper it with some identifiers
+	// or request the user to fill in some information/login OpenID or otherwise
 });
 
 // Optional for locally logging get/set value. (very chatty in log)
@@ -152,7 +152,7 @@ SCOBotUtil.addEvent(scorm, 'setvalue', function(e) {     // in 4.0.0
        }
      }
      */
-     // route to your log.  Remember SCOBot will trace out real errors in the console if debug is enabled.
+	// route to your log.  Remember SCOBot will trace out real errors in the console if debug is enabled.
 });
 ```
 You can place this code similarly in the HTML or JavaScript portions of your code set.
