@@ -174,6 +174,9 @@ You can place this code similarly in the HTML or JavaScript portions of your cod
 6. Using Flash as a presentation layer?  You just have to be careful because some rogue characters can mess up the XML communication that is used by ExternalInterface.  Escape or encode characters if this is a problem.
 7. initiate_timer: default is true.  You can set this to false if you want to kick the timer off yourself.  Like if you want to make sure everything is fully loaded before you start it.  Else SCOBot will manage it the moment it finishes the 'start' method post load.
 8. scorm_strict: default is true.  Certain times you may exceed limits accidentally.  If this happens, data gets lost.  This is a ongoing effort as of March 2013 to begin to truncate areas of common problems so you don't lose student data or interactivity.  If you don't care about this, set it to false.
+9. base64: default is true.  SCOBot will encode suspend data and decode suspend data using atob/btoa native functionality present in modern browsers.  IE < 10 will have issues with this, so either a 3rd Party code library that adds atob/btoa functionality will be needed, or you can turn this off.  This simply obfuscates the suspended data so its less readable to the naked eye.
+10. useJSONSuspendData: default is true.  SCOBot will use JSON.stringify and parse to re-establish structured suspend data.  If your content player manages this, turn this feature off.  Also JSON support will need to be added for IE < 9.  There are 3rd party libraries via JSON.org for javascript.
+
 
 ### Injecting SCOBot Into a Page
 Say you have a page that didn't previously support SCORM.  At minimum it needs to initialize, set score, status, completion, commit and terminate.  Example below is a quickly to make that happen.
