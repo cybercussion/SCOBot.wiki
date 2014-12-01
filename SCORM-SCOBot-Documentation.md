@@ -75,6 +75,7 @@ var scorm = new SCOBotBase({       // in 4.0.0
         completion_threshold: '1',   // uses cmi.progress_measure to equate cmi.completion_status
         initiate_timer: false,       // if max_time_allowed, you can set the timer vs. SCOBot
         scorm_strict: true,          // Setting this to false will turn off the attempts to truncate data that exceeds the SPM's commonly supported by LMS's.
+        // New in 4.0.3 -
         base64: true,                // Set to false if you manage suspend data or do not wish for it to be encoded (v4.0.3 option)
         useJSONSuspendData: true     // Set to false if you manage suspend data (v4.0.3 option)
     });
