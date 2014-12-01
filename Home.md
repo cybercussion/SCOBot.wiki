@@ -16,9 +16,9 @@ I wanted to trim down the round trips to updating, zipping and uploading content
 * Try out the bookmarklet below when all is hidden in the black box that is the LMS.
 * Project was geared at SCORM 2004, but will fall back to SCORM 1.2.  Although, due to character limits, and consolidated statuses within the specification, it may require scrutiny.  There is a SCORM Breakdown PDF linked below to gauge the impact.
 
-You can visit the core of the documentation at [SCOBot Documentation](https://github.com/cybercussion/SCORM_API/wiki/SCORM-SCOBot-Documentation)
-or about the [SCORM CAM Packaging.](https://github.com/cybercussion/SCORM_API/wiki/SCORM-2004-Content-Aggregation-Model)
-I've also included some base Instructional value to some of the decision making that goes into an approach for building content.  This will be on-going for a little while, but you can view that [here.](https://github.com/cybercussion/SCORM_API/wiki/Instructional-Design-Planning)
+You can visit the core of the documentation at [SCOBot Documentation](https://github.com/cybercussion/SCOBot/wiki/SCORM-SCOBot-Documentation)
+or about the [SCORM CAM Packaging.](https://github.com/cybercussion/SCOBot/wiki/SCORM-2004-Content-Aggregation-Model)
+I've also included some base Instructional value to some of the decision making that goes into an approach for building content.  This will be on-going for a little while, but you can view that [here.](https://github.com/cybercussion/SCOBot/wiki/Instructional-Design-Planning)
 
 ### Roadmap:
 ![Documentation](http://cybercussion.com/SCOBot/css/img/Tiers.jpg) 
@@ -30,7 +30,7 @@ I've added a beta tool used to add some transparency to SCORM called "SCOverseer
 
 [SCOverseer](http://www.cybercussion.com/bookmarklets/SCORM/ "SCOverseer") - see the Bookmarklet button on that page (drag it to your bookmarks bar).  Directions on page.
 
-SCOBot and the SCORM_API use the console for logging, if they are enabled, so that you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.
+SCOBot can use the console for logging if they are enabled, so that you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.  
 
 ![SCOverseer](http://cybercussion.com/SCOBot/css/img/frustrated.jpg "Frustrated?")
 
