@@ -39,7 +39,7 @@ I wanted to note one issue that came up with "use strict" on a LMS that was usin
 ### Implementation into your HTML
 These `<script>` tags can be added to your presentation layer to include them in your project(s).
 
-#### 4.0.0
+#### 4.x.x
 ```html
 <script type="text/javascript" src="js/scorm/SCOBotUtil.js"></script>
 <script type="text/javascript" src="js/scorm/SCOBot_API_1484_11.js"></script>
@@ -62,7 +62,7 @@ I've included the name space and some of the options you can pass into these whe
 
 ```javascript
 // var scorm = new SCORM_API ({    // in 3.x.x
-var scorm = new SCOBotBase({       // in 4.0.0
+var scorm = new SCOBotBase({       // in 4.x.x
         debug: true,               // true or false
         time_type: "GMT",           // UTC, GMT or ""
         exit_type: 'suspend',       // suspend, finish
