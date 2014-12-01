@@ -98,32 +98,32 @@ SCOBotUtil.addEvent(SB, 'load', function(e) {         // in 4.0.0
 SCOBotUtil.addEvent(SB, 'unload', function(e) {       // in 4.0.0
 	// You customize this to fit your needs!
 	player.exit();                                // Tell your SCO Player to wrap up?
-        //SB.setBookmark(player.getCurrentPage());    // Set the current bookmark?
-        //SB.happyEnding();                           // Force student to passed, completed and 100%?
+	//SB.setBookmark(player.getCurrentPage());    // Set the current bookmark?
+	//SB.happyEnding();                           // Force student to passed, completed and 100%?
 	return false;
 });
 // Message Event *optional*
 //$(SB).on('message', function (e) {                   // in 3.x.x
-SCOBotUtil.addEvent(SB, 'message', function(e) {       // in 4.0.0
+SCOBotUtil.addEvent(SB, 'message', function(e) {       // in 4.x.x
 	// Required by time_limit_action, if its "message" you need to present the student with it
 	player.showMessage(e.text); // Time Limit Exceeded!, or do your own.
 	return false;
 });
 // Continue Event *optional*
 //$(SB).on('continue', function (e) {                 // in 3.x.x
-SCOBotUtil.addEvent(SB, 'continue', function(e) {       // in 4.0.0
+SCOBotUtil.addEvent(SB, 'continue', function(e) {       // in 4.x.x
 	// Required by time_limit_action, if its "continue" you may need to make a choice what to do.
 	player.continue(); // Advance past a page?  Do nothing?  Up to you.
 	return false;
 });
 // Comments from LMS *optional*
 //$(SB).on('comments_lms', function(e) {                    // in 3.x.x
-SCOBotUtil.addEvent(SB, 'comments_lms', function(e) {       // in 4.0.0
+SCOBotUtil.addEvent(SB, 'comments_lms', function(e) {       // in 4.x.x
 	//e.data will return {Array} of {Object(s)}
 });
 // Exception Event
 //$(SB).on('exception', function (e) {                   // in 3.x.x
-SCOBotUtil.addEvent(SB, 'exception', function(e) {       // in 4.0.0
+SCOBotUtil.addEvent(SB, 'exception', function(e) {       // in 4.x.x
 	// Do something to notify the student there was a exception (SCORM Failure)
 	// This is thrown when the LMS becomes unresponsive or not compliant with SCORM 2004.  Data loss is possible.
 	return false;
@@ -131,7 +131,7 @@ SCOBotUtil.addEvent(SB, 'exception', function(e) {       // in 4.0.0
 
 // Optional for locally ran instances (no LMS)
 //$(scorm).on('StoreData', function(e) {                 // in 3.x.x
-SCOBotUtil.addEvent(scorm, 'StoreData', function(e) {       // in 4.0.0
+SCOBotUtil.addEvent(scorm, 'StoreData', function(e) {       // in 4.x.x
 	// route e.runtimedata to a server, or local storage?
 	// local storage would allow persistence just on there computer.
 	// consider the fact you'd need to salt and pepper it with some identifiers
@@ -140,7 +140,7 @@ SCOBotUtil.addEvent(scorm, 'StoreData', function(e) {       // in 4.0.0
 
 // Optional for locally logging get/set value. (very chatty in log)
 //$(scorm).on('setvalue, getvalue'), function(e) {       // in 3.x.x
-SCOBotUtil.addEvent(scorm, 'setvalue', function(e) {     // in 4.0.0
+SCOBotUtil.addEvent(scorm, 'setvalue', function(e) {     // in 4.x.x
      /* returns:
      {
        n : 'namespace',
