@@ -10,3 +10,5 @@ Fine tune your own tests.  You may only be setting score and success/completion 
 
 ## Cosmetic Fails vs Actual issues
 Could be as simple as timezone/offset issues testing date formats.  Could even be the time it takes a really old browser to translate a ISO8601 Duration back into a date object, and its milliseconds off.  These aren't show stoppers, but its meant to highlight differences.
+
+Any issues, concerns or feedback - [make contact](http://cybercussion.com#!contact)
