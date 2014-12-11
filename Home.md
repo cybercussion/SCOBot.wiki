@@ -90,7 +90,7 @@ SCORM 1.2 uses a single 'lesson_status' which comprises of 'passed, failed, comp
 Utilizing file types like JSON on a legacy system may pose an issue.  Because of this its normally recommended you use '.js' vs '.json' to keep your compatibility/portability up.  You may even be using a RESTful API which speaks JSON and when you request the file it causes issues.  These area all issues that occur server-side so they may be more challenging to get fixed.
 
 ### SCORM Latency
-This commonly occurs on some platforms that have implemented a non-cached Student Attempt via the Runtime API.
+This commonly occurs on some platforms that have implemented a non-cached Student Attempt via the Runtime API.  The end result can commonly be a hour glass or beach ball spinning with no real reason why you can click on buttons or scroll.  This video dives a bit more into it at a high level.
 
 [![SCORM Latency Presentation](https://i.ytimg.com/vi/NPcOh348jLQ/2.jpg)](https://www.youtube.com/embed/NPcOh348jLQ)
 
