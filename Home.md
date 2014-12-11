@@ -91,8 +91,7 @@ Utilizing file types like JSON on a legacy system may pose an issue.  Because of
 
 ### SCORM Latency
 This commonly occurs on some platforms that have implemented a non-cached Student Attempt via the Runtime API.
-
-![SCORM Latency Presentation](https://i.ytimg.com/vi/NPcOh348jLQ/2.jpg?time=1418257807592)
+[SCORM Latency Presentation](//www.youtube.com/embed/NPcOh348jLQ)![SCORM Latency Presentation](https://i.ytimg.com/vi/NPcOh348jLQ/2.jpg?time=1418257807592)
 
 ## SCORM Support/Guidance links
 * [SCOBot SCORM Standards Breakdown](http://bit.ly/1lGMN8p)
