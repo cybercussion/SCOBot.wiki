@@ -15,6 +15,9 @@ Commonly content developers save answers, arrays, and other delimited formats vi
 Comments are normally over looked, but there is no 'appending' support.  This is just a bulk 4096 character string with no ability to append comments.  You would have to come up with a manager to maintain it, but a LMS is supposed to be able to read from this string.  Alternatively, you could manage it in the SCO itself and display these in review mode as an option.
 
 ## Advanced Technical Detail
+### Attempts
+SCORM 1.2 didn't seem to have a concept of multiple attempts.  This area of the specifcation is hard on the eyes when it comes to 'cmi.core.exit' being anything except 'suspend'.  The LMS behavior seemed to be it would set 'cmi.core.entry' to blank, signifying this is neighter the beginning or a continuation of the attempt.  It doesn't strictly call out that the mode should be set to 'review' so this area of implementation is a bit vague.  This was also cleaned up in SCORM 2004 more which made it more clear that it was an end of an attempt, and a new or clean attempt would be served upon launching the content again.
+
 ### Comment Differences
 
 * Comments From Learner: (4096 character String)
