@@ -16,7 +16,7 @@ Comments are normally over looked, but there is no 'appending' support.  This is
 
 ## Advanced Technical Detail
 ### Attempts
-SCORM 1.2 didn't seem to have a concept of multiple attempts.  This area of the specifcation is hard on the eyes when it comes to 'cmi.core.exit' being anything except 'suspend'.  The LMS behavior seemed to be it would set 'cmi.core.entry' to blank, signifying this is neighter the beginning or a continuation of the attempt.  It doesn't strictly call out that the mode should be set to 'review' so this area of implementation is a bit vague.  This was also cleaned up in SCORM 2004 more which made it more clear that it was an end of an attempt, and a new or clean attempt would be served upon launching the content again.
+SCORM 1.2 didn't seem to have a concept of multiple attempts.  This area of the specifcation is hard on the eyes when it comes to 'cmi.core.exit' being anything except 'suspend' ("", logout, timeout, normal).  The LMS behavior seemed to be it would set 'cmi.core.entry' to blank, signifying this is neither the beginning or a continuation of the attempt.  It doesn't strictly call out that the mode should be set to 'review' so this area of implementation is a bit vague.  This was also cleaned up in SCORM 2004 more which made it more clear that it was an end of an attempt, and a new or clean attempt would be served upon launching the content again.
 
 ### Comment Differences
 
