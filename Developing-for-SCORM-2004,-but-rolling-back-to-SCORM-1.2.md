@@ -18,6 +18,11 @@ Comments are normally over looked, but there is no 'appending' support.  This is
 ### Attempts
 SCORM 1.2 didn't seem to have a concept of multiple attempts.  This area of the specifcation is hard on the eyes when it comes to 'cmi.core.exit' being anything except 'suspend' ("", logout, timeout, normal).  The LMS behavior seemed to be it would set 'cmi.core.entry' to blank, signifying this is neither the beginning or a continuation of the attempt.  It doesn't strictly call out that the mode should be set to 'review' so this area of implementation is a bit vague.  This was also cleaned up in SCORM 2004 more which made it more clear that it was an end of an attempt, and a new or clean attempt would be served upon launching the content again.
 
+#### Expansion on differing points of view
+Expanding on this subject after disceting the SCORM 1.2 Runtime Specification it seems the LMS had the capability to decide how it wanted to set 'cmi.core.lesson_mode' and base that on 'cmi.core.lesson_status'.  But SCORM did not specifically call it out and left a note that there was no defined way to signify that and it will be LMS specific.
+
+This explains on some platforms why it seems like they ignore the cmi.core.exit types.  Typically if you set 'suspend' with the intent for the student to continue their work, you'd still be in 'normal' mode.  Yet some platforms will launch you in 'review' mode.  Within SCORM 2004, both 'browse' and 'review' modes do not allow any 'set' value calls.  Yet in SCORM 1.2 there are some cases where the platform allows you to make 'LMSSetValue' calls while in other modes. 
+
 ### Comment Differences
 
 * Comments From Learner: (4096 character String)
