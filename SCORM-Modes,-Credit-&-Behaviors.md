@@ -1,8 +1,8 @@
-It was determined in the release of version 4.0.8 of the SCOBot Content API the mode of 'normal' be removed as a requirement for setting data against the SCORM Runtime provided by the LMS.
+It was determined in the release of version 4.0.8 of the SCOBot Content API the mode of 'normal' be removed as a requirement for setting data against the SCORM Runtime provided by the LMS.  The technology implication is your "setvalue" calls would get blocked by SCOBot if you were not in 'normal' mode.
 
-Past customers were not interested in students adjusting their attempts after submission, so SCOBot ignored set value calls when not in 'normal' mode.
+Past customers were not interested in students adjusting their attempts after submission, so SCOBot ignored set value calls when not in 'normal' mode.  The actual fact is, the platform may ignore them, but there is a possiblity it doesn't.  More on that below...
 
-The way the specification is written in this area can make your head hurt, but here is what they call out.
+The way the specification is written in this area can really make your head hurt, but here is what they say:
 
 > Whether or not an LMS persists any of the data sent by the SCO, while in a mode of review or browse, is outside the scope of the SCORM.
 
