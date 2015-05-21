@@ -32,7 +32,8 @@ In SCORM 1.2, they did not make any restrictions about whether it must be set in
 ### How this plays out in SCORM 2004
 * **Browse** - SCO is presented **without the intent of being recorded**.  Credit is set to **no-credit**.
 * **Review** - SCO has previously recorded information **without the intent of being recorded**.  Credit is set to **no-credit**.
-* **Normal** - SCO is presented **with the intent of being recorded**.  Credit can be set to **credit** or **no-credit**.  **this is the default mode if no other mode is in place to identify it**.
+* **Normal** - SCO is presented **with the intent of being recorded**.  Credit can be set to **credit** or **no-credit**.  
+**This is the default mode if no other mode is in place to identify it**.
 
 ## Take away
 Your content may be Shareable, but know thy Platform capabilities or your deployment may be met with some friction.
