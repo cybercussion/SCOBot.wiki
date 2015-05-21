@@ -8,7 +8,7 @@ The way the specification is written in this area can make your head hurt, but h
 * You don't want the student to change their answers any further in 'review' mode
 * Moodle (SCORM 1.2) actually launches your suspended attempt in 'review' mode
 
-In this situation you may of went to the trouble of disabling user input in 'review' mode, so now when you relaunch your suspended attempt, you can no longer answer questions.
+Uh oh - In this situation you may have went to the trouble of disabling user input in 'review' mode, so now when you relaunch your suspended attempt, you can no longer answer questions.
 Up until version 4.0.7 of SCOBot you had to be in 'normal' mode to even set values in SCORM 1.2.
 
 ## Interpretation (Browse & Review)
