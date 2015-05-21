@@ -11,7 +11,7 @@ The way the specification is written in this area can make your head hurt, but h
 In this situation you may of went to the trouble of disabling user input in 'review' mode, so now when you relaunch your suspended attempt, you can no longer answer questions.
 Up until version 4.0.7 of SCOBot you had to be in 'normal' mode to even set values in SCORM 1.2.
 
-## Interpretation (Browse, and Review)
+## Interpretation (Browse & Review)
 
 > Browse: The SCO is presented **without the intent** of recording any
 information about the current learner session 
