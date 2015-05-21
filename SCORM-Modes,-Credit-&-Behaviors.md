@@ -1,6 +1,6 @@
 It was determined in the release of version 4.0.8 of the SCOBot Content API the mode of 'normal' be removed as a requirement for setting data against the SCORM Runtime provided by the LMS.  The technology implication is your "setvalue" calls would get blocked by SCOBot if you were not in 'normal' mode.
 
-Past customers were not interested in students adjusting their attempts after submission, so SCOBot ignored set value calls when not in 'normal' mode.  The actual fact is, the platform may ignore them, but there is a possiblity it doesn't.  More on that below...
+Past customers were not interested in students adjusting their attempts after submission, so SCOBot ignored set value calls when not in 'normal' mode.  The actual fact is, the platform may ignore them, but there is a possibility it doesn't.  More on that below...
 
 The way the specification is written in this area can really make your head hurt, but here is what they say:
 
@@ -25,7 +25,7 @@ attempt and is presented **without the intent** of updating this information wit
 The language used here leaves it open for the LMS to decide whether or not it allows the SCO to record the student attempt with this altered data.  At the same time however, it requires both browse and review modes 'cmi.credit' value be placed in 'no-credit'.  So its possible the intent here is to not give the student credit for making changes to their attempt, but giving the ability to adjust it.  Food for thought anyway.
 
 ## Credit vs. No Credit .. huh?
-Right... so you launch in 'review' or 'browse' mode, SCORM insists the LMS set your attempt 'cmi.credit' as 'no-credit'. This somewhat puzzling action that links to your  'cmi.mode' in SCORM 2004.  So in terms you could think about, they mean that what ever you do in a 'no-credit' situation **will not change or enhance your score**.  But, by all means give them the illusion that it will.
+Right... so you launch in 'review' or 'browse' mode, SCORM insists the LMS set your attempt 'cmi.credit' as 'no-credit'. This somewhat puzzling action that links to your  'cmi.mode' in SCORM 2004.  So in terms you could think about, they mean that whatever you do in a 'no-credit' situation **will not change or enhance your score**.  But, by all means give them the illusion that it will.
 In SCORM 1.2, they did not make any restrictions about whether it must be set in credit or no-credit.  But if your placed in no-credit, cmi.core.lesson_status cannot be altered.  And if your in browse mode, it can only be altered to 'browsed'.
 
 ### How this plays out in SCORM 2004
