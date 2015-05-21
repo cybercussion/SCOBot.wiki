@@ -12,7 +12,6 @@ The way the specification is written in this area can make your head hurt, but h
 * Moodle (SCORM 1.2) actually launches your suspended attempt in 'review' mode
 
 Uh oh - In this situation you may have gone to the trouble of disabling user input in 'review' mode, so now when you relaunch your suspended attempt, you can no longer answer questions.
-Up until version 4.0.7 of SCOBot you had to be in 'normal' mode to even set values in SCORM 1.2.
 
 Just from a User-Experience standpoint this makes it highly problematic to effectively manage your session behaviors from a SCO perspective.  Can I change the answers and it actually update my attempt so my Teacher knows?  If I change my answers will it even save?  Typing for no reason only to have your answers go into a void is an experience, but not a good one.
 
