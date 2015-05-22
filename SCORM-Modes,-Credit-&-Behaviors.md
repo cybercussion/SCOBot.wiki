@@ -21,7 +21,7 @@ This is exactly the situation.  You don't want your student endlessly typing up 
 Reliability shouldn't be a four letter word.  And you shouldn't be accepting further changes to the student attempt in review mode.  Especially ones that adjust their score or outcome.
 
 * You want to accurately status the student attempt so when they suspend, score, progress can be displayed.
-* Certain rules implented by the platform may choose to take action regardless of the exit type of 'suspend' and may choose to launch you in other modes than 'normal'.
+* Certain rules implemented by the platform may choose to take action regardless of the exit type of 'suspend' and may choose to launch you in other modes than 'normal'.
 
 Of course it's a matter of how something should work, and then often how it actually works.  All to often I find platforms that do not properly manage the end of a student attempt.  Any other exit type than 'suspend' is an attempt ending state. Suspend, actually means I want to resume the same attempt and pick up where I left off.  The LMS has a responsibility to generate a new clean attempt as long as the student has not exceeded their attempt limit if one is present, or the ability to review their work.
 
@@ -39,7 +39,7 @@ In SCORM 1.2
 
 The language used here leaves it open for the LMS to decide whether or not it allows the SCO to record the student attempt with this altered data.  At the same time however, it requires both browse and review modes 'cmi.credit' value be placed in 'no-credit'.  So its possible the intent here is to not give the student credit for making changes to their attempt, but giving the ability to adjust it.  Food for thought anyway.
 
-There were not dotted lines to "what is graded?".  Does that mean we shouldn't set a score until the absolute end of the SCO.  In Moodles case, if you set a score, that meant you were graded.  Not that you exited in another way that suspending.  Even if it was 1% and you suspend your attempt to take it later.  When you re-launch you'll be in review mode.  In their defense it may be possible to twist the defintion of review mode in SCORM 1.2 as "The student has already seen the material at least once, and been graded".  But the problem is the student didn't see the material, they suspended.
+There were not dotted lines to "what is graded?".  Does that mean we shouldn't set a score until the absolute end of the SCO?  In Moodles case, if you set a score, that meant you were graded.  Not that you exited in another way that suspending.  Even if it was 1% and you suspend your attempt to take it later.  When you re-launch you'll be in review mode.  In their defense it may be possible to twist the definition of review mode in SCORM 1.2 as "The student has already seen the material at least once, and been graded".  But the problem is the student didn't see the material, they suspended.
 
 ## Credit vs. No Credit .. huh?
 
@@ -62,6 +62,15 @@ Since it begs to be repeated ...
 >The LMS is free to do what it wants with the data
 
 Clear as mud.
+
+### Locked in an endless attempt?
+SCORM 1.2 did not make any mention of generating a clean attempt after a '', logout, timeout exit mode was set.  So the end of the attempt may just result in your entry mode being set to '' instead of resume, and your mode being set to 'review'.  This is probably the most unclear way to determine when something is truly done, submitted or turned in.
+
+In SCORM 2004, they made it much more clear that the LMS is responsible for generating a new clean attempt.
+
+> A subsequent learner attempt on the SCO will involve a new set of run-time data.
+
+You may be on a platform that partially implemented SCORM 2004 on top of SCORM 1.2 logic.
 
 ## Take away
 
