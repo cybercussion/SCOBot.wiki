@@ -47,6 +47,8 @@ Right... so you launch in 'review' or 'browse' mode, SCORM insists the LMS set y
 
 In SCORM 1.2, they did not make any restrictions about whether it must be set in credit or no-credit.  But if your placed in no-credit, cmi.core.lesson_status cannot be altered.  And if your in browse mode, it can only be altered to 'browsed'.
 
+For a pre-test, or practice section this makes total sense to go in no-credit mode so the students interactions do not effect their score.
+
 ### How this plays out in SCORM 2004
 Since it begs to be repeated ...
 * **Browse** - SCO is presented **without the intent of being recorded**.  Credit is set to **no-credit**.
