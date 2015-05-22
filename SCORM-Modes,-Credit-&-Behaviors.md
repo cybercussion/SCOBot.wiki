@@ -38,6 +38,13 @@ Since it begs to be repeated ...
 * **Normal** - SCO is presented **with the intent of being recorded**.  Credit can be set to **credit** or **no-credit**.  
 **This is the default mode if no other mode is in place to identify it**.
 
+#### No-credit data...
+>Without the intent of being recorded
+
+>Any information communicated by the SCO is informative
+
+>The LMS is free to do what it wants with the data
+
 ## Take away
 
 Your content may be Shareable, but know thy Platform capabilities or your deployment may be met with some friction.  How much of this can you rely on?  Do you have a way to track back to your Platform team to get answers?  
