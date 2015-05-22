@@ -65,7 +65,7 @@ Clear as mud.
 
 ## Take away
 
-Your content may be Shareable, but know thy Platform capabilities or your deployment may be met with some friction.  How much of this can you rely on?  Do you have a way to track back to your Platform team to get answers?  
+Your content may be Shareable, but know thy Platform capabilities or your deployment may be met with some friction.  How much of this can you rely on?  Do you have a way to track back to your Platform team to get answers?  Can you demo a system before you buy?
 
 If you're in SCORM 2004, you may want to consider alerting the student that when 'cmi.credit' is 'no-credit' there actions will not effect their score or status.
 
