@@ -7,7 +7,7 @@ Past customers were not interested in students adjusting their attempts after su
 ## Cause & Effect
 
 * You don't want the student to change their answers any further in 'review' mode
-* Moodle (SCORM 1.2) actually launches your suspended attempt in 'review' mode
+* Moodle (SCORM 1.2) actually launches your 'graded' suspended attempt in 'review' mode
 
 Uh oh - In this situation you may have gone to the trouble of disabling user input in 'review' mode, so now when you relaunch your suspended attempt, you can no longer answer questions.
 
