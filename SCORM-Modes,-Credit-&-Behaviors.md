@@ -4,7 +4,7 @@ Past customers were not interested in students adjusting their attempts after su
 
 > Whether or not an LMS persists any of the data sent by the SCO, while in a mode of review or browse, is outside the scope of the SCORM.
 
-![What gear are you in?](http://cybercussion.com/css/img/shift.jpg) 
+![What gear are you in?](http://cybercussion.com/css/img/shift2.jpg) 
 
 ## Cause & Effect
 
