@@ -58,10 +58,12 @@ Since it begs to be repeated ...
 
 >The LMS is free to do what it wants with the data
 
+Clear as mud.
+
 ## Take away
 
 Your content may be Shareable, but know thy Platform capabilities or your deployment may be met with some friction.  How much of this can you rely on?  Do you have a way to track back to your Platform team to get answers?  
 
-If your in SCORM 2004, you may want to consider alerting the student that when 'cmi.credit' is 'no-credit' there actions will not effect their score or status.
+If you're in SCORM 2004, you may want to consider alerting the student that when 'cmi.credit' is 'no-credit' there actions will not effect their score or status.
 
 cmi.core.credit (SCORM 1.2) and cmi.credit (SCORM 2004) may be more reliable means than checking that your in 'normal' mode if you're doing absolutely anything to manage user expectations.
