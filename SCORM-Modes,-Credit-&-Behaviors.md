@@ -23,16 +23,16 @@ Reliablity shouldn't be a four letter word.  And you shouldn't be accepting furt
 ## Interpretation (Browse & Review)
 
 In SCORM 2004
-> **Browse**: The SCO is presented **without the intent** of recording any
+> **Browse** The SCO is presented **without the intent** of recording any
 information about the current learner session.
 
-> **Review**: The SCO has previously recorded information about the learner
+> **Review** The SCO has previously recorded information about the learner
 attempt and is presented **without the intent** of updating this information with data from the current learner session 
 
 In SCORM 1.2
-> ** Browse ** The student wants to preview the materials, but not necessarily challenge the SCO for a grade.
+> **Browse** The student wants to preview the materials, but not necessarily challenge the SCO for a grade.
 
-> ** Review ** The student as already seen the material at least once and has been graded.
+> **Review** The student as already seen the material at least once and has been graded.
 
 The language used here leaves it open for the LMS to decide whether or not it allows the SCO to record the student attempt with this altered data.  At the same time however, it requires both browse and review modes 'cmi.credit' value be placed in 'no-credit'.  So its possible the intent here is to not give the student credit for making changes to their attempt, but giving the ability to adjust it.  Food for thought anyway.
 
