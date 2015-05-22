@@ -66,7 +66,7 @@ Since it begs to be repeated ...
 Clear as mud.
 
 ### Locked in an endless attempt?
-SCORM 1.2 did not make any mention of generating a clean attempt after a '', logout, timeout exit mode was set.  So the end of the attempt may just result in your entry mode being set to '' instead of resume, and your mode being set to 'review'.  This is probably the most unclear way to determine when something is truly done, submitted or turned in.
+SCORM 1.2 did not make any mention of generating a clean attempt after a '', logout, timeout exit mode was set.  So the end of the attempt may just result in your entry mode being set to '' instead of resume, and your mode being set to 'review'.  This is probably the most unclear way to determine when something is truly done, submitted or turned in.  And if you make changes, would your teacher even know or care?  You could probably treat or think of some these more like sessions where more data was added or removed.  But if you were already graded, the extra effort may have no effect.
 
 In SCORM 2004, they made it much more clear that the LMS is responsible for generating a new clean attempt.
 
