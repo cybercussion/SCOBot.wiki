@@ -16,15 +16,15 @@ Just from a User-Experience standpoint this makes it highly problematic to effec
 * You want to let the student know that their data may not be recorded.
 * You search high and low for a reliable means of knowing whats possible on the LMS platform.
 
-This is exactly the situation.  You don't want your student endlessly typing up a essay only to find the bug ugly green data monster to eat their homework because you didn't do yours.  This is the #1 highest complaint I get "Its not recording my data" ... and you can't ask "well what mode or credit were you in?"
+This is exactly the situation.  You don't want your student endlessly typing up an essay only to find the bug ugly green data monster to eat their homework because you didn't do yours.  This is the #1 highest complaint I get "It's not recording my data" ... and you can't ask "well what mode or credit were you in?"
 
-Reliablity shouldn't be a four letter word.  And you shouldn't be accepting further changes to the student attempt in review mode.  Especially ones that adjust their score.
+Reliability shouldn't be a four letter word.  And you shouldn't be accepting further changes to the student attempt in review mode.  Especially ones that adjust their score or outcome.
 
 ## Interpretation (Browse & Review)
 
 In SCORM 2004
 > **Browse** The SCO is presented **without the intent** of recording any
-information about the current learner session.
+Information about the current learner session.
 
 > **Review** The SCO has previously recorded information about the learner
 attempt and is presented **without the intent** of updating this information with data from the current learner session 
