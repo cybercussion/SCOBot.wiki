@@ -3,6 +3,7 @@ It was determined in the release of version 4.0.8 of the SCOBot Content API the 
 Past customers were not interested in students adjusting their attempts after submission, so SCOBot ignored 'setvalue' calls when not in 'normal' mode.  The actual fact is, the platform may ignore them, but there is a possibility it doesn't.  This is tricky business as you are attempting to manage your customers expectations and deal with endless use-cases.  So if you are in review mode, you really shouldn't be changing your data, but as you'll find below its all left up to how you read between the lines.
 
 > Whether or not an LMS persists any of the data sent by the SCO, while in a mode of review or browse, is outside the scope of the SCORM.
+![What gear are you in?](https://cybercussion.com/SCOBot/css/img/shift.jpg) 
 
 ## Cause & Effect
 
