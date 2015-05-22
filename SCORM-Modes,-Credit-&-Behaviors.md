@@ -36,7 +36,7 @@ In SCORM 1.2
 
 The language used here leaves it open for the LMS to decide whether or not it allows the SCO to record the student attempt with this altered data.  At the same time however, it requires both browse and review modes 'cmi.credit' value be placed in 'no-credit'.  So its possible the intent here is to not give the student credit for making changes to their attempt, but giving the ability to adjust it.  Food for thought anyway.
 
-There were not dotted lines to "what is graded?, what does that mean?".  Does that mean we shouldn't set a score until the absolute end of the SCO.  In Moodles case, if you set a score that meant you were graded.  Even if it was 1% and you suspend your attempt to take it later.
+There were not dotted lines to "what is graded?, what does that mean?".  Does that mean we shouldn't set a score until the absolute end of the SCO.  In Moodles case, if you set a score that meant you were graded.  Even if it was 1% and you suspend your attempt to take it later.  When you re-launch you'll be in review mode.
 
 ## Credit vs. No Credit .. huh?
 
