@@ -13,6 +13,13 @@ Uh oh - In this situation you may have gone to the trouble of disabling user inp
 
 Just from a User-Experience standpoint this makes it highly problematic to effectively manage your session behaviors from a SCO perspective.  Can I change the answers and it actually update my attempt so my Teacher knows?  If I change my answers will it even save?  Typing for no reason only to have your answers go into a void is an experience, but not a good one.
 
+* You want to let the student know that their data may not be recorded.
+* You search high and low for a reliable means of knowing whats possible on the LMS platform.
+
+This is exactly the situation.  You don't want your student endlessly typing up a essay only to find the bug ugly green data monster to eat their homework because you didn't do yours.  This is the #1 highest complaint I get "Its not recording my data" ... and you can't ask "well what mode or credit were you in?"
+
+Reliablity shouldn't be a four letter word.  And you shouldn't be accepting further changes to the student attempt in review mode.  Especially ones that adjust their score.
+
 ## Interpretation (Browse & Review)
 
 > **Browse**: The SCO is presented **without the intent** of recording any
