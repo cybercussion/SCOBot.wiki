@@ -27,7 +27,7 @@ The language used here leaves it open for the LMS to decide whether or not it al
 
 ## Credit vs. No Credit .. huh?
 
-Right... so you launch in 'review' or 'browse' mode, SCORM insists the LMS set your attempt 'cmi.credit' as 'no-credit'. This somewhat puzzling action that links to your  'cmi.mode' in SCORM 2004.  So in terms you could think about, they mean that whatever you do in a 'no-credit' situation **will not change or enhance your score**.  But, by all means give them the illusion that it will.  And then later in the specification they states that "LMS is free to do what it wants with the data".  Head spinning yet?
+Right... so you launch in 'review' or 'browse' mode, SCORM insists the LMS set your attempt 'cmi.credit' as 'no-credit'. This somewhat puzzling action that links to your  'cmi.mode' in SCORM 2004.  So in terms you could think about, they mean that whatever you do in a 'no-credit' situation **will not change or enhance your score**.  But, by all means give them the illusion that it will.  And then later in the specification they state that "LMS is free to do what it wants with the data".  Head spinning yet?
 
 In SCORM 1.2, they did not make any restrictions about whether it must be set in credit or no-credit.  But if your placed in no-credit, cmi.core.lesson_status cannot be altered.  And if your in browse mode, it can only be altered to 'browsed'.
 
