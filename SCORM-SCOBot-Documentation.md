@@ -161,25 +161,25 @@ SCOBotUtil.addEvent(scorm, 'setvalue', function(e) {     // in 4.x.x
 You can place this code similarly in the HTML or JavaScript portions of your code set.
 
 #### SCOBotBase Options
-1. debug : default is false.  If set to true, will trace messages in the browser console.
-2. throw_alerts : default is false.  This will throw JavaScript alert messages when errors are found.
-3. exit_type: default is 'suspend'.  You can set this to 'finish' to essentially complete the SCO on exit.
-4. time_type: default is 'GMT'.  You can set this to 'UTC' or empty ''.  This will adjust the time format used by Interaction timestamps.
-5. use_standalone : default is true.  If you set this to false, it won't use the Local_API_1484_11 (LMS mimic)
-6. cmi: default is null.  If you have a non-LMS solution, you can force runtime data similar to that found in Local_API_1484_11.js with any threshold, behavior changes.  Or this is where you'd push in the runtime data retrieved from local storage, cookie or server call.
+1. **debug** : default is false.  If set to true, will trace messages in the browser console.
+2. **throw_alerts** : default is false.  This will throw JavaScript alert messages when errors are found.
+3. **exit_type**: default is 'suspend'.  You can set this to 'finish' to essentially complete the SCO on exit.
+4. **time_type**: default is 'GMT'.  You can set this to 'UTC' or empty ''.  This will adjust the time format used by Interaction timestamps.
+5. **use_standalone** : default is true.  If you set this to false, it won't use the Local_API_1484_11 (LMS mimic)
+6. **cmi**: default is null.  If you have a non-LMS solution, you can force runtime data similar to that found in Local_API_1484_11.js with any threshold, behavior changes.  Or this is where you'd push in the runtime data retrieved from local storage, cookie or server call.
 
 #### SCOBot Options
-1. interaction_mode : default is 'state'.  Can switch to 'journaled' for interaction history.  Verify your LMS or target LMS can support this.
-2. launch_data_type : default is 'querystring'.  I let you also specify json, however the specification doesn't mention allowing it.
-3. scorm_edition : default is '3rd'.  You could set this to 4th.  This is mostly a 'just in case' as far as specification support switching.
+1. **interaction_mode** : default is 'state'.  Can switch to 'journaled' for interaction history.  Verify your LMS or target LMS can support this.
+2. **launch_data_type** : default is 'querystring'.  I let you also specify json, however the specification doesn't mention allowing it.
+3. **scorm_edition** : default is '3rd'.  You could set this to 4th.  This is mostly a 'just in case' as far as specification support switching.
 4. completion_threshold : default is 0.  You could set this to a range between 0 and 1 that you want to default to.  This will be overridden by a value coming from the LMS however (if one is available).  I can't tell you what complete is, your team must decide this.
-5. scaled_passing_score : default is 0.7.  You could set this to a range between 0 and 1 that you want to default to.  This will determine the students 'passed' or 'failed' success_status based on calculating the cmi.score.scaled value (lesser or greater than).
+5. **scaled_passing_score** : default is 0.7.  You could set this to a range between 0 and 1 that you want to default to.  This will determine the students 'passed' or 'failed' success_status based on calculating the cmi.score.scaled value (lesser or greater than).
 6. Using Flash as a presentation layer?  You just have to be careful because some rogue characters can mess up the XML communication that is used by ExternalInterface.  Escape or encode characters if this is a problem.
-7. initiate_timer: default is true.  You can set this to false if you want to kick the timer off yourself.  Like if you want to make sure everything is fully loaded before you start it.  Else SCOBot will manage it the moment it finishes the 'start' method post load.
-8. scorm_strict: default is true.  Certain times you may exceed limits accidentally.  If this happens, data gets lost.  This is a ongoing effort as of March 2013 to begin to truncate areas of common problems so you don't lose student data or interactivity.  If you don't care about this, set it to false.
-9. base64: default is true.  SCOBot will encode suspend data and decode suspend data using atob/btoa native functionality present in modern browsers.  IE < 10 will have issues with this, so either a 3rd Party code library that adds atob/btoa functionality will be needed, or you can turn this off.  This simply obfuscates the suspended data so its less readable to the naked eye.
-10. useJSONSuspendData: default is true.  SCOBot will use JSON.stringify and parse to re-establish structured suspend data.  If your content player manages this, turn this feature off.  Also JSON support will need to be added for IE < 9.  There are 3rd party libraries via JSON.org for javascript.
-11. doNotStatusUntilFinish: default is false.  If set to true SCOBot will set score, status on a finsh/timeout call.  This is a fix for certain platforms that re-launch your content in review mode if 'graded'.  This is simply a workaround for situtations when the need arises.
+7. **initiate_timer**: default is true.  You can set this to false if you want to kick the timer off yourself.  Like if you want to make sure everything is fully loaded before you start it.  Else SCOBot will manage it the moment it finishes the 'start' method post load.
+8. **scorm_strict**: default is true.  Certain times you may exceed limits accidentally.  If this happens, data gets lost.  This is a ongoing effort as of March 2013 to begin to truncate areas of common problems so you don't lose student data or interactivity.  If you don't care about this, set it to false.
+9. **base64**: default is true.  SCOBot will encode suspend data and decode suspend data using atob/btoa native functionality present in modern browsers.  IE < 10 will have issues with this, so either a 3rd Party code library that adds atob/btoa functionality will be needed, or you can turn this off.  This simply obfuscates the suspended data so its less readable to the naked eye.
+10. **useJSONSuspendData**: default is true.  SCOBot will use JSON.stringify and parse to re-establish structured suspend data.  If your content player manages this, turn this feature off.  Also JSON support will need to be added for IE < 9.  There are 3rd party libraries via JSON.org for javascript.
+11. **doNotStatusUntilFinish**: default is false.  If set to true SCOBot will set score, status on a finsh/timeout call.  This is a fix for certain platforms that re-launch your content in review mode if 'graded'.  This is simply a workaround for situtations when the need arises.
 
 
 ### Injecting SCOBot Into a Page
