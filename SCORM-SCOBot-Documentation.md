@@ -78,7 +78,9 @@ var scorm = new SCOBotBase({       // in 4.x.x
         // New in 4.0.3 -
         base64:             true,    // Set to false if you manage suspend data or do not wish for it to be encoded (v4.0.3 option)
         happyEnding:        true,    // Set to false if you want to disable this method (v4.0.5)
-        useJSONSuspendData: true     // Set to false if you manage suspend data (v4.0.3 option)
+        useJSONSuspendData: true,     // Set to false if you manage suspend data (v4.0.3 option)
+        // New in 4.0.9 -
+        doNotStatusUntilFinish: true  // Set to true if you don't want to update the score until finished. (4.0.9 option)
     });
 ```
 The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish, instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
@@ -177,6 +179,7 @@ You can place this code similarly in the HTML or JavaScript portions of your cod
 8. scorm_strict: default is true.  Certain times you may exceed limits accidentally.  If this happens, data gets lost.  This is a ongoing effort as of March 2013 to begin to truncate areas of common problems so you don't lose student data or interactivity.  If you don't care about this, set it to false.
 9. base64: default is true.  SCOBot will encode suspend data and decode suspend data using atob/btoa native functionality present in modern browsers.  IE < 10 will have issues with this, so either a 3rd Party code library that adds atob/btoa functionality will be needed, or you can turn this off.  This simply obfuscates the suspended data so its less readable to the naked eye.
 10. useJSONSuspendData: default is true.  SCOBot will use JSON.stringify and parse to re-establish structured suspend data.  If your content player manages this, turn this feature off.  Also JSON support will need to be added for IE < 9.  There are 3rd party libraries via JSON.org for javascript.
+11. doNotStatusUntilFinish: default is false.  If set to true SCOBot will set score, status on a finsh/timeout call.  This is a fix for certain platforms that re-launch your content in review mode if 'graded'.  This is simply a workaround for situtations when the need arises.
 
 
 ### Injecting SCOBot Into a Page
