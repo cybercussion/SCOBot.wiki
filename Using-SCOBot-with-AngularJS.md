@@ -28,7 +28,7 @@ app.controller('myCtrl', function($scope, $window) {
 An alternate approach -
 ```javascript
 // Access the controller code via the DOM Element
-SCOBotUtil.addEvent('load', SB, funciton(e) {
+SCOBotUtil.addEvent('load', SB, function(e) {
     angular.element(document.getElementById('myApp')).scope().init();
 });
 ```
