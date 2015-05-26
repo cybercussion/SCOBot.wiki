@@ -59,6 +59,9 @@ It's very possible 90%+ of SCORM users treat the content like a "I was here" sce
 
 ## General Problems
 
+### SCOBot Integration with other Technologies
+It's important to note if you are using the full SCOBot package, it is locating the LMS Runtime.  All to often the rest of your page is in the process of loading, and in some cases if you don't wait for the 'load' event from SCOBot, you may end up in an out-of-order sitation.  You cannot begin to communicate with SCOBot until 'load is fired.  Typically its recommended you do not initiate your content presentations until that occurs, or create some management to make sure it occurs, with the load of your plugin, or other presentation technology like WebGL, Canvas etc ...
+
 ### HTTP, HTTPS, and Local
 Protocol-relative paths is where you opt to ship with a protocol free script or asset reference.  If you package up the QUnit tests and they all point to http and serve the SCO on a https connection any CDN or media server request will fail.  Switch the paths to "//" vs "http://" and now it will work for http and https.
 However, now locally this will fail because its looking for file:// and these files aren't locally.
