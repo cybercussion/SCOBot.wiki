@@ -12,6 +12,7 @@ var app = angular.module('myApp', []);
 app.controller('myCtrl', function($scope, $window) {
     $window.SCOBotUtil.addEvent(SB, 'load', function(e) {
         alert($window.SB.getMode()); // now its available
+        // Now do things with your view
     });
 });
 
