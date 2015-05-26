@@ -15,13 +15,22 @@ app.controller('myCtrl', function($scope, $window) {
         // Now do things with your view
         $scope.studentName = $window.SB.getvalue('cmi.learner_name');
     });
+    // alternate
+    $scope.init = function() {
+        // this can be accessed using the DOM Element approach
+        alert($window.SB.getMode()); // now its available
+        // Now do things with your view
+        $scope.studentName = $window.SB.getvalue('cmi.learner_name');
+    };
 });
 ```
 
 An alternate approach -
 ```javascript
 // Access the controller code via the DOM Element
-angular.element(document.getElementById('myApp')).scope().init();
+SCOBotUtil.addEvent('load', SB, funciton(e) {
+    angular.element(document.getElementById('myApp')).scope().init();
+});
 ```
 
 Sample HTML View
