@@ -13,6 +13,13 @@ app.controller('myCtrl', function($scope, $window) {
     $window.SCOBotUtil.addEvent(SB, 'load', function(e) {
         alert($window.SB.getMode()); // now its available
         // Now do things with your view
+        $scope.studentName = $window.SB.getvalue('cmi.learner_name');
     });
 });
 
+```html
+<div id="myApp" data-ng-app="myApp" ng-app="myApp" ng-controller="myCtrl">
+    <!-- Some view you set up -->
+    Student Name or Email: <input type="text" ng-model="studentName"><br>
+    <br>
+</div>
