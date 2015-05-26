@@ -5,7 +5,7 @@ SCOBot examples and code are all standalone.  The global space in this current r
 With Angular, you have several options for how you render your presentation(s).  But, you may choose an option that puts both SCOBot and Angular in a race.
 
 ## Example
-If you have view based HTML markup, it's expecting the controller code or you will get errors.  This controller code will undoubtably finish before SCOBot has finished its initialization.  This means when you go to request $window.SB.getMode(); for example, it will return '' (blank).  Blank is the default mode currently within the SCOBot codebase.  It gets set once the window 'loaded' event fires, it locates the LMS Runtime API (API_1484_11 for SCORM 2004 or API for SCORM 1.2).
+If you have view based HTML markup, it's expecting the controller code or you will get errors.  This controller code will undoubtably finish before SCOBot has finished its initialization.  This means when you go to request $window.SB.getMode(); for example, it will return '' (blank).  Blank is the default mode currently within the SCOBot codebase.  It gets set once the window 'loaded' event fires, it locates the LMS Runtime API (API_1484_11 for SCORM 2004 or API for SCORM 1.2).  This result is the example of an out-of-order sequence.
 
 ## How to deal with that
 
