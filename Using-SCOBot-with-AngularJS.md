@@ -1,6 +1,6 @@
 SCOBot examples and code are all standalone.  The global space in this current release creates 'scorm', 'SB' and 'SCOBotUtil'.  The SCOBot Content APIs are function objects giving developers the option to use use the SCOBot Base (scorm), or SCOBot (SB) add-on for full automation assistance.  SB will self start itself when the window 'loaded' event fires.  It will begin to search for the LMS Runtime API, and then once initialized will fire its own 'load' event allowing your content presentation to begin.
 
-> In an ideal world, I imagine the SCOBot portion would be a 'service' within the contraints of Angular.  But its important to note this sequencial part about SCORM vs. making a async call to a JSON library (AJAX) or loading in some other data model from an external source.
+> In an ideal world, I imagine the SCOBot portion would be a 'service' within the constraints of Angular.  But its important to note this sequential part about SCORM vs. making a async call to a JSON library (AJAX) or loading in some other data model from an external source.
 
 With Angular, you have several options for how you render your presentation(s).  But, you may choose an option that puts both SCOBot and Angular in a race.
 
@@ -13,23 +13,23 @@ If you have view based HTML markup, it's expecting the controller code or you wi
 var app = angular.module('myApp', []);
 app.controller('myCtrl', function($scope, $window) {
     $window.SCOBotUtil.addEvent(SB, 'load', function(e) {
-        alert($window.SB.getMode()); // now its available
-        // Now do things with your view
+        alert($window.SB.getMode()); //now its available
+        //Now do things with your view
         $scope.studentName = $window.SB.getvalue('cmi.learner_name');
     });
     // alternate
     $scope.init = function() {
-        // this can be accessed using the DOM Element approach
-        alert($window.SB.getMode()); // now its available
-        // Now do things with your view
+        //this can be accessed using the DOM Element approach
+        alert($window.SB.getMode()); //now its available
+        //Now do things with your view
         $scope.studentName = $window.SB.getvalue('cmi.learner_name');
     };
 });
 ```
 
-An alternate approach -
+An alternate approach-
 ```javascript
-// Access the controller code via the DOM Element
+//Access the controller code via the DOM Element
 SCOBotUtil.addEvent('load', SB, function(e) {
     angular.element(document.getElementById('myApp')).scope().init();
 });
@@ -50,4 +50,4 @@ You may be supporting bookmarking, so you'd would actually need to know what pag
 Ultimately, you could be simply re-rendering a game or activity with no paging.  So either way, it requires the SCORM portion to get initialized before you can base your view off data contained within a SCORM Model.  Its possible you could cope with this multi-page setup better with routes within Angular.  It really just depends on the architecture you're using or how complicated your "app" is.
 
 ## Disclaimer
-Not an Angular developer, but attempting to make an effort to assist.
+Not an Angular developer, but attempting to make an effort to assist.  By no means is this the way, or the only way to do something within Angular. Just a couple opinions based on observation.
