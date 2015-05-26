@@ -18,6 +18,12 @@ app.controller('myCtrl', function($scope, $window) {
 });
 ```
 
+An alternate approach -
+```javascript
+// Access the controller code via the DOM Element
+angular.element(document.getElementById('myApp')).scope().init();
+```
+
 ```html
 <div id="myApp" data-ng-app="myApp" ng-app="myApp" ng-controller="myCtrl">
     <!-- Some view you set up -->
