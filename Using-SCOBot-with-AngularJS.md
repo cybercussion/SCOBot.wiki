@@ -1,9 +1,9 @@
-SCOBot examples and code are all standalone.  The global space in this current release creates 'scorm', 'SB' and 'SCOBotUtil'.  The SCOBot Content APIs are function objects giving developers the option to use use the SCOBot Base (scorm), or SCOBot (SB) add-on for full automation assistence.  SB will self start itself when the window 'loaded' event fires.  It will begin to search for the LMS Runtime API, and then once initalized will fire its own 'load' event allowing your content presentation to begin.
+SCOBot examples and code are all standalone.  The global space in this current release creates 'scorm', 'SB' and 'SCOBotUtil'.  The SCOBot Content APIs are function objects giving developers the option to use use the SCOBot Base (scorm), or SCOBot (SB) add-on for full automation assistance.  SB will self start itself when the window 'loaded' event fires.  It will begin to search for the LMS Runtime API, and then once initialized will fire its own 'load' event allowing your content presentation to begin.
 
 With Angular, you have several options for how you render your presentation(s).  But, you may choose an option that puts both SCOBot and Angular in a race.
 
 ## Example
-If you have view based HTML markup, it's expecting the controller code or you will get errors.  This controller code will undoubtably finish before SCOBot has finsihed its initalization.  This means when you go to request $window.SB.getMode(); for example, it will return '' (blank).  Blank is the default mode currently within the SCOBot codebase.  It gets set once the window 'loaded' event fires, it locates the LMS Runtime API (API_1484_11 for SCORM 2004 or API for SCORM 1.2).
+If you have view based HTML markup, it's expecting the controller code or you will get errors.  This controller code will undoubtably finish before SCOBot has finished its initialization.  This means when you go to request $window.SB.getMode(); for example, it will return '' (blank).  Blank is the default mode currently within the SCOBot codebase.  It gets set once the window 'loaded' event fires, it locates the LMS Runtime API (API_1484_11 for SCORM 2004 or API for SCORM 1.2).
 
 ## How to deal with that
 
@@ -42,3 +42,10 @@ Sample HTML View
     <br>
 </div>
 ```
+
+## General Warnings
+You may be supporting bookmarking, so you'd would actually need to know what page to render.
+Ultimately, you could be simply re-rendering a game or activity with no paging.  So either way, it requires the SCORM portion to get initialized before you can base your view off data contained within a SCORM Model.
+
+## Disclaimer
+Not an Angular developer, but attempting to make an effort to assist.
