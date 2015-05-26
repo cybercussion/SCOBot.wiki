@@ -47,7 +47,7 @@ Sample HTML View
 
 ## General Warnings
 You may be supporting bookmarking, so you'd would actually need to know what page to render.
-Ultimately, you could be simply re-rendering a game or activity with no paging.  So either way, it requires the SCORM portion to get initialized before you can base your view off data contained within a SCORM Model.
+Ultimately, you could be simply re-rendering a game or activity with no paging.  So either way, it requires the SCORM portion to get initialized before you can base your view off data contained within a SCORM Model.  Its possible you could cope with this multi-page setup better with routes within Angular.  It really just depends on the architecture you're using or how complicated your "app" is.
 
 ## Disclaimer
 Not an Angular developer, but attempting to make an effort to assist.
