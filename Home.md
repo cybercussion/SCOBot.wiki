@@ -60,11 +60,12 @@ It's very possible 90%+ of SCORM users treat the content like a "I was here" sce
 ## General Problems
 
 ### SCOBot Integration with other Technologies
-It's important to note if you are using the full SCOBot package, it is locating the LMS Runtime.  All to often the rest of your page is in the process of loading, and in some cases if you don't wait for the 'load' event from SCOBot, you may end up in an out-of-order sitation.  You cannot begin to communicate with SCOBot until 'load is fired.  Typically its recommended you do not initiate your content presentations until that occurs, or create some management to make sure it occurs, with the load of your plugin, or other presentation technology like WebGL, Canvas etc ...
+It's important to note if you are using the full SCOBot package, it is locating the LMS Runtime.  All to often the rest of your page is in the process of loading, and in some cases if you don't wait for the 'load' event from SCOBot, you may end up in an out-of-order situation.  Do not begin to communicate with SCOBot until 'load is fired.  Typically, its recommended you do not initiate your content presentations until that occurs, or create some management to make sure it occurs.  This includes plugins, or other presentation technology like WebGL, Canvas etc ...
+The Asynchronous nature of loading assets and resources is fine, but in this case, your presentation is relying on a prepared connection to the LMS Runtime, just like it may rely on external data (JSON, XML, CSV or otherwise).
 
 ### HTTP, HTTPS, and Local
 Protocol-relative paths is where you opt to ship with a protocol free script or asset reference.  If you package up the QUnit tests and they all point to http and serve the SCO on a https connection any CDN or media server request will fail.  Switch the paths to "//" vs "http://" and now it will work for http and https.
-However, now locally this will fail because its looking for file:// and these files aren't locally.
+However, now locally this will fail because it's looking for file:// and these files aren't locally.
 Things to keep in mind.
 
 ### `<a href="#"`... triggers unload event
@@ -80,7 +81,7 @@ The LMS had a HTTPS / SSL and it was reported on IE 8.  There are some documente
 [ActiveX Filtering](http://ie.microsoft.com/testdrive/browser/activexfiltering/about.html) can prevent it working.  More on this [here](http://www.infoworld.com/article/2609519/microsoft-windows/ie11-leaves-flash-media-hanging-on-youtube--more-major-sites.html)
 
 ### `<body>` events reliability bug
-It was spotted that certain legacy mozilla deployments were having issues with the JavaScript event 'on unload' firing on the body tag.  SCOBot shifts this to 'window' instead, but for IE 8 'document' is used for reliability.  this is now managed through SCOBotUtil.js, and is baked in if you use the full SCOBot package.  This is a fairly popular issue with other libraries.
+It was spotted that certain legacy mozilla deployments were having issues with the JavaScript event 'on unload' firing on the body tag.  SCOBot shifts this to 'window' instead, but for IE 8 'document' is used for reliability.  This is now managed through SCOBotUtil.js, and is baked in if you use the full SCOBot package.  This is a fairly popular issue with other libraries.
 
 ### Strict Mode in JavaScript blocks `arguments.callee.caller`
 In order for some legacy LMS systems to attempt to research who/what is calling the SCORM API/API_1484_11, they make this reference.  With the compiled SCOBot packed or minified code this will fail.  Work around would be to download the source code, and remove the `"use strict";` statement from the function objects. See
@@ -90,10 +91,10 @@ In order for some legacy LMS systems to attempt to research who/what is calling 
 SCORM 1.2 uses a single 'lesson_status' which comprises of 'passed, failed, completed, incomplete'.  Due to this, some LMS systems will not mark the SCO completed as a result if the last status was 'passed'.
 
 ### Mime-types stressing server or service API's support
-Utilizing file types like JSON on a legacy system may pose an issue.  Because of this its normally recommended you use '.js' vs '.json' to keep your compatibility/portability up.  You may even be using a RESTful API which speaks JSON and when you request the file it causes issues.  These area all issues that occur server-side so they may be more challenging to get fixed.
+Utilizing file types like JSON on a legacy system may pose an issue.  Because of this it's normally recommended you use '.js' vs '.json' to keep your compatibility/portability up.  You may even be using a RESTful API which speaks JSON and when you request the file it causes issues.  These area all issues that occur server-side so they may be more challenging to get fixed.
 
 ### SCORM Latency
-This commonly occurs on some platforms that have implemented a non-cached Student Attempt via the Runtime API.  The end result can commonly be a hour glass or beach ball spinning with no real reason why you can click on buttons or scroll.  This video dives a bit more into it at a high level.
+This commonly occurs on some platforms that have implemented a non-cached Student Attempt via the Runtime API.  The end result can commonly be an hour glass or beach ball spinning with no real reason why you can click on buttons or scroll.  This video dives a bit more into it at a high level.
 
 [![SCORM Latency Presentation](https://i.ytimg.com/vi/NPcOh348jLQ/2.jpg)](https://www.youtube.com/embed/NPcOh348jLQ)
 
