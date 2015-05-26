@@ -1,5 +1,7 @@
 SCOBot examples and code are all standalone.  The global space in this current release creates 'scorm', 'SB' and 'SCOBotUtil'.  The SCOBot Content APIs are function objects giving developers the option to use use the SCOBot Base (scorm), or SCOBot (SB) add-on for full automation assistance.  SB will self start itself when the window 'loaded' event fires.  It will begin to search for the LMS Runtime API, and then once initialized will fire its own 'load' event allowing your content presentation to begin.
 
+> In an ideal world, I imagine the SCOBot portion would be a 'service' within the contraints of Angular.  But its important to note this sequencial part about SCORM vs. making a async call to a JSON library (AJAX) or loading in some other data model from an external source.
+
 With Angular, you have several options for how you render your presentation(s).  But, you may choose an option that puts both SCOBot and Angular in a race.
 
 ## Example
