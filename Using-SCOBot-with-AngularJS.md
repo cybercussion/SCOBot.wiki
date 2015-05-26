@@ -16,6 +16,7 @@ app.controller('myCtrl', function($scope, $window) {
         $scope.studentName = $window.SB.getvalue('cmi.learner_name');
     });
 });
+```
 
 ```html
 <div id="myApp" data-ng-app="myApp" ng-app="myApp" ng-controller="myCtrl">
@@ -23,3 +24,4 @@ app.controller('myCtrl', function($scope, $window) {
     Student Name or Email: <input type="text" ng-model="studentName"><br>
     <br>
 </div>
+```
