@@ -7,11 +7,11 @@ If you have view based HTML markup, it's expecting the controller code or you wi
 
 ## How to deal with that
 
-`javascript`
+```javascript
 var app = angular.module('myApp', []);
 app.controller('myCtrl, function($scope, $window) {
     $window.SCOBotUtil.addEvent(SB, 'load', function(e) {
         alert($window.SB.getMode()); // now its available
     });
 });
-'
+`
