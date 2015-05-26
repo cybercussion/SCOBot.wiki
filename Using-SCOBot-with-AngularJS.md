@@ -24,6 +24,8 @@ An alternate approach -
 angular.element(document.getElementById('myApp')).scope().init();
 ```
 
+Sample HTML View
+
 ```html
 <div id="myApp" data-ng-app="myApp" ng-app="myApp" ng-controller="myCtrl">
     <!-- Some view you set up -->
