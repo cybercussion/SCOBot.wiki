@@ -14,4 +14,4 @@ app.controller('myCtrl, function($scope, $window) {
         alert($window.SB.getMode()); // now its available
     });
 });
-`
+
