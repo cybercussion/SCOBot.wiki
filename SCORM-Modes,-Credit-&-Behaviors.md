@@ -85,4 +85,5 @@ If you're in SCORM 2004, you may want to consider alerting the student that when
 cmi.core.credit (SCORM 1.2) and cmi.credit (SCORM 2004) may be more reliable means than checking that your in 'normal' mode if you're doing absolutely anything to manage user expectations.
 
 Either way, over time some of this got fleshed out, but you may find your self in the wild, wild west.
+
 ![Get your boots dusty?](http://cybercussion.com/css/img/wild_west_bot.jpg) 
