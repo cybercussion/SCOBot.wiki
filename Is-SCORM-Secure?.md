@@ -6,9 +6,7 @@ But, there are things that can be done on the platform side to mitigate some of 
 
 1. **Bookmarklets or cheatlets**
 These allow a student to inject code on your platform that connects to the Runtime API and in an automated fashion reports a good score and status.  This gives the illusion that the student fullfilled the content.
-
-> Common issue with this is if your content is more complex you may actually have reported **objectives** and or **interactions**, and possibly even have a false session time, or very short session time reported.  Either way, there are data forensics here to review if a student truly took the content.  The portal can block domain access for other scripts that get injected via XSS Cross-site Scripting.
-
+Common issue with this is if your content is more complex you may actually have reported **objectives** and or **interactions**, and possibly even have a false session time, or very short session time reported.  Either way, there are data forensics here to review if a student truly took the content.  The portal can block domain access for other scripts that get injected via XSS Cross-site Scripting.
 2. **Direct Console Interaction**
 Modern browsers come with Inspectors which can be turned on for Developers.  Unless you completely control you students access to the Learning Management Server, this allows students to attempt to directly issue SCORM commands against the Runtime API.  Code can also be dropped in to detect these commands to hault direct communication with the Runtime API.
 
