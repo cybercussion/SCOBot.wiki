@@ -24,7 +24,7 @@ I've also included some base Instructional value to some of the decision making 
 ![Documentation](http://cybercussion.com/SCOBot/css/img/Tiers.jpg) 
 
 ### Tools:
-I've added a beta tool used to add some transparency to SCORM called "SCOverseer".  This is a bookmarklet that will allow you to display values occurring in a SCO you are testing without having to wade thru seas of endless line items in the console, or logs on the LMS.
+I've added a tool used to add some transparency to SCORM called "SCOverseer".  This is a bookmarklet that will allow you to display values occurring in a SCO you are testing without having to wade thru seas of endless line items in the console, or logs on the LMS.
 
 ![SCOverseer](http://cybercussion.com/bookmarklets/SCORM/img/logo.jpg)
 
@@ -36,7 +36,7 @@ SCOBot can use the console for logging if enabled, so that you can also "inspect
 
 [SCOZipper](https://dl.dropboxusercontent.com/u/3459294/SCOZipper.zip) - (Mac only).  Are you sick of zipping up each SCO by hand, only to find out the LMS is complaining about how you zipped it?  Need to just re-zip a bunch of SCO's you edited in a directory?  Launch it, choose Folders, highlight the SCO(s) you want to zip and hit "Choose".  It will zip up each directory and ignore (.bak, .old, .DS_Store, .svn, .git) files.  If you have any requests or feedback, let me know.
 
-Cross-Platform PC/Mac [SCOBot Packager](http://www.cybercussion.com) in beta. 
+Cross-Platform PC/Mac [SCOBot Packager](http://www.cybercussion.com). 
 ![SCOBot Packager](http://cybercussion.com/css/img/scobot-packager.png  "SCOBot Packager")
  
 
