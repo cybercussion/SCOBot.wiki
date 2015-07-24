@@ -98,6 +98,8 @@ This commonly occurs on some platforms that have implemented a non-cached Studen
 
 [![SCORM Latency Presentation](https://i.ytimg.com/vi/NPcOh348jLQ/2.jpg)](https://www.youtube.com/embed/NPcOh348jLQ)
 
+Non-Cached essentially means every get/set is making a round trip to the server which is highly latent and can hurt the students user experience.
+
 ## SCORM Support/Guidance links
 * [SCOBot SCORM Standards Breakdown](http://bit.ly/1lGMN8p)
 * [ADL SCORM 2004 3rd Edition](http://www.adlnet.gov/capabilities/scorm/scorm-2004-3rd#tab-resources)
