@@ -93,6 +93,9 @@ SCORM 1.2 uses a single 'lesson_status' which comprises of 'passed, failed, comp
 ### Mime-types stressing server or service API's support
 Utilizing file types like JSON on a legacy system may pose an issue.  Because of this it's normally recommended you use '.js' vs '.json' to keep your compatibility/portability up.  You may even be using a RESTful API which speaks JSON and when you request the file it causes issues.  These area all issues that occur server-side so they may be more challenging to get fixed.
 
+### LMS Exposes SCORM 1.2 and 2004 Simultaneously
+This has happened a few times on platforms and it makes it harder for your find API algorithm to locate the intended SCORM version.  Normally, a platform should only expose the API that in intends to conduct communication on normally based on how the content was packaged.  However, some shortcuts often get made and you may need to actualy force your SCO to only look for a specific version of SCORM.
+
 ### SCORM Latency
 This commonly occurs on some platforms that have implemented a non-cached Student Attempt via the Runtime API.  The end result can commonly be an hour glass or beach ball spinning with no real reason why you can click on buttons or scroll.  This video dives a bit more into it at a high level.
 
