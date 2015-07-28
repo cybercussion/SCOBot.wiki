@@ -40,7 +40,7 @@ This commonly occurs on some platforms that have implemented a non-cached Studen
 
 [![SCORM Latency Presentation](https://i.ytimg.com/vi/NPcOh348jLQ/2.jpg)](https://www.youtube.com/embed/NPcOh348jLQ)
 
-Non-Cached essentially means every get/set is making a round trip to the server which is highly latent and can hurt the students user experience.
+Non-Cached essentially means every get/set is making a round trip to the server which is highly latent and can hurt the students user experience.  Your platform team may ask you to stop making so many calls to SCORM.  This is simply a sign they are almost being hit with a Denial Of Service attack on their server due to how they implemented the SCORM Runtime. 
 
 ### You can't get attempts (count) from the LMS or SCORM
 There was no exposed method of finding out how many times the content has been launched.  So people took extraordinary measures to try to support this use case.  But what is an attempt anyway?
