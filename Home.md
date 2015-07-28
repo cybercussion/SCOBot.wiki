@@ -33,8 +33,7 @@ I've added a tool used to add some transparency to SCORM called "SCOverseer".  T
 SCOBot can use the console for logging if enabled, so that you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.  
 
 ![SCOverseer](http://cybercussion.com/SCOBot/css/img/frustrated.jpg "Frustrated?")
-
-Cross-Platform PC/Mac [SCOBot Packager](http://www.cybercussion.com). 
+Don't get caught with invalid packages.  If you need to re-bundle vendor content or are looking for extra options constructing your Content Aggregation Models here is a Cross-Platform PC/Mac [SCOBot Packager](http://www.cybercussion.com). 
 ![SCOBot Packager](http://cybercussion.com/css/img/SCOBot-Packager-1.4.00.png  "SCOBot Packager")
  
 ### Cross Domain Warning
