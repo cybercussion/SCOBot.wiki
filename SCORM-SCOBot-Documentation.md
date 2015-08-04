@@ -77,7 +77,7 @@ var scorm = new SCOBotBase({                   // in 4.x.x
         initiate_timer        : false,        // if max_time_allowed, you can set the timer vs. SCOBot
         scorm_strict          : true,         // Setting this to false will turn off the attempts to truncate data that exceeds the SPM's commonly supported by LMS's.
         // New in 4.0.3 -
-        base64                :             true,    // Set to false if you manage suspend data or do not wish for it to be encoded (v4.0.3 option)
+        base64                : true,    // Set to false if you manage suspend data or do not wish for it to be encoded (v4.0.3 option)
         happyEnding           : true,         // Set to false if you want to disable this method (v4.0.5)
         useJSONSuspendData    : true,         // Set to false if you manage suspend data (v4.0.3 option)
         // New in 4.0.9 -
