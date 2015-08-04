@@ -183,11 +183,6 @@ You can place this code similarly in the HTML or JavaScript portions of your cod
 10. **useJSONSuspendData**: default is true.  SCOBot will use JSON.stringify and parse to re-establish structured suspend data.  If your content player manages this, turn this feature off.  Also JSON support will need to be added for IE < 9.  There are 3rd party libraries via JSON.org for javascript.
 11. **doNotStatusUntilFinish**: default is false.  If set to true SCOBot will set score, status on a finsh/timeout call.  This is a fix for certain platforms that re-launch your content in review mode if 'graded'.  This is simply a workaround for situtations when the need arises.
 
-### Platform checkup:
-
->Not all platforms are created equal.  Some physically expose multiple runtime API's at the same time.
-SCOBots default behavior is to look for SCORM 2004, then SCORM 1.2 and if it cannot locate it, fail over locally (no data persistence).  You may need to physically specify your preferred API to 'findSCORM12' or 'findSCORM2004' if this happens.  Some platforms even translate the Runtime calls, but some don't.  
-
 ### Injecting SCOBot Into a Page
 Say you have a page that didn't previously support SCORM.  At minimum it needs to initialize, set score, status, completion, commit and terminate.  Example below is a quickly to make that happen.
 
@@ -218,6 +213,10 @@ Say you have a page that didn't previously support SCORM.  At minimum it needs t
 ```
 
 ### Pre-Flight
+
+>Not all platforms are created equal.  Some physically expose multiple runtime API's at the same time.
+SCOBots default behavior is to look for SCORM 2004, then SCORM 1.2 and if it cannot locate it, fail over locally (no data persistence).  You may need to physically specify your preferred API to 'findSCORM12' or 'findSCORM2004' if this happens.  Some platforms even translate the Runtime calls, but some don't.  
+
 It's very important you make considerations about features and support you're going to look into deploying your content on a Learning Management Server.  Not every LMS is created equal, so you'll want to get a base pulse on what SCORM version they support, as this will either narrow or expand the scope of what you'll be able to do.  The differences in SCORM 1.2 and 2004 are highly notable, and there are subtle differences in some of the namespaces available.
 
 1. What SCORM version/edition does your target LMS Support?
