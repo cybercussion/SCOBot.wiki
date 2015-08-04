@@ -33,3 +33,5 @@ Commonly this group has it pretty well defined. Though programmers can often fee
 
 ### Multimedia - 3D or Animation, Audio & Video
 Also commonly have it pretty well defined.  They either output vector, movies and other formats that get used in a range of media formats.  Dotted line commonly to IT to make sure they are generating the correct assets.
+
+There are commonly more dimensions to developing e-learning than just the shortest distance between two points.  This is why its often hard for an Instructional Designer looking for a more technical weighted position, vs a programmer who responds to a position that uses 3rd Party tools or a CMS to construct them.  Though they may list technical experience needed it muddies the waters a bit between authoring and coding.
