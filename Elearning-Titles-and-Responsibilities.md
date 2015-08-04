@@ -14,7 +14,7 @@ The quick answer is there is no real way to define any of these titles in a box.
 ## Curriculum and Training
 
 ### Option 1: 3rd Party Authoring
-Instructional Designers can commonly have the capability of editing JavaScript, Flash and other technology, but this is normally not their main focus.  They often refer to code as "alien text" or "that gibberish". They commonly have an MBA, and are capable of designing training.  These tools enable Editors, ID's, and Production staff to work with layouts and templates of common interactions types.  This is also often considered 'canned' training.  This group is commonly stuck on forums looking for solutions to their technical problems.  This is a common one-stop-shop for companies since you can roll in your story boarding, training, deployment all into one position.
+Instructional Designers can commonly have the capability of editing JavaScript, Flash and other technology, but this is normally not their main focus.  They often refer to code as "alien text" or "that gibberish". They commonly have an MBA, and are capable of designing training.  These tools enable Editors, ID's, and Production staff to work with layouts and templates of common interactions types.  This is also often considered 'canned' training.  This is a common one-stop-shop for companies since you can roll in your story boarding, training, deployment all into one position.  Technical issues may often escape this group, and require forums, light coding assistance to work with Platform and content deployments.
 
 **Alternate titles**: Learning Strategist or Specialist
 
