@@ -69,6 +69,7 @@ I've included the name space and some of the options you can pass into these whe
 var scorm = new SCOBotBase({       // in 4.x.x
         debug: true,               // true or false
         time_type: "GMT",           // UTC, GMT or ""
+        preferred_API: "findAPI",   // findAPI, findSCORM12, findSCORM2004
         exit_type: 'suspend',       // suspend, finish
         success_status: 'unknown',  // passed, failed, unknown
         cmi: your_own_runtime_data  // optional way to pass in a customize runtime object for non-LMS
