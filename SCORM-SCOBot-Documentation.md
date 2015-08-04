@@ -65,27 +65,27 @@ or if you want to use the built (packaged) file -
 I've included the name space and some of the options you can pass into these when they are instantiated.
 
 ```javascript
-// var scorm = new SCORM_API ({    // in 3.x.x
-var scorm = new SCOBotBase({       // in 4.x.x
-        debug: true,               // true or false
-        time_type: "GMT",           // UTC, GMT or ""
-        preferred_API: "findAPI",   // findAPI, findSCORM12, findSCORM2004
-        exit_type: 'suspend',       // suspend, finish
-        success_status: 'unknown',  // passed, failed, unknown
-        cmi: your_own_runtime_data  // optional way to pass in a customize runtime object for non-LMS
+// var scorm = new SCORM_API ({                // in 3.x.x
+var scorm = new SCOBotBase({                   // in 4.x.x
+        debug         : true,                  // true or false
+        time_type     : "GMT",                 // UTC, GMT or ""
+        preferred_API : "findAPI",             // findAPI, findSCORM12, findSCORM2004  ** new in 4.0.9 **
+        exit_type     : 'suspend',             // suspend, finish
+        success_status: 'unknown',             // passed, failed, unknown
+        cmi           : your_own_runtime_data  // optional way to pass in a customize runtime object for non-LMS
     }),
     SB    = new SCOBot({
-        interaction_mode: 'state',   // state (single interaction) or journaled (history of interactions)
-        scaled_passing_score: '0.7', // uses cmi.score.scaled to equate cmi.success_status
-        completion_threshold: '1',   // uses cmi.progress_measure to equate cmi.completion_status
-        initiate_timer: false,       // if max_time_allowed, you can set the timer vs. SCOBot
-        scorm_strict: true,          // Setting this to false will turn off the attempts to truncate data that exceeds the SPM's commonly supported by LMS's.
+        interaction_mode      : 'state',      // state (single interaction) or journaled (history of interactions)
+        scaled_passing_score  : '0.7',        // uses cmi.score.scaled to equate cmi.success_status
+        completion_threshold  : '1',          // uses cmi.progress_measure to equate cmi.completion_status
+        initiate_timer        : false,        // if max_time_allowed, you can set the timer vs. SCOBot
+        scorm_strict          : true,         // Setting this to false will turn off the attempts to truncate data that exceeds the SPM's commonly supported by LMS's.
         // New in 4.0.3 -
-        base64:             true,    // Set to false if you manage suspend data or do not wish for it to be encoded (v4.0.3 option)
-        happyEnding:        true,    // Set to false if you want to disable this method (v4.0.5)
-        useJSONSuspendData: true,     // Set to false if you manage suspend data (v4.0.3 option)
+        base64                :             true,    // Set to false if you manage suspend data or do not wish for it to be encoded (v4.0.3 option)
+        happyEnding           : true,         // Set to false if you want to disable this method (v4.0.5)
+        useJSONSuspendData    : true,         // Set to false if you manage suspend data (v4.0.3 option)
         // New in 4.0.9 -
-        doNotStatusUntilFinish: true  // Set to true if you don't want to update the score until finished. (4.0.9 option)
+        doNotStatusUntilFinish: true          // Set to true if you don't want to update the score until finished. (4.0.9 option)
     });
 ```
 The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish, instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
