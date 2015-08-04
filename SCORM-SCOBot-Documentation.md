@@ -183,6 +183,10 @@ You can place this code similarly in the HTML or JavaScript portions of your cod
 10. **useJSONSuspendData**: default is true.  SCOBot will use JSON.stringify and parse to re-establish structured suspend data.  If your content player manages this, turn this feature off.  Also JSON support will need to be added for IE < 9.  There are 3rd party libraries via JSON.org for javascript.
 11. **doNotStatusUntilFinish**: default is false.  If set to true SCOBot will set score, status on a finsh/timeout call.  This is a fix for certain platforms that re-launch your content in review mode if 'graded'.  This is simply a workaround for situtations when the need arises.
 
+### Platform checkup:
+
+>Not all platforms are created equal.  Some physically expose multiple runtime API's at the same time.
+SCOBots default behavior is to look for SCORM 2004, then SCORM 1.2 and if it cannot locate it, fail over locally (no data persistence).  You may need to physically specify your preferred API to 'findSCORM12' or 'findSCORM2004' if this happens.  Some platforms even translate the Runtime calls, but some don't.  
 
 ### Injecting SCOBot Into a Page
 Say you have a page that didn't previously support SCORM.  At minimum it needs to initialize, set score, status, completion, commit and terminate.  Example below is a quickly to make that happen.
