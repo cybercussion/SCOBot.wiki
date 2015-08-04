@@ -170,8 +170,9 @@ You can place this code similarly in the HTML or JavaScript portions of your cod
 2. **throw_alerts** : default is false.  This will throw JavaScript alert messages when errors are found.
 3. **exit_type**: default is 'suspend'.  You can set this to 'finish' to essentially complete the SCO on exit.
 4. **time_type**: default is 'GMT'.  You can set this to 'UTC' or empty ''.  This will adjust the time format used by Interaction timestamps.
-5. **use_standalone** : default is true.  If you set this to false, it won't use the Local_API_1484_11 (LMS mimic)
-6. **cmi**: default is null.  If you have a non-LMS solution, you can force runtime data similar to that found in Local_API_1484_11.js with any threshold, behavior changes.  Or this is where you'd push in the runtime data retrieved from local storage, cookie or server call.
+5. **preferred_API** : default is 'findAPI', but access 'findSCORM12' and 'findSCORM2004'
+6. **use_standalone** : default is true.  If you set this to false, it won't use the Local_API_1484_11 (LMS mimic)
+7. **cmi**: default is null.  If you have a non-LMS solution, you can force runtime data similar to that found in Local_API_1484_11.js with any threshold, behavior changes.  Or this is where you'd push in the runtime data retrieved from local storage, cookie or server call.
 
 #### SCOBot Options
 1. **interaction_mode** : default is 'state'.  Can switch to 'journaled' for interaction history.  Verify your LMS or target LMS can support this.
