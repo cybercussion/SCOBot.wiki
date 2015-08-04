@@ -3,12 +3,11 @@
 
 > First and foremost - this is not the SCORM 2004 Runtime Environment.  This is a library for the Shareable Content Object.  It enables the lookup of the SCORM 2004 RTE provided by the Learning Management System, and then provides controls, mechanisms, logging and failsafes to deal with that communication.
 
+This all said, there is "easy" and there is "hard".  Hard really depends on your platform.  The entire project comes with defaults that should pretty much allow you to hit the ground running.  There are subtle differences on some LMS platforms that will require you to start pealing layers of the onion to get at what you need to.  But the configuration of the modules in this project should give you the on-the-fly capabilities to make those adjustments.
+
 The SCOBotBase, SCOBot, and SCOBot_API_1484_11 were put together to assist anyone looking to implement SCORM in their content.  If you are using jQuery, please see version 3.x.x codebase as 4.0.0 was recently released to remove the requirement of jQuery.
 The ADL Specification(s) is rather large, and after several years working with it myself, I opted to try and get ahead of it last year after working with several projects that left me in a lurch.  Anyone knows much of the physical JavaScript written in the early 2000's is (for a lack of a better term)... 'hard on the eyes'.  I wanted to blend in JSLint, JQuery (optional as of 4.0.0), QUnit and dive into the specification(s) for SCORM.  It started off actually building a JSON based object to work with on the LMS side (API_1484_11).  I decided I had one side almost finished, why not try to do the same for the content side.
 Anyone that starts out with SCORM, thats worked with say Web Services or any other point to point communication, will be blissfully surprised how unfortunately boiled down the standard gets described.  They'll tell you "just Initialize, Get/Set Value, Commit and Terminate".  Sure, those are API's you can call, but they don't tell you much of what you have to do to get that to all work.  So this is a manifestation of that, and my attempt to modernize the code along the way.
-
-All code is managed by PHPStorm (jetbrains) with InspectionJS, and JSLint.  And now via git added grunt, travis.
-This is tricky to because there are a few purposeful failing tests, but the feedback travis adds is similar to what you'd get in a IDE.
 
 I include a min and packed version for those that one a one file drop in.  'packed' is insurance on servers that don't support gzipping.  The encoding may potentially cost a little process decoding on the client, but I ultimately leave that up to everyones discretion.  Most modern servers support gzipping so using the min file may be of interest.  Bottom line minifying and merging the files saves you 60-80% depending on the implementation and gzip support.
 
