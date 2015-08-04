@@ -22,10 +22,7 @@ Lastly, you can take along the 'js/scorm/SCOBot_API_1484_11' if you choose.  Thi
 
 ## Tip
 
->It is very important before you begin interacting with SB or scorm namespaces that you listen to the 'load' event as highlighted below.  If you attempt to start calling commands before the Runtime API is initialized you could run into undesirable results.  This is especially important for all you folks using Flash, 3rd Party JavaScript frameworks or libraries.  There is a sequence to this, and you might want to think of the SCORM Runtime API like a data source you need to wait for.
-
-## Chatter
-This may come up in a meeting especially if the Learning Management System is using a non-cached implementation.  The main reason is each request is a round-trip to the back end server.  These start to stack up, and due to DNS lag (among other things) it can literally freeze up the end-user experience.  It's extremely important to watch how much your talking to SCORM, and this includes posting redundant data (to suspend data, interactions, objectives etc ...).  A cached implementation is not effected by this server lag.  One way to find out if your LMS is experiencing this lag is to check out the SCOverseer bookmarklet linked on this project and see what the Runtime Environment (RTE) lag is.
+>It is very important before you begin interacting with SB or scorm namespaces that you listen to the 'load' event as highlighted below.  If you attempt to start calling commands before the Runtime API is initialized you could run into undesirable results.  This is especially important for all you folks using Flash, 3rd Party JavaScript frameworks or libraries.  There is a sequence to this, and you might want to think of the SCORM Runtime API like a data source you need to wait for.  This will get repeated a few more times.
 
 ## Getting Acquainted 
 SCOBot is going to do a lot of automatic stuff. It will be taking care of load, and unload.  It will self, start, and self exit.  You can still supplement your SCO with exit, finish, submit, save, save for later or other types of buttons to give the user some control.
