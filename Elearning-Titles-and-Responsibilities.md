@@ -1,5 +1,5 @@
 ![Production Bubbles](https://cybercussion.com/css/img/production-bubbles.png)
-E-learning is an interesting industry as it touches on several aspects of Instruction, Curriculum, Multimedia, Compliance, Accessibility and more.  The bubbles size or quantity may change based on the size of your project, staff and skillsets.
+E-learning is an interesting industry as it touches on several aspects of Instruction, Curriculum, Multimedia, Compliance, Accessibility and more.  The bubbles size or quantity may change based on the size of your project, staff, and skillsets.
 
 Off-the-shelf tools that enable people to create single or multi-page content.  This bypasses many needs for technical staff to be present on your project.  Another approach is to have Curriculum trainers or instructors write up what needs to be created, and then it falls on more of a data entry position to populate.  It may even fall on to custom development which requires technical staff to perform user interface work and other logical or service based programming.  You may even of completely offloaded all of this to an external vendor to perform the whole thing.
 
