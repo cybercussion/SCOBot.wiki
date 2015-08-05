@@ -46,7 +46,7 @@ Also commonly have it pretty well defined.  They either output vector, movies an
 
 ## Roles 
 
-There are commonly more dimensions to developing e-learning.  This is why its often hard for an Instructional Designer looking for a more technically weighted position, vs. a programmer who responds to the technical aspect of the role.  A programmer may find they are suddenly asked to storyboard, edit audio, and graphics.  That may shock the programmer.
+There are commonly more dimensions to developing e-learning.  This is why its often hard for an Instructional Designer looking for a more technically weighted position, vs. a programmer who responds to the technical aspect of the role.  A programmer may find they are suddenly asked to storyboard, edit audio, and graphics.  This may shock the programmer.
 
-Even with the amount of overlap you may have on a team you can also have gaps that occur.  Content Management Systems commonly attempt to manage assets and in some cases workflow.  But when you have a diverse environment more often than not everyone has to rise to the challenge.
+Even with the amount of overlap you may have on a team you can also have gaps that occur.  Content Management Systems commonly attempt to manage assets and in some cases workflow.  But when you have a diverse environment more often than not - everyone has to rise to the challenge.
   
