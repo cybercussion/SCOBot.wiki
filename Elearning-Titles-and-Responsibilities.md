@@ -4,7 +4,7 @@ E-learning is an interesting industry as it touches on several aspects of Instru
 Off-the-shelf tools enable people to create single or multi-page content out of the box.  This bypasses many needs for technical staff to be present on your project.  These do however come with their own sets of limitations.
 Another approach is to have Curriculum trainers or instructors write up what needs to be created, and then it falls on more of a data entry position to populate.  It may even fall on to custom development which requires technical staff to perform user interface work and other logical or service based programming.  You may even of completely offloaded all of this to an external vendor to perform the whole thing.
 
-All this can get real frustrating as you're attempting to find or define **your** roll/coverage in all this.  This is all observation/opinion, but since its come up a few times it needed to be aired out.
+All this can get real frustrating as you're attempting to find or define **your** roll/coverage in all this.  This is all observation/opinion since its come up a few times it needed to be aired out.
 
 The quick answer is there is no real way to define any of these titles in a box.  They often overlap several areas.  Each company or group breaks this up differently.  More than often this leads to some toes getting stepped on if it's not managed properly or isn't done under some level of leadership.
 
