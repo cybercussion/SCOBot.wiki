@@ -1,3 +1,4 @@
+![Production Bubbles](https://cybercussion.com/css/img/production-bubbles.png)
 E-learning is an interesting industry as it touches on several aspects of Instruction, Curriculum, Multimedia, Compliance, Accessibility and more.  Off-the-shelf tools that enable Instructional Designers to create single or multi-page content.  They may even call themselves "Content Developers" or "Multimedia Developers".  They may even use the word "Producer".  All this can get real frustrating as you're attempting to find or define your roll/coverage in all this.  This is all observation/opinion, but since its come up a few times it needed to be aired out.
 
 The quick answer is there is no real way to define any of these titles in a box.  They often overlap several areas.  Each company or group breaks this up differently.
