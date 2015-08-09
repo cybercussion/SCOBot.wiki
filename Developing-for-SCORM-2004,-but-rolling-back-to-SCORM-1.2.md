@@ -1,5 +1,5 @@
 ## Disclaimer
-If it doesn't go without saying, you may actually need to consider this requirement before you even build your content.  If your customer desires this flexibility, it will need to go into the thought process depending on how feature rich your content is.
+If it doesn't go without saying, you may actually need to consider this requirement before you even build your content.  If your customer desires this flexibility, it will need to go into the thought process depending on how feature rich your content is.  Also be aware some platforms expose both Runtime APIs and either translate one standard to the other, or more unfortunately leave the API with no data to respond with.  So be very careful about your deployments or you may find subtle issues like these which are solvable, but surprising.
 
 ## Considerations
 There are a number of differences within the SCORM 1.2 specification.  One of the more major things to consider is what you effectively lose, and what you potentially lose.
