@@ -13,7 +13,7 @@ The quick answer is there is no real way to define any of these titles in a box.
 * Audio
 * Video
 * Authoring
-* Performance / Scientific
+* Performance / Analytics
 * IT (Coder, UI, Services)
 
 Some, all or even more of these combinations exist.
