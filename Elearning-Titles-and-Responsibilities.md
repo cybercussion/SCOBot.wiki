@@ -1,7 +1,8 @@
 ![Production Bubbles](https://cybercussion.com/css/img/production-bubbles.png)
 E-learning is an interesting industry as it touches on several aspects of Instruction, Curriculum, Multimedia, Compliance, Accessibility and more.  The bubbles size or quantity may change based on the size of your project, staff, and skillsets.
 
-Off-the-shelf tools enable people to create single or multi-page content out of the box.  This bypasses many needs for technical staff to be present on your project.  These do however come with their own sets of limitations.
+Off-the-shelf tools enable people to create single or multi-page content out of the box.  This bypasses many needs for technical staff to be present on your project.  These do however come with their own sets of limitations.  Often they may deploy to Adobe Flash, and if Mobile is on your roadmap this won't be an option.  Sometimes they deploy to mobile only, but now your LMS doesn't know the difference between Desktop and Mobile ready materials.  Tools like these should be audited to find out if they not only fulfill your academic requirements, but if they also give you a return on investment.
+
 Another approach is to have Curriculum trainers or instructors write up what needs to be created, and then it falls on more of a data entry position to populate.  It may even fall on to custom development which requires technical staff to perform user interface work and other logical or service based programming.  You may even of completely offloaded all of this to an external vendor to perform the whole thing.
 
 All this can get real frustrating as you're attempting to find or define **your** roll/coverage in all this.  This is all observation/opinion since its come up a few times it needed to be aired out.
@@ -24,6 +25,7 @@ Some, all or even more of these combinations exist.
 Instructional Designers can commonly have the capability of editing JavaScript, Flash and other technology, but this is normally **not** their main focus. They commonly have an advanced degree needed to instruct, and are capable of designing storyboards, and performing training.
 Its possible in cases where Editors get asked to directly perform data entry taking over some of the tasks of an Instructional Designer.  This is often met with some level of friction. 
 Its also possible data entry staff is brought in to perform the form based work filling or re-filling in all of the information.
+
 
 **Alternate titles**: Learning Strategist or Specialist, Content Developer
 
