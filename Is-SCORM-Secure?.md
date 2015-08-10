@@ -17,3 +17,6 @@ For some customers, the idea of creating a Shareable Content Object without any 
 
 ## Security through Obscurity
 Lastly, its always a good idea to not directly call out correct answers in human readable formats.  I've seen people place code directly in HTML which can be inspected for the correct answer.  This is also true of XML, JS/JSON and CSV files.  It does take extra steps to encode/decode and make your data models harder to read in a production environment, but it commonly is time well spent.
+
+## Do you show correct answer in feedback?
+Common trick to obtain the correct answers is to unplug the ethernet cable or disconnect the WiFi in order to run through all your questions and write down the correct answers.  Then, get back online and take the test for real.
