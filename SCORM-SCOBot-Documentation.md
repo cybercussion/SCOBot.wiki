@@ -736,4 +736,3 @@ Timed session?  This is the method you'd want to call to end it.
 ```javascript
 SB.timeout();
 ``` 
-[![githalytics.com alpha](https://cruel-carlota.pagodabox.com/3b68b70a86b15441e520b43adf85113a "githalytics.com")](http://githalytics.com/cybercussion/SCOBot)
