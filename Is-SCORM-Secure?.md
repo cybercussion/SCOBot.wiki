@@ -20,3 +20,16 @@ Lastly, its always a good idea to not directly call out correct answers in human
 
 ## Do you show correct answer in feedback?
 Common trick to obtain the correct answers is to unplug the ethernet cable or disconnect the WiFi in order to run through all your questions and write down the correct answers.  Then, get back online and take the test for real.
+
+## Do you leave answers to questions exposed in HTML, or another format?
+Just utilizing the console available in most modern browsers gives a student instant access to source code, network traffic and all resources used by your content.  This isn't just a SCORM problem, it is the nature of semantic languages of the web.
+Popular issues that read like a book:
+```xml
+<answers>
+     <answer id="1" correct="false">Bob</answer>
+     <answer id="2" correct="true">Frank</answer>
+     <answer id="3" correct="false">Mike</answer>
+     <answer id="4" correct="false">Seth</answer>
+</answers>
+```
+ 
