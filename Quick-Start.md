@@ -2,7 +2,6 @@ Bypassing the full documentation this is as lean as it gets.
 
 1. Take QUnit-Tests/js/scorm.bot.pack.js and add it to your project (SCO).
 2. At the bottom of your HTML, you need the following (minimal) -
-
 ```javascript
 var scorm = new SCOBotBase({                   
         debug         : true,                  // true or false
@@ -22,6 +21,5 @@ SCOBotUtil.addEvent(SB, 'load', function(e) {         // in 4.x.x
 	return false;
 });
 ```
-
 5. Package your content using SCORM 1.2 or SCORM 2004
 6. Deploy on a LMS
