@@ -24,7 +24,7 @@ I've also included some base Instructional value to some of the decision making 
 ![Documentation](http://cybercussion.com/SCOBot/css/img/Tiers.jpg) 
 
 ### Tools:
-I've added a tool used to add some transparency to SCORM called "SCOverseer".  This is a bookmarklet that will allow you to display values occurring in a SCO you are testing without having to wade thru seas of endless line items in the console, or logs on the LMS.
+I've added a free-to-use tool to add some transparency to SCORM called SCOverseer.  This is a bookmarklet that will allow you to display values occurring in a SCO you are testing without having to wade thru seas of endless line items in the console, or logs on the LMS.
 
 ![SCOverseer](http://cybercussion.com/bookmarklets/SCORM/img/logo.jpg)
 
