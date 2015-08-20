@@ -4,7 +4,7 @@
 So you just built some content, and then your client asks... 
 > Hey, does this use SCORM??
 
-Do you have to use SCORM?  Absolutely not, but more often than not if a goal of portability is in mind, you'll need to adopt a popular and or widely adopted standard.  The specifications numbers thousands of pages.  So if your in a TL;DR situation, your success may vary.
+Do you have to use SCORM?  Absolutely not, but more often than not if a goal of portability is in mind, you'll need to adopt a popular and or widely adopted standard.  The specifications numbers thousands of pages.  So if your in a [TL;DR](https://github.com/cybercussion/SCOBot/wiki/Quick-Start) situation, your success may vary.
 
 Developers, 
 The purpose of this is to take the heat of implementing SCORM in your content.  I realize a lot of people are using 3rd Party tools now to construct content, but I know there are still quite a bit of people building custom games, quizzes and tests.
