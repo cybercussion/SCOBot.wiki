@@ -38,14 +38,15 @@ These serve as the basis for data entry in 3rd Party tools, or hand-off to a ven
 ### Developers
 Developers (or coders) commonly go by "Software Developer" and can also go by "Software Engineer".  Its some combination of these words mashed together with "web" or "application" of sorts that implies they code all day long.  This is often much harder to get coders to commonly break out of their text editor and start shooting video, editing graphics or writing curriculum.  They commonly have a background in Computer Science, but can also enter into the field through other avenues.  Front end or UI related jobs don't typically require the same scrutiny developers deal with in their day to day activities.
 
-> Implement binary search in a rotated array {5,6,7,8,1,2,3}.  
+> Implement binary search in a rotated array {5,6,7,8,1,2,3} 
 
-You could program for 20 years and never have a need to do this.  This has nothing to do with styling CSS, changing some settings in JavaScript, typing markup in HTML or being aware of a billion different browser compatibility hacks.  But, some can use this as a test to find out if you can handle this side of programming which would be more on the data side of things.  This also typically draws a heavy line between formally trained and self taught developers.
+You could program for 20 years and never have a need to do this.  This has nothing to do with styling CSS, changing some settings in JavaScript, typing markup in HTML or being aware of a billion different browser compatibility hacks.  But, some can use this as a test to find out if you can handle this side of programming which would be more on the data side of things.  This also typically draws a heavy line between formally trained, and self taught developers.  If you were to search the "top 10 algorithm interview questions", you'll quickly get exposed to other areas of programming commonly/possibly not exposed to you.  
+This doesn't mean you can't develop great apps or theme/style a website. You could also consider this somewhat like a musician.  You don't need all the theory behind music to write a song. You don't even need to know what the notes are to carry a tune.
  
 You could be building an Application, or deploying a web site.  This defines the skill sets needed to advance the project forward.  Information Technology typically requires some level of understanding about the standards, platform and other respected architectures needed for a successful deployment.  This why now with the advent of a lot of mobile devices we have Android, iOS developers, as well as a layer of other developers using Adobe AIR, PhoneGap and other tools to deploy to Android and iOS thru other means.
 
 ### Graphic Artists
-Commonly this group has it pretty well defined. Though programmers can often feel they need to write CSS, or User Interface elements.  This is typically unrealistic, unless the artist is programming-inclined.  Typically, knowing if you need a JPG, PNG, SVG or some other format aids in the effort.
+Commonly this group has it pretty well defined. Though programmers can often feel they need to write CSS, or User Interface elements.  This is typically unrealistic, unless the artist is programming-inclined.  Typically, knowing if you need a JPG, PNG, SVG or some other format aids in the effort and possible re-work.
 
 ### Multimedia - 3D or Animation, Audio & Video
 Also commonly have it pretty well defined.  They either output vector, movies and other formats that get used in a range of media formats.  Dotted line commonly to IT to make sure they are generating the correct assets to balance compatibility with all devices, browsers, etc.
