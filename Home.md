@@ -1,4 +1,4 @@
-![Documentation](https://cybercussion.com/SCOBot/css/img/SCOBot.png) 
+![Documentation](https://cybercussion.com/css/img/SCOBot.png) 
 
 ***
 So you just built some content, and then your client asks... 
