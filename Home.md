@@ -21,20 +21,20 @@ or about the [SCORM CAM Packaging.](https://github.com/cybercussion/SCOBot/wiki/
 I've also included some base Instructional value to some of the decision making that goes into an approach for building content.  This will be on-going for a little while, but you can view that [here.](https://github.com/cybercussion/SCOBot/wiki/Instructional-Design-Planning)
 
 ### Roadmap:
-![Documentation](http://cybercussion.com/SCOBot/css/img/Tiers.jpg) 
+![Documentation](https://cybercussion.com/css/img/Tiers.jpg) 
 
 ### Tools:
 I've added a free-to-use tool to add some transparency to SCORM called SCOverseer.  This is a bookmarklet that will allow you to display values occurring in a SCO you are testing without having to wade thru seas of endless line items in the console, or logs on the LMS.
 
-![SCOverseer](http://cybercussion.com/bookmarklets/SCORM/img/logo.jpg)
+![SCOverseer](https://cybercussion.com/bookmarklets/SCORM/img/logo.jpg)
 
-[SCOverseer](http://www.cybercussion.com/bookmarklets/SCORM/ "SCOverseer") - see the Bookmarklet button on that page (drag it to your bookmarks bar).  Directions on page.
+[SCOverseer](https://www.cybercussion.com/bookmarklets/SCORM/ "SCOverseer") - see the Bookmarklet button on that page (drag it to your bookmarks bar).  Directions on page.
 
 SCOBot can use the console for logging if enabled, so that you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.  
 
-![SCOverseer](http://cybercussion.com/SCOBot/css/img/frustrated.jpg "Frustrated?")
+![SCOverseer](https://cybercussion.com/css/img/frustrated.jpg "Frustrated?")
 Don't get caught with invalid packages.  If you need to re-bundle vendor content or are looking for extra options constructing your Content Aggregation Models here is a Cross-Platform PC/Mac [SCOBot Packager](http://www.cybercussion.com). 
-![SCOBot Packager](http://cybercussion.com/css/img/SCOBot-Packager-1.4.00.png  "SCOBot Packager")
+![SCOBot Packager](https://cybercussion.com/css/img/SCOBot-Packager-1.4.00.png  "SCOBot Packager")
  
 ### Cross Domain Warning
 You may find yourself looking into this if your customer(s) desire to host their content from a central server using a different domain than your LMS. Try to look into the following:
