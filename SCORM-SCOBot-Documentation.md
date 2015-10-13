@@ -1,24 +1,25 @@
 # SCORM/SCOBot Documentation
 ## About
 
-> First and foremost - this is not the SCORM 2004 Runtime Environment.  This is a library for the Shareable Content Object.  It enables the lookup of the SCORM 2004 RTE provided by the Learning Management System, and then provides controls, mechanisms, logging and failsafes to deal with that communication.
+> First and foremost - this is not the SCORM 2004 Runtime Environment.  This is a library for the Shareable Content Object.  It enables the lookup of the SCORM 2004 RTE provided by the Learning Management System, and then provides controls, mechanisms, logging and failsafes to deal with that communication.  If you are seeking the runtime environment see https://cybercussion.com.
 
-This all said, there is "easy" and there is "hard".  Hard really depends on your platform.  The entire project comes with defaults that should pretty much allow you to hit the ground running.  There are subtle differences on some LMS platforms that will require you to start pealing layers of the onion to get at what you need to.  But the configuration of the modules in this project should give you the on-the-fly capabilities to make those adjustments.
+4.x.x releases do not have a dependency on jQuery.  This opened it up to more or other libraries and frameworks.
 
-The SCOBotBase, SCOBot, and SCOBot_API_1484_11 were put together to assist anyone looking to implement SCORM in their content.  If you are using jQuery, please see version 3.x.x codebase as 4.0.0 was recently released to remove the requirement of jQuery.
-The ADL Specification(s) is rather large, and after several years working with it myself, I opted to try and get ahead of it last year after working with several projects that left me in a lurch.  Anyone knows much of the physical JavaScript written in the early 2000's is (for a lack of a better term)... 'hard on the eyes'.  I wanted to blend in JSLint, JQuery (optional as of 4.0.0), QUnit and dive into the specification(s) for SCORM.  It started off actually building a JSON based object to work with on the LMS side (API_1484_11).  I decided I had one side almost finished, why not try to do the same for the content side.
+The SCOBotBase, SCOBot, and SCOBot_API_1484_11 were put together to assist anyone looking to implement SCORM in their content.
+
+The ADL Specification(s) is rather large, and after several years working with it myself, I opted to try and get ahead of it last year after working with several projects that left me in a lurch.  Anyone knows much of the physical JavaScript written in the early 2000's is (for a lack of a better term) tends to be hard on the eyes and global constants.
 Anyone that starts out with SCORM, thats worked with say Web Services or any other point to point communication, will be blissfully surprised how unfortunately boiled down the standard gets described.  They'll tell you "just Initialize, Get/Set Value, Commit and Terminate".  Sure, those are API's you can call, but they don't tell you much of what you have to do to get that to all work.  So this is a manifestation of that, and my attempt to modernize the code along the way.
 
-A min and packed version are supplied for those that one a one file drop in.  'packed' is insurance on servers that don't support gzipping.  The encoding may potentially cost a little process decoding on the client, but I ultimately leave that up to everyones discretion.  Most modern servers support gzipping so using the min file may be of interest.  Bottom line minifying and merging the files saves you 60-80% depending on the implementation and gzip support.
+A minified and packed version are supplied for those that want a one-file-drop-in.  'packed' is insurance on servers that don't support gzipping.  The encoding may potentially cost a little process decoding on the client, but I ultimately leave that up to everyones discretion.  Most modern servers support gzipping so using the min file may be of interest.  Bottom line minifying and merging the files saves you 60-80% depending on the implementation and gzip support.
 
 Finally, there is no substitution for ADL's specification and documentation directly.  Though I can say from personal experience, there are some discrepancies and minor misunderstandings that are very easy to get totally wrong.  Because of this I'd like to thank Claude Ostyn's work, Rustici (scorm.com) for offering things to validate the work.
 
 ## Implementation Choices
-You can choose to run this commando.  You'd only need to attach the 'js/scorm/SCOBotBase.js' or 'js/scorm/SCORM_API.js'(in 3.x.x) to your project and write against the standard yourself.  There are lots of checks and balances when you choose to do this.  You will write much code to manage the values your getting, how you'll handle them etc.  The sequence in which you make the calls.  The number of calls.  This would be up front and intimate with the standard.
+You can choose to run this commando.  You'd only need to attach the 'js/scorm/SCOBotBase.js' (4.x.x) or 'js/scorm/SCORM_API.js'(in 3.x.x) to your project and write against the standard yourself.  There are lots of checks and balances when you choose to do this.  You will write code to manage the values your getting, how you'll handle them etc.  The sequence in which you make the calls.  The number of calls.  This would be up front and intimate with the standard.
 
-If you'd like the 'just add water' approach, I've written the 'js/scorm/SCOBot.js' to be used in conjunction with the 'js/scorm/SCOBotBase.js'.  This will 'auto-pilot' its way thru initialization coming embedded with load and unload events.  It will retrieve your Bookmarking, Suspended Data, Mode type, Entry type and manage your completion/success status and progress measure if you choose to let it.
+If you'd like the 'just add water' approach, I've written the 'js/scorm/SCOBot.js' to be used in conjunction with the 'js/scorm/SCOBotBase.js'.  This will 'auto-pilot' its way thru initialization coming embedded with load and unload events.  It will retrieve your Bookmarking, Suspended Data, Mode type, Entry type and manage your completion/success status and progress measure if you choose to let it.  There are some configuration and extendable portions you may need to answer before you get started, but after you get past the default values you'll be set.
 
-Lastly, you can take along the 'js/scorm/SCOBot_API_1484_11' if you choose.  This will mimic the LMS so when you run this locally it will still 'talk' to what it thinks is the LMS.  It won't be able to store or persist any of your data between sessions, but it gives you a eye into how things are behaving in your content prior to deploying it.  Right now its not a full enforcement of the 2004 Specification, so you can break some rules, but it does a good job of tracing out the session's CMI object in the browser console as well as other messaging which aid in development.
+Lastly, you can take along the 'js/scorm/SCOBot_API_1484_11' if you choose.  This will mimic the LMS so when you run this locally it will still 'talk' to what it thinks is the LMS.  It won't be able to store or persist any of your data between sessions, but it gives you a eye into how things are behaving in your content prior to deploying it.  Right now its not a full enforcement of the 2004 Specification, so you can break some rules, but it does a good job of tracing out the session's CMI object in the browser console as well as other messaging which aid in development.  This opens it up to storing the attempt to local storage or some other endpoint if you go that direction.
 
 ## Tip
 
@@ -82,6 +83,12 @@ var scorm = new SCOBotBase({                   // in 4.x.x
         useJSONSuspendData    : true,         // Set to false if you manage suspend data (v4.0.3 option)
         // New in 4.0.9 -
         doNotStatusUntilFinish: true          // Set to true if you don't want to update the score until finished. (4.0.9 option)
+        sequencing: {                         // New in 4.1.1 : Sequence and Navigation options
+                nav: {
+                        request: '_none_'     // Change to continue, previous, choice{target=ID}, exit, exitAll, abandon, abandonAll, suspendAll for more options to auto-navigate after Termination.
+                }
+           }
+        }
     });
 ```
 The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish, instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
