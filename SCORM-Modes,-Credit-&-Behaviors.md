@@ -74,7 +74,9 @@ In SCORM 2004, they made it much more clear that the LMS is responsible for gene
 
 > A subsequent learner attempt on the SCO will involve a new set of run-time data.
 
-You may be on a platform that partially implemented SCORM 2004 on top of SCORM 1.2 logic.
+## Partially Implemented Standards
+
+You may be on a platform that partially implemented SCORM 2004 on top of SCORM 1.2 logic.  This is commonly a skeleton implementation to support SCORM 2004 calls in a very lazy way. It tends to lead to more implementation and behavioral issues.  This also leads to finger pointing and angry stake holders.
 
 ## Take away
 
