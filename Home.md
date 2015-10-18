@@ -4,17 +4,17 @@
 So you just built some content, and then your client asks... 
 > Hey, does this use SCORM??
 
-Do you have to use SCORM?  Absolutely not, but more often than not if a goal of portability is in mind, you'll need to adopt a popular and or widely adopted standard.  The specifications numbers thousands of pages.  So if your in a [TL;DR](https://github.com/cybercussion/SCOBot/wiki/Quick-Start) (Too Long, Didn't Read) situation, this will lean things out to get you started.  You'll be back ;)
+Do you have to use SCORM?  Absolutely not, but more often than not if a goal of portability is in mind, you'll need to adopt a popular and or widely adopted standard.  The specifications numbers thousands of pages.  So if your in a [TL;DR](https://github.com/cybercussion/SCOBot/wiki/Quick-Start) (Too Long, Didn't Read) situation, this will lean things out to get you started.  This all said though, much of the documentation for the project will expose you to all possible options.  There are single pages in this Wiki dedicated to a specific scenario.
 
-Developers, 
-The purpose of this is to take the heat of implementing SCORM in your content.  I realize a lot of people are using 3rd Party tools now to construct content, but I know there are still quite a bit of people building custom games, quizzes and tests.
-This project is meant to encompass as full implementation capability of SCORM 2004 covering all the basics, plus supplying friendly API's to allow you to more easily record Interactions, Objectives and roll up the scoring.
-I wanted to trim down the round trips to updating, zipping and uploading content just to see if your SCORM call works.  So a couple notes on this:
+At its most highest level SCORM will look like a specification talking through Packaging, Communication and if you're using SCORM 2004 - Sequence and Navigation.  This project focuses on the Communication portion from the content to the LMS Runtime API.
+
+The purpose of SCOBot is to take the heat of implementing SCORM in your content.  I realize a lot of people are using 3rd Party tools now to construct content, but I know there are still quite a bit of people building custom games, quizzes and tests.  Some are even migrating older content from Flash to HTML or SCORM 1.2 to SCORM 2004.
+
+Scenarios will dictate how simple your implementation will go.  You could be taking more advanced features within SCORM which will require more dependancies on your configuration settings, possibly on the Packaging specification and even requiring a content management system to tie it all in together.
 
 * Use the built QUnit in this project to test your LMS.  Maybe even write your own SCORM tests specific to your needs.
 * Check out the console as mentioned prior.  Even in local mode if you've included the Local_API_1484_11.js, you will see trace messages so you don't have to round trip the LMS with every change you make.
-* Try out the bookmarklet below when all is hidden in the black box that is the LMS.
-* Project was geared at SCORM 2004, but will fall back to SCORM 1.2.  Although, due to character limits, and consolidated statuses within the specification, it may require scrutiny.  There is a SCORM Breakdown PDF linked below to gauge the impact.
+* Try out the bookmarklet below to add some transparency as to what is being communicated.
 
 You can visit the core of the documentation at [SCOBot Documentation](https://github.com/cybercussion/SCOBot/wiki/SCORM-SCOBot-Documentation)
 or about the [SCORM CAM Packaging.](https://github.com/cybercussion/SCOBot/wiki/SCORM-2004-Content-Aggregation-Model)
