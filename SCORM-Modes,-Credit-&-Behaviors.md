@@ -45,7 +45,7 @@ There were not dotted lines to "what is graded?".  Does that mean we shouldn't s
 
 ## Credit vs. No Credit .. huh?
 
-Right... so you launch in 'review' or 'browse' mode, SCORM insists the LMS set your attempt 'cmi.credit' as 'no-credit'. This somewhat puzzling action that links to your  'cmi.mode' in SCORM 2004.  So in terms you could think about, they mean that whatever you do in a 'no-credit' situation **will not change or enhance your score**.  But, by all means give them the illusion that it will.  And then later in the specification they state that "LMS is free to do what it wants with the data".  Head spinning yet?
+Right... so you launch in 'review' or 'browse' mode, SCORM insists the LMS set your attempt 'cmi.credit' as 'no-credit'. This somewhat puzzling action that links to your  'cmi.mode' in SCORM 2004.  So in terms you could think about, they mean that whatever you do in a 'no-credit' situation **will not change or enhance your score**.  But, by all means give them the illusion that it will unless you do something within your content to signify the student data is not being recorded.  And then later in the specification they state that; "LMS is free to do what it wants with the data".  Head spinning yet?
 
 In SCORM 1.2, they did not make any restrictions about whether it must be set in credit or no-credit.  But if your placed in no-credit, cmi.core.lesson_status cannot be altered.  And if your in browse mode, it can only be altered to 'browsed'.
 
@@ -84,6 +84,6 @@ If you're in SCORM 2004, you may want to consider alerting the student that when
 
 cmi.core.credit (SCORM 1.2) and cmi.credit (SCORM 2004) may be more reliable means than checking that your in 'normal' mode if you're doing absolutely anything to manage user expectations.
 
-Either way, over time some of this got fleshed out, but you may find your self in the wild, wild west.
+Either way, over time some of this got fleshed out, but you may find yourself in the wild, wild west.
 
 ![Get your boots dusty?](http://cybercussion.com/css/img/wild_west_bot.jpg) 
