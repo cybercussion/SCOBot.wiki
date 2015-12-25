@@ -8,7 +8,7 @@ Do you have to use SCORM?  Absolutely not, but more often than not if a goal of 
 
 At its most highest level SCORM will look like a specification talking through Packaging, Communication and if you're using SCORM 2004 - Sequence and Navigation.  This project focuses on the Communication portion from the content to the LMS Runtime API.
 
-The purpose of SCOBot is to take the heat of implementing SCORM in your content.  I realize a lot of people are using 3rd Party tools now to construct content, but I know there are still quite a bit of people building custom games, quizzes and tests.  Some are even migrating older content from Flash to HTML or SCORM 1.2 to SCORM 2004.
+The purpose of SCOBot is to take the heat off of implementing SCORM in your content.  I realize a lot of people are using 3rd Party tools now to construct content, but I know there are still quite a bit of people building custom games, quizzes and tests.  Some are even migrating older content from Flash to HTML or SCORM 1.2 to SCORM 2004.
 
 Scenarios will dictate how simple your implementation will go.  You could be taking more advanced features within SCORM which will require more dependancies on your configuration settings, possibly on the Packaging specification and even requiring a content management system to tie it all in together.
 
