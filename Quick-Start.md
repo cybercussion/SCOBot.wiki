@@ -1,3 +1,6 @@
+All the configuration, all the APIs, and all the docs = fatigue.
+ - Totally get it.
+
 Bypassing the full documentation this is as lean as it gets.
 
 * Take QUnit-Tests/js/scorm.bot.pack.js and add it to your project (SCO).
