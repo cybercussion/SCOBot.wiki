@@ -64,3 +64,8 @@ If the content was authored in a way that its default exit type is "suspend" and
 
 ### Rogue Objective
 Wider reports of a single empty objective being present when a Shareable Content Object first starts.  After looking into the issue its unclear why certain platforms do this.  It commonly goofs up the objective count and auto-score feature within the SCOBot API.  Currently, the only way to work around this issue is to review this with the Platform to find out if they can fix it.  Reviewing other options for detecting and ignoring the roque objective.
+
+### Duplication of Assets
+SCORM's portability goals does not necessarily mean you have to keep replicating all your shared files from SCO to SCO.  The process of packaging your content means you have to come up with new publishing models to consider taking advantage of CDNs, or static content servers to host these files.  It is highly probable when dealing with JavaScript frameworks/libraries that each SCO would have this code nested in it.  This causes the student to have to keep downloading the same files over and over again.
+Another way to handle this would be to take advantage of the "common files" so they are all added to the imsmanifest.xml to allow all SCOs to access them.
+Obviously, you can't always rely on access to CDNs either due to network constraints or otherwise, but this is a good thing to consider when designing your publishing options.
