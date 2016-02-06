@@ -22,6 +22,9 @@ Sometimes you can forget to commit the students attempt.  Or on a bad network co
 
 SCOBot has a debug (true/false) boolean which can be adjusted to increase the logging from whats occurring.  This is filled with a lot of information which can saturate the console with logs. 
 
+## Technical Support
+Once you have definitive proof your content is not the issue, you can commonly get with technical staff on Learning Management Server.  Keep in mind SCORM has been around since 2001, and AICC even before that.  A large number of content mainly supports the "I was here" approach.  This is commonly only made up of setting some status, maybe a score and exiting.  As you get into more rich interactivity and data tracking you can commonly start stressing portions of the LMS Runtime implementation.  Results vary since there are so many platforms and each has distinct focus on competitive features that commonly (and unfortunately) are not the SCORM Runtime API.
+
 ## Tip
 The SCOverseer bookmarklet is a great way to see the student attempt values.  It will actively seek out SCORM 1.2, SCORM 2004 or AICC to obtain several popular namespace values from the student attempt or CMI Object.  It renders these in an HTML display for your review.  This can often be far easier than trolling through console logs, or diagnostic reports.  You can obtain free use to this bookmarklet at https://cybercussion.com/bookmarklets/SCORM
   
