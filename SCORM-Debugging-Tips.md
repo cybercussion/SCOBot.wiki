@@ -20,4 +20,8 @@ Sometimes you can forget to commit the students attempt.  Or on a bad network co
 2. Use the browsers console to trigger your own SCORM calls or interact with SCORM Runtime directly.
 3. Place console messages in your code to output the before and after logs.
 
-SCOBot has a debug (true/false) boolean which can be adjusted to increase the logging from whats occurring.  This is filled with a lot of information which can saturate the console with logs.   
+SCOBot has a debug (true/false) boolean which can be adjusted to increase the logging from whats occurring.  This is filled with a lot of information which can saturate the console with logs. 
+
+## Tip
+The SCOverseer bookmarklet is a great way to see the student attempt values.  It will actively seek out SCORM 1.2, SCORM 2004 or AICC to obtain several popular namespace values from the student attempt or CMI Object.  It renders these in an HTML display for your review.  This can often be far easier than trolling through console logs, or diagnostic reports.  You can obtain free use to this bookmarklet at https://cybercussion.com/bookmarklets/SCORM
+  
