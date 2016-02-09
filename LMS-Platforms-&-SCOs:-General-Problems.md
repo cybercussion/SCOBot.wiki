@@ -52,6 +52,8 @@ This commonly occurs on some platforms that have implemented a non-cached Studen
 
 Non-Cached essentially means every get/set is making a round trip to the server which is highly latent and can hurt the students user experience.  Your platform team may ask you to stop making so many calls to SCORM.  This is simply a sign they are almost being hit with a Denial Of Service attack on their server due to how they implemented the SCORM Runtime. 
 
+Aside from how the SCO->LMS->Server communicates there is the fact that every time the SCO calls 'commit' the LMS is suppose to save the current student attempt.  You normally won't know how the LMS is doing this, but SCOBot has latency detection and you can request `scorm.checkLatency()` to get a average latency between commits. SCOverseer bookmarklet will also represent latency.
+
 ### You can't get attempts (count) from the LMS or SCORM
 There was no exposed method of finding out how many times the content has been launched.  So people took extraordinary measures to try to support this use case.  But what is an attempt anyway?
 An attempt occurs from the time the SCO initializes in normal mode (vs. browse or review) until it Terminates with a exit type of "", "normal", "logout" or "timeout".  If it exists with "suspend" it is still the same attempt, resumed at a later time.
