@@ -43,7 +43,7 @@ Utilizing file types like JSON on a legacy system may pose an issue.  Because of
 ### LMS Exposes SCORM 1.2 and 2004 Simultaneously
 This has happened a few times on platforms and it makes it harder for your find API algorithm to locate the intended SCORM version.  Normally, a platform should only expose the API that in intends to conduct communication on normally based on how the content was packaged.  However, some shortcuts often get made and you may need to actualy force your SCO to only look for a specific version of SCORM.
 
-Also noted are several platforms which added SCORM 2004 support by name only.  They created the API_1484_11, but whats underneath it all has the substance of SCORM 1.2.  You may suddenly find yourself unable to exit a SCO in 'normal' mode, terminate.  Only to return and it keeps loading your old attempt.
+Also noted are several platforms which added SCORM 2004 support by name only.  They created the API_1484_11, but whats underneath it all has the substance of SCORM 1.2.  You may suddenly find yourself unable to exit a SCO in 'normal' mode, terminate.  Only to return and it keeps loading your old attempt. You may even find other behaviors that differ from the specification.
 
 ### SCORM Latency
 This commonly occurs on some platforms that have implemented a non-cached Student Attempt via the Runtime API.  The end result can commonly be an hour glass or beach ball spinning with no real reason why you can click on buttons or scroll.  This video dives a bit more into it at a high level.
