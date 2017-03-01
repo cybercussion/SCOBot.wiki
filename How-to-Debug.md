@@ -26,6 +26,26 @@ This is very important in SCORM 2004.  You'll want to know if your in 'browse' m
 
 When the student first enters the SCO `cmi.entry` should be 'ab-initio'.  And if you 'suspend', when you return it should be 'resume'.  Now if you exit normally without suspending, SCORM 2004 should reset you back to 'ab-initio' as this will be another try.  A LMS may not track tries, and others may.  They can also limit your retry attempts either in the imsmanifest.xml or if its supported within the Administration of the LMS.
 
+[TBD other areas]
+
+# Exiting
+SCOBot bakes in suspend, finish and timeout.  These would be triggered uniquely based on the defaults.
+
+```
+SCOBot: SCO is being unloaded, forcing exit ...
+```
+
+This is a sign the browser is exiting.  Or a popupwindow or tab.  In single page apps, it may be a sign the IFRAME is unloading.  What will follow after, is SCOBot going thru its spin down process.
+
+1. log the type of exit
+1. set the exit type
+1. begin the termination process
+1. log the completion and success status
+1. commit the students data (save to the LMS)
+1. log "Terminated"
+1. log "SCOBot is done unloading"
+
+ 
 
 
 
