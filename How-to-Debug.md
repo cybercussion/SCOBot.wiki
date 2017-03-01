@@ -47,4 +47,4 @@ This is a sign the browser is exiting.  Or a popupwindow or tab.  In single page
 
 Any thing that has to get done, has to occur prior to this getting called.  Commit will save what ever has changed to the student attempt and once Terminate has finished that is **the end** of the communication with the SCORM Runtime.
 
-
+**If you are losing student data** I commonly look to these messages as a sign something is getting interrupted.  If you only receive partial traces in the console, it could be a sign the LMS is not allowing the content enough time to wrap up its work.  It could also be a sign the LMS is not performing a 'synchronous' call to the backend server to store the student attempt resulting in data loss.
