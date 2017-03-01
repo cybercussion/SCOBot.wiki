@@ -45,7 +45,6 @@ This is a sign the browser is exiting.  Or a popupwindow or tab.  In single page
 1. log "Terminated"
 1. log "SCOBot is done unloading"
 
- 
-
+Any thing that has to get done, has to occur prior to this getting called.  Commit will save what ever has changed to the student attempt and once Terminate has finished that is **the end** of the communication with the SCORM Runtime.
 
 
