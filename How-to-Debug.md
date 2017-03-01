@@ -15,5 +15,17 @@ SCOBot: First time running this SCO based on LMS entry value.
 
 This lets you know SCOBot has started.  Your version and date should appear letting you know which one your using.  First run you'll see something like the above.  If its the second, third or beyond time the student has come back to a SCO and you 'suspend' on exit, they will be in 'resume' entry when they return.
 
+## Launch Data
+
+Launch Data can come from the imsmanifest.xml or possibly a edit made on the LMS platform if they do that sort of thing.  Launch Data is commonly a way to extend the functionality of a SCORM centric options, and should not be confused with Launch Parameters (QueryString) values "grade=4&language=es&theme=dark" that might actually augment the look and feel.  They both can accomplish similar things, but I typically try to make the distinction that I edit the SCO behavior with Launch Params, and the SCORM behavior with Launch Data.  There are no rules though other than they must be in QueryString format.  If you were expecting some and you didn't get it, this is where you'd see it in the log.
+
+## Mode
+This is very important in SCORM 2004.  You'll want to know if your in 'browse' mode as the LMS may not retain or persist any data and per the specification they aren't required to. 'review' mode will represent what the student entered to a teacher, or allow the student to review how they answered questions.  Lastly, 'normal' mode which is the default behavior of a SCO that tracks and communicates status among other metrics to the LMS Runtime API.
+
+## Entry
+
+When the student first enters the SCO `cmi.entry` should be 'ab-initio'.  And if you 'suspend', when you return it should be 'resume'.  Now if you exit normally without suspending, SCORM 2004 should reset you back to 'ab-initio' as this will be another try.  A LMS may not track tries, and others may.  They can also limit your retry attempts either in the imsmanifest.xml or if its supported within the Administration of the LMS.
+
+
 
 
