@@ -113,6 +113,17 @@ SCOBotUtil.addEvent(SB, 'unload', function(e) {       // in 4.x.x
 	//SB.happyEnding();                           // Force student to passed, completed and 100%?
 	return false;
 });
+// Resume Event
+// Allows you to prompt the user if they want to resume a prior session (optional)
+SCOBotUtil.addEvent(SB, 'resume', function(e) {       // in 4.1.6
+        // You customize this to fit your needs!
+        // Modal or prompt?
+        // On "no" SB.set('suspend_data', '{pages: []}');
+        // And you may want to empty the scorm value to scorm.setvalue('cmi.suspend_data', "");
+        // And you may even want to ignore the 'cmi.location' aka bookmark.
+        // On "yes", business as usual
+});
+
 // Message Event *optional*
 //$(SB).on('message', function (e) {                   // in 3.x.x
 SCOBotUtil.addEvent(SB, 'message', function(e) {       // in 4.x.x
