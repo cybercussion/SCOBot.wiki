@@ -67,4 +67,4 @@ This explains on some platforms why it seems like they ignore the cmi.core.exit 
 
 There are more subtle namespace differences, but above highlights some of the major differences.
 
-More info in a PDF: [Namespace Breakdown](http://bit.ly/1lGMN8p)
+More info in a PDF: [Namespace Breakdown](http://bit.ly/2BunXpZ)
