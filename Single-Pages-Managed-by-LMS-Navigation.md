@@ -38,4 +38,4 @@ if (canContinue === 'true') {
 ```
 When the SCO terminates the LMS will take this request and auto launch the next SCO in line. This can be handy even on multi-page SCO's when you want to naturally progress the student thru a lesson or unit/chapter without leaving them to push the next button. 
 
-Sample Package: [One Page Progression.zip](http://bit.ly/1yhzllP)
+Sample Package: [One Page Progression.zip](http://bit.ly/2Bu9iLs)
