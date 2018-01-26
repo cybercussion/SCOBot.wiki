@@ -58,7 +58,7 @@ The "S" in SCO is shareable.  So even if you know the LMS is using PHP, and you 
 It's very possible 90%+ of SCORM users treat the content like a "I was here" scenario.  This is somewhat systemic of SCORM 1.2. You want to know they viewed your lecture video or otherwise.  You may default them to 100%, passed and get an idea of how much time they spent viewing your Content Object.  Due to the nature if trying to support SCORM 2004 and 1.2 this project hit 39KB packed.  I've seen other libraries reach over 200KB+ in size.  If performance is important to you, always consider whether you need to carry around an API set.  If you are only using 5% of it, you may want to consider rolling your own.  To that end, I built a quick [page](https://github.com/cybercussion/SCOBot/wiki/The-Anti-Library) to comment on that approach.
 
 ## SCORM Support/Guidance links
-* [SCOBot SCORM Standards Breakdown](https://www.dropbox.com/s/6tcs89byixx37x3/SCOBot-Content-API-Standards-Breakdown.pdf?dl=0)
+* [SCOBot SCORM Standards Breakdown](http://bit.ly/2BunXpZ)
 * [ADL SCORM 2004 3rd Edition](http://www.adlnet.gov/capabilities/scorm/scorm-2004-3rd#tab-resources)
 * [Claude Oystn](http://www.scribd.com/doc/59315414/SCORM-Interactions)
 * [Visual Guide SCORM 1.2 & 2004](http://bit.ly/zKxBFr)
