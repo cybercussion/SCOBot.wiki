@@ -47,6 +47,9 @@ You may find yourself looking into this if your customer(s) desire to host their
 * AICC HACP may be another option to consider.
 ![Documentation](https://cybercussion.com/css/img/SCORM_Same_Origin_Policy.jpg?v=1) 
 
+...But dude where is the AICC support?
+AICC makes use of ASCII files to bundle its content for a LMS.  This standard pre-dated XML and fully references a 'http://' path to the content on another domain.  SCOBot would have little to do or help in this situation since the bulk of the internal support for SCORM is entirely JavaScript and you'd be doing a pretty heavy lift to just do base interactions with AICC.
+
 ### Accurate time in JavaScript?
 I've done more cross-browser testing, and the QUnits I've setup will throw an error(s) on the latency if it doesn't match "PT5M" (which in english is 5 minutes).  FireFox, and IE seem to throw different times up like 'PT4M59.55S'.  So if you happen to be using the QUnit to test SCORM on a LMS or otherwise, don't be alarmed if you see differences in the browsers ability to report time.  I've found a quick fix for this was to set milliseconds instead of set minutes against the Date object in JavaScript.  So at least for the purpose of cross-browser unit tests, something to watch out for.  
 [Performance test](http://jsperf.com/time-to-iso8601-duration "Time Calculation Test") with some alternative time computations and showing the difference with division vs. multiplication. 
