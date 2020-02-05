@@ -52,7 +52,7 @@ I would place the files in `src/assets/js`.
 
 I would then load them in the app component or where ever it makes sense.
 
-Please note if you use a Angular Routing you may have a issue with the server where the SCO gets deployed
+>Please note if you use a Angular Routing you may have a issue with the server where the SCO gets deployed
 since this typically also requires server changes and error page handling.  Just a warning.
 
 ```TypeScript
