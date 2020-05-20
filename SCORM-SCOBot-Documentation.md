@@ -145,15 +145,7 @@ SCOBotUtil.addEvent(SB, 'comments_lms', function(e) {       // in 4.x.x
 });
 // Exception Event
 //$(SB).on('exception', function (e) {                   // in 3.x.x
-SCOBotUtil.addEvent(SB, 'exception', function(e) {       // in 4.x.x
-	// Do something to notify the student there was a exception (SCORM Failure)
-	// This is thrown when the LMS becomes unresponsive or not compliant with SCORM 2004.  Data loss is possible.
-	return false;
-});
-
-// Exception Event
-//$(SB).on('exception', function (e) {                   // in 3.x.x
-SCOBotUtil.addEvent(SB, 'exception', function(e) {       // in 4.x.x
+SCOBotUtil.addEvent(scorm, 'exception', function(e) {       // in 4.x.x
 	// Do something to notify the student there was a exception (SCORM Failure)
 	// This is thrown when the LMS becomes unresponsive or not compliant with SCORM 2004.  Data loss is possible.
 	return false;
