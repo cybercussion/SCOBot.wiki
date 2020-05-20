@@ -151,13 +151,17 @@ SCOBotUtil.addEvent(SB, 'exception', function(e) {       // in 4.x.x
 	return false;
 });
 
-// Optional for locally ran instances (no LMS)
-//$(scorm).on('StoreData', function(e) {                    // in 3.x.x
-SCOBotUtil.addEvent(scorm, 'StoreData', function(e) {       // in 4.x.x
-	// route e.runtimedata to a server, or local storage?
-	// local storage would allow persistence just on there computer.
-	// consider the fact you'd need to salt and pepper it with some identifiers
-	// or request the user to fill in some information/login OpenID or otherwise
+// Exception Event
+//$(SB).on('exception', function (e) {                   // in 3.x.x
+SCOBotUtil.addEvent(SB, 'exception', function(e) {       // in 4.x.x
+	// Do something to notify the student there was a exception (SCORM Failure)
+	// This is thrown when the LMS becomes unresponsive or not compliant with SCORM 2004.  Data loss is possible.
+	return false;
+});
+
+// Optional: Alert user of no LMS Connectivity
+SCOBotUtil.addEvent(scorm, 'no_lms_connectivity', function(e) {       // in 4.x.x
+	alert(e); // Or custom modal/toast etc ...
 });
 
 // Optional for locally logging get/set value. (very chatty in log)
