@@ -159,8 +159,8 @@ SCOBotUtil.addEvent(SB, 'exception', function(e) {       // in 4.x.x
 	return false;
 });
 
-// Optional: Alert user of no LMS Connectivity
-SCOBotUtil.addEvent(scorm, 'no_lms_connectivity', function(e) {       // in 4.x.x
+// Optional: Alert user of no LMS Connectivity (this event fires after 1 second)
+SCOBotUtil.addEvent(scorm, 'no_lms', function(e) {       // in 4.x.x
 	alert(e); // Or custom modal/toast etc ...
 });
 
