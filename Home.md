@@ -43,7 +43,7 @@ Don't get caught with invalid packages.  If you need to re-bundle vendor content
 ### Cross Domain Warning
 You may find yourself looking into this if your customer(s) desire to host their content from a central server using a different domain than your LMS. Try to look into the following:
 * Easiest and least complicated solution is to find out if you can point an HTML file to the CSS, JS, or other binaries to the media server?  This would allow you to push a simple HTML file to the LMS, but it's taking all the assets from the media server.  This gets around the cross-domain issue.  This would also make your CAM packages very lightweight!  This also would have to be done at Author-time or you would need to go back and point to CDN's or the media server.  Other bonuses to this approach allow you to have a greater amount of caching vs. forcing the end user to download framework/libraries and other scripts over and over.
-* More Complicated Solutions in the past have used Flash, Java and IFRAME proxies to solve the issue.  This begins to get more murky as you're talking about a LMS and Content API solution. Performance concerns arise if you have an extremely chatty course.  Use of proxies and callbacks to get around the same origin policy security error have a cost.
+* More Complicated Solutions in the past have used Flash, Java and IFRAME proxies (postMessage) to solve the issue. The SCOBot RTE project includes this workaround and can also be reviewed at https://angular.scobot.net. 
 * AICC HACP may be another option to consider.
 ![Documentation](https://cybercussion.com/css/img/SCORM_Same_Origin_Policy.jpg?v=1) 
 
