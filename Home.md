@@ -32,7 +32,7 @@ I've added a free-to-use tool to add some transparency to SCORM called SCOversee
 
 ![SCOverseer](https://cybercussion.com/bookmarklets/SCORM/img/logo.jpg)
 
-[SCOverseer](https://www.cybercussion.com/bookmarklets/SCORM/ "SCOverseer") - see the Bookmarklet button on that page (drag it to your bookmarks bar).  Directions on page.
+[SCOverseer](https://www.cybercussion.com/bookmarklets/SCORM/index.html "SCOverseer") - see the Bookmarklet button on that page (drag it to your bookmarks bar).  Directions on page.
 
 SCOBot can use the console for logging if enabled, so that you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.  
 
