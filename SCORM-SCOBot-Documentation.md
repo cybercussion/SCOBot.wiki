@@ -76,7 +76,7 @@ The full merged option surface (both layers, since `new SCOBot(options)` is what
 
 ## Lifecycle summary
 
-SCOBot auto-wires itself to the browser `load`/`beforeunload`/`unload` events in its constructor — for most content you never call `initialize()`/`terminate()` yourself. The full call graph, resume semantics, and `cmi.exit` routing live on [[Lifecycle-and-Sessions]]; the short version:
+SCOBot auto-wires itself to the browser's `DOMContentLoaded`/`beforeunload`/`unload` events in its constructor — for most content you never call `initialize()`/`terminate()` yourself. (Internally this is requested as `SCOBotUtil.addEvent(window, 'loaded', ...)`; `'loaded'` is a shorthand the event-binding helper translates to `DOMContentLoaded`, a holdover from the legacy player — it is not a typo for the standard `load` event, and auto-init does fire.) The full call graph, resume semantics, and `cmi.exit` routing live on [[Lifecycle-and-Sessions]]; the short version:
 
 | Call | What it does |
 |---|---|
@@ -522,7 +522,7 @@ Full API (including the 4.x auto-timestamp signature change and the Moodle instr
 
 ```javascript
 scobot.getCommentsFromLMS();          // -> [{comment, location, timestamp}] or 'false'
-scobot.getCommentsFromLearner();      // -> [{comment, location, timestamp}] or []
+scobot.getCommentsFromLearner();      // -> [{comment, location, timestamp}], [] if none, or 'false' if not connected
 scobot.addLearnerComment('Great course!', 'page_5');   // location is optional, timestamp is automatic
 ```
 
@@ -547,9 +547,10 @@ SCOBotUtil.addEvent(scobot, 'load', (e) => {
 | `resume` | `start()` | `{ suspend_data }` | Fires when a prior session's suspend data was found and successfully parsed. |
 | `comments_lms` | `start()` | `{ data }` | Fires when `getCommentsFromLMS()` (run automatically during `start()`) returns anything other than `'false'`. |
 | `exception` | `initSCO()` | `{ error }` | Fires when `initialize()` fails — the LMS API couldn't be reached or didn't report success. |
-| `nolms` | `SCOBotBase.init()` | `{ msg }` | Fires ~1 second after construction if no LMS API could be located at all (and `use_standalone` isn't rescuing it). |
+| `nolms` | `SCOBotBase.init()` | `{ msg }` | Fires ~1 second after construction if no LMS API could be located at all. The timer is scheduled before the `use_standalone` fallback check, so it still fires even when `use_standalone` rescues the session with the mock LMS — don't treat `nolms` alone as "content will not persist." |
 | `terminated` | `terminate()` | — | Low-level connector event; fires after a successful terminate call. |
-| `getvalue` / `setvalue` | every `getvalue()` / `setvalue()` call | `{ n, v, error: {code, message, diagnostic} }` | Chatty — useful for a debug/trace log, not for normal content flow. |
+| `getvalue` | every `getvalue()` call | `{ n, v, error: {code, message, diagnostic} }` | Chatty — useful for a debug/trace log, not for normal content flow. |
+| `setvalue` | every `setvalue()` call | `{ n, v, error: {code, message} }` | Same as `getvalue`, but no `diagnostic` field — that's getvalue-only. |
 | `StoreData` | the standalone mock API | (mock-specific) | Only fires when `use_standalone: true` and no real LMS was found — rebroadcast from the mock so you can observe local persistence. |
 
 ---
