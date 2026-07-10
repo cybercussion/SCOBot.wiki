@@ -21,7 +21,7 @@ scobot.setTotals({
 Call this **once**, right after connecting — before any `setObjective`/`setInteraction` calls. Two things happen:
 
 1. `this.SCOBotManagedStatus = true` is set **unconditionally**, even if the connection isn't active — this is the flag `updateStatus()` checks later to decide whether it's allowed to manage score/status writes at all. (Everything else in `setTotals` *is* guarded by `isConnectionActive()`.)
-2. Each field is individually gated by `isBadValue()` — `totalInteractions`/`totalObjectives` populate `settings.totalInteractions`/`settings.totalObjectives` (the denominators `setObjective` uses for `progress_measure` math, below); `scoreMin`/`scoreMax` are rounded to 7 decimal places and written straight to `cmi.score.min`/`cmi.score.max`.
+2. Each field is individually gated by `isBadValue()` — `totalInteractions`/`totalObjectives` populate `settings.totalInteractions`/`settings.totalObjectives` (the denominators `setObjective` uses for `progress_measure` math, below); `scoreMin`/`scoreMax` are rounded to 7 significant figures (trueRound) and written straight to `cmi.score.min`/`cmi.score.max`.
 
 Omit a field and it's simply skipped — `setTotals` is a partial-update API, unlike `setObjective` (below).
 
