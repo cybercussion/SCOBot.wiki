@@ -79,7 +79,7 @@ Fine-tune the suite to your own scoring and progress protocols — if your conte
 
 ## Legacy QUnit harnesses (not run in CI)
 
-`tests/legacy/` still has the original QUnit HTML runners (`qunit_SCOBot_dev_full.html`, `qunit_SCOBot_prod_full.html`, `qunit_SCOBotBase.html`, plus a `js/scorm/SCOBot_API_1484_11.js` mock from that era) — kept for anyone diffing old behavior against new, not part of the supported test path. If you're extending test coverage, write a Vitest file per the pattern above; don't add to the legacy HTML harnesses.
+`tests/legacy/` still has the original QUnit HTML runners (`qunit_SCOBot_dev_full.html`, `qunit_SCOBot_prod_basic.html`, `qunit_SCOBot_prod_full.html`, `qunit_SCOBotBase.html`) plus the era's built library (`js/scorm.bot.min.js`, `js/scorm.bot.pack.js`) and QUnit test scripts (`js/test/scobot.js`, `scobot_basic.js`, `scobot-prod.js`, `scobotbase.js`) — kept for anyone diffing old behavior against new, not part of the supported test path. (The HTML runners also reference a `js/scorm/SCOBot_API_1484_11.js` mock that's no longer shipped — that directory holds only a README now — so don't expect them to run as-is.) If you're extending test coverage, write a Vitest file per the pattern above; don't add to the legacy HTML harnesses.
 
 ## Related pages
 
