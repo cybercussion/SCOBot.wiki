@@ -1,3 +1,5 @@
+> **📜 Historical document** (2014): the audit that removed jQuery for SCOBot 4.0.0. Preserved for the record — see [[Home]] for current 5.x documentation.
+
 Recently, it came to my attention there are other popular frameworks being made. A side effect of adopting paradigms or working on large scale products is most often it will not always be jQuery.
 
 jQuery is a great go-to library for solving cross-browser issues, traversing the DOM, but often if we're 

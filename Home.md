@@ -10,7 +10,7 @@ At its most highest level SCORM will look like a specification talking through P
 
 > Where you seeking the LMS SCORM Runtime API?
 
-Head over to https://cybercussion.com for more on the SCOBot Runtime APIs.
+Head over to https://scobot.cybercussion.com for more on the SCOBot Runtime APIs.
 
 The purpose of the SCOBot Content API is to take the heat off of implementing SCORM in your content.  I realize a lot of people are using 3rd Party tools now to construct content, but there are still quite a bit of people building custom games, quizzes and tests.  Some are even migrating older content from Flash to HTML or SCORM 1.2 to SCORM 2004.  Since the Runtime API is not only a line of communication, but it also enforces the SCORM specification. Read only, Write only and state and pattern based entries.  The APIs are fairly basic allowing you to set and get data.  But it doesn't format time values, set latency for you, or other patterns within the specification.  These are all left to you to format and manage.  
 
@@ -37,13 +37,13 @@ I've added a free-to-use tool to add some transparency to SCORM called SCOversee
 SCOBot can use the console for logging if enabled, so that you can also "inspect element" and move to the "console" tab to view trace messages which can often be a great help.  
 
 ![SCOverseer](https://cybercussion.com/css/img/frustrated.jpg "Frustrated?")
-Don't get caught with invalid packages.  If you need to re-bundle vendor content or are looking for extra options constructing your Content Aggregation Models here is a Cross-Platform PC/Mac [SCOBot Packager](http://www.cybercussion.com). 
+Don't get caught with invalid packages.  If you need to re-bundle vendor content or are looking for extra options constructing your Content Aggregation Models here is a Cross-Platform PC/Mac [SCOBot Packager](https://cybercussion.com/scobot/packager). 
 ![SCOBot Packager](https://cybercussion.com/css/img/SCOBot-Packager-1.4.00.png  "SCOBot Packager")
  
 ### Cross Domain Warning
 You may find yourself looking into this if your customer(s) desire to host their content from a central server using a different domain than your LMS. Try to look into the following:
 * Easiest and least complicated solution is to find out if you can point an HTML file to the CSS, JS, or other binaries to the media server?  This would allow you to push a simple HTML file to the LMS, but it's taking all the assets from the media server.  This gets around the cross-domain issue.  This would also make your CAM packages very lightweight!  This also would have to be done at Author-time or you would need to go back and point to CDN's or the media server.  Other bonuses to this approach allow you to have a greater amount of caching vs. forcing the end user to download framework/libraries and other scripts over and over.
-* More Complicated Solutions in the past have used Flash, Java and IFRAME proxies (postMessage) to solve the issue. The SCOBot RTE project includes this workaround and can also be reviewed at https://angular.scobot.net. 
+* More Complicated Solutions in the past have used Flash, Java and IFRAME proxies (postMessage) to solve the issue. The SCOBot RTE project includes this workaround and can also be reviewed at https://scobot.cybercussion.com. 
 * AICC HACP may be another option to consider.
 ![Documentation](https://cybercussion.com/css/img/SCORM_Same_Origin_Policy.jpg?v=1) 
 

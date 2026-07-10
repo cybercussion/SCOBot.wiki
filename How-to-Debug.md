@@ -2,7 +2,7 @@
 
 I typically advocate using the Inspector/FireBug/Console to review trace messages.
 Sometimes you don't have debug enabled.  In those situations I recommend using my [SCOverseer](https://cybercussion.com/bookmarklets/SCORM) Bookmarklet.  This was coded to work with SCORM 1.2, 2004 and AICC.
-I had to make it work from the top down, and the bottom up on a LMS Platform.  SCO's are normally loaded within IFRAMEs, new Windows, new Tabs or nested neck deep in (cough) frame sets.  So if you run into a issue using this bookmarklet [make contact](https://cybercussion.com/#!contact).
+I had to make it work from the top down, and the bottom up on a LMS Platform.  SCO's are normally loaded within IFRAMEs, new Windows, new Tabs or nested neck deep in (cough) frame sets.  So if you run into a issue using this bookmarklet [make contact](https://cybercussion.com/scobot).
 
 When using SCOBot with debug set to true, you'll see trace messages in the console.
 

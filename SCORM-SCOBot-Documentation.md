@@ -1,7 +1,7 @@
 # SCORM/SCOBot Documentation
 ## About
 
-> First and foremost - this is not the SCORM 2004 Runtime Environment.  This is a library for the Shareable Content Object.  It enables the lookup of the SCORM 2004 RTE provided by the Learning Management System, and then provides controls, mechanisms, logging and failsafes to deal with that communication.  If you are seeking the runtime environment see https://cybercussion.com.
+> First and foremost - this is not the SCORM 2004 Runtime Environment.  This is a library for the Shareable Content Object.  It enables the lookup of the SCORM 2004 RTE provided by the Learning Management System, and then provides controls, mechanisms, logging and failsafes to deal with that communication.  If you are seeking the runtime environment see https://scobot.cybercussion.com.
 
 4.x.x releases do not have a dependency on jQuery.  This opened it up to more or other libraries and frameworks.
 
