@@ -1,752 +1,604 @@
-# SCORM/SCOBot Documentation
+# SCORM/SCOBot Documentation — the Content API Reference
+
 ## About
 
-> First and foremost - this is not the SCORM 2004 Runtime Environment.  This is a library for the Shareable Content Object.  It enables the lookup of the SCORM 2004 RTE provided by the Learning Management System, and then provides controls, mechanisms, logging and failsafes to deal with that communication.  If you are seeking the runtime environment see https://scobot.cybercussion.com.
+> First and foremost — this is not the SCORM Runtime Environment. This is a library for the Shareable Content Object (SCO). It locates the SCORM 1.2/2004 Runtime API that the LMS exposes, then gives you a modern, string-safe, promise-free interface on top of it: initialize, get/set value, commit, terminate — plus everything the raw spec makes you build yourself (bookmarking, suspend-data shape, interaction encoding, scoring math, time formatting). If you're looking for the LMS side of the equation — an actual Runtime API to test against — see [scobot.cybercussion.com](https://scobot.cybercussion.com).
 
-4.x.x releases do not have a dependency on jQuery.  This opened it up to more or other libraries and frameworks.
+SCOBot ships as two layers you use together:
 
-The SCOBotBase, SCOBot, and SCOBot_API_1484_11 were put together to assist anyone looking to implement SCORM in their content.
+- **`SCOBotBase`** — the connector. Finds the LMS API, initializes/terminates the session, and exposes `setvalue`/`getvalue` with automatic SCORM 1.2 ↔ 2004 translation.
+- **`SCOBot`** — the Content API, documented here. It extends `SCOBotBase` and adds the higher-level surface most content actually needs: bookmarking, suspend-data-by-page, interactions, objectives, totals-driven scoring, and lifecycle auto-wiring (load/unload).
 
-The ADL Specification(s) is rather large, and after several years working with it myself, I opted to try and get ahead of it last year after working with several projects that left me in a lurch.  Anyone knows much of the physical JavaScript written in the early 2000's is (for a lack of a better term) tends to be hard on the eyes and global constants.
-Anyone that starts out with SCORM, thats worked with say Web Services or any other point to point communication, will be blissfully surprised how unfortunately boiled down the standard gets described.  They'll tell you "just Initialize, Get/Set Value, Commit and Terminate".  Sure, those are API's you can call, but they don't tell you much of what you have to do to get that to all work.  So this is a manifestation of that, and my attempt to modernize the code along the way.
+This page covers **`SCOBot`** (which is what you'll instantiate for content). For the raw connector surface it's built on, see [[Utility-Methods]].
 
-A minified and packed version are supplied for those that want a one-file-drop-in.  'packed' is insurance on servers that don't support gzipping.  The encoding may potentially cost a little process decoding on the client, but I ultimately leave that up to everyones discretion.  Most modern servers support gzipping so using the min file may be of interest.  Bottom line minifying and merging the files saves you 60-80% depending on the implementation and gzip support.
+**Version:** this reference documents **SCOBot 5.2.1**, the release line that restored the higher-level Content API (`setBookmark`, `getBookmark`, `getEntry`, `getSecondsFromStart`, `getInteraction`, `setTotals`, and the `gradeIt()` completion gate) after it had been trimmed down in an earlier 5.x pass. Anything below marked **"restored in 5.2.0"** means: it existed in 4.x, was missing for a stretch of 5.x, and is back — verified against source, not carried over from memory.
 
-Finally, there is no substitution for ADL's specification and documentation directly.  Though I can say from personal experience, there are some discrepancies and minor misunderstandings that are very easy to get totally wrong.  Because of this I'd like to thank Claude Ostyn's work, Rustici (scorm.com) for offering things to validate the work.
+**Worked example:** the [Axiom SCOBot Player 2 Integration Guide](https://github.com/cybercussion/axiom/blob/scobot-player2/SCOBot_README.md) is a full, real consumer of this API — boot, totals, bookmark/suspend-per-page, interaction+objective recording, and grade/exit — worth reading alongside this page.
 
-## Implementation Choices
-You can choose to run this commando.  You'd only need to attach the 'js/scorm/SCOBotBase.js' (4.x.x) or 'js/scorm/SCORM_API.js'(in 3.x.x) to your project and write against the standard yourself.  There are lots of checks and balances when you choose to do this.  You will write code to manage the values your getting, how you'll handle them etc.  The sequence in which you make the calls.  The number of calls.  This would be up front and intimate with the standard.
+---
 
-If you'd like the 'just add water' approach, I've written the 'js/scorm/SCOBot.js' to be used in conjunction with the 'js/scorm/SCOBotBase.js'.  This will 'auto-pilot' its way thru initialization coming embedded with load and unload events.  It will retrieve your Bookmarking, Suspended Data, Mode type, Entry type and manage your completion/success status and progress measure if you choose to let it.  There are some configuration and extendable portions you may need to answer before you get started, but after you get past the default values you'll be set.
+## Install
 
-Lastly, you can take along the 'js/scorm/SCOBot_API_1484_11' if you choose.  This will mimic the LMS so when you run this locally it will still 'talk' to what it thinks is the LMS.  It won't be able to store or persist any of your data between sessions, but it gives you a eye into how things are behaving in your content prior to deploying it.  Right now its not a full enforcement of the 2004 Specification, so you can break some rules, but it does a good job of tracing out the session's CMI object in the browser console as well as other messaging which aid in development.  This opens it up to storing the attempt to local storage or some other endpoint if you go that direction.
+### npm / ESM (bundlers, native `<script type="module">`)
 
-## Tip
-
->It is very important before you begin interacting with SB or scorm namespaces that you listen to the 'load' event as highlighted below.  If you attempt to start calling commands before the Runtime API is initialized you could run into undesirable results.  This is especially important for all you folks using Flash, 3rd Party JavaScript frameworks or libraries.  There is a sequence to this, and you might want to think of the SCORM Runtime API like a data source you need to wait for.  This will get repeated a few more times.
-
-## Getting Acquainted 
-SCOBot is going to do a lot of automatic stuff. It will be taking care of load, and unload.  It will self, start, and self exit.  You can still supplement your SCO with exit, finish, submit, save, save for later or other types of buttons to give the user some control.
-If max_time_allowed is supported, be aware SCOBot will automatically start the timer.  You can tell it to not do that, so you can control the view, and when it starts.
-The SCORM_API will auto commit on a Terminate call.  So don't feel like you have to double down on commit calls.  SCOBot will manage the exit type based on your default preferences, or if a time limit is hit.
-SCOBot also pools together launch data, comments from learner and student into objects, and as you'll see below will do time conversion to and from SCORM for you.  Please be aware of the differences between ISO 8601 Timestamps and Duration.  Those will be covered below, but rest assured its taking care of it.
-If you have any issues, or find any miscalculations within the project feel free to log a issue as others have done.
-
-About unloading; SCOBot will send a unload event your SCO Player can listen to.  That will allow you to wrap up calls you need to make, then SCOBot will fire your default exit, commit and terminate.
-
-I wanted to note one issue that came up with "use strict" on a LMS that was using "callee.caller" fishing for what was calling the LMS API's.  because of ```use strict``` that was blocking that request which was resulting in errors.  Please feel free to comment those lines out if you're working with a legacy system and don't have control over them making those calls.
-
-## Getting Started
-### Implementation into your HTML
-These `<script>` tags can be added to your presentation layer to include them in your project(s).
-
-#### 4.x.x
-```html
-<script type="text/javascript" src="js/scorm/SCOBotUtil.js"></script>
-<script type="text/javascript" src="js/scorm/SCOBot_API_1484_11.js"></script>
-<script type="text/javascript" src="js/scorm/SCOBotBase.js"></script>
-<script type="text/javascript" src="js/scorm/SCOBot.js"></script>
+```bash
+npm install @cybercussion/scobot
 ```
-#### 3.x.x
-```html
-<script type="text/javascript" src="js/scorm/Local_API_1484_11.js"></script>
-<script type="text/javascript" src="js/scorm/SCORM_API.js"></script>
-<script type="text/javascript" src="js/scorm/SCOBot.js"></script>
-```
-or if you want to use the built (packaged) file -
-```html
-<script type="text/javascript" src="js/scorm.bot.pack.js"></script>
-```
-
-### Implementation into your HTML or JavaScript
-I've included the name space and some of the options you can pass into these when they are instantiated.
 
 ```javascript
-// var scorm = new SCORM_API ({                // in 3.x.x
-var scorm = new SCOBotBase({                   // in 4.x.x
-        debug         : true,                  // true or false
-        time_type     : "GMT",                 // UTC, GMT or ""
-        preferred_API : "findAPI",             // findAPI, findSCORM12, findSCORM2004  ** new in 4.0.9 **
-        exit_type     : 'suspend',             // suspend, finish
-        success_status: 'unknown',             // passed, failed, unknown
-        cmi           : your_own_runtime_data  // optional way to pass in a customize runtime object for non-LMS
-    }),
-    SB    = new SCOBot({
-        interaction_mode      : 'state',      // state (single interaction) or journaled (history of interactions)
-        scaled_passing_score  : '0.7',        // uses cmi.score.scaled to equate cmi.success_status
-        completion_threshold  : '1',          // uses cmi.progress_measure to equate cmi.completion_status
-        initiate_timer        : false,        // if max_time_allowed, you can set the timer vs. SCOBot
-        scorm_strict          : true,         // Setting this to false will turn off the attempts to truncate data that exceeds the SPM's commonly supported by LMS's.
-        // New in 4.0.3 -
-        base64                : true,    // Set to false if you manage suspend data or do not wish for it to be encoded (v4.0.3 option)
-        happyEnding           : true,         // Set to false if you want to disable this method (v4.0.5)
-        useJSONSuspendData    : true,         // Set to false if you manage suspend data (v4.0.3 option)
-        // New in 4.0.9 -
-        doNotStatusUntilFinish: true          // Set to true if you don't want to update the score until finished. (4.0.9 option)
-        sequencing: {                         // New in 4.1.1 : Sequence and Navigation options
-                nav: {
-                        request: '_none_'     // Change to continue, previous, choice{target=ID}, exit, exitAll, abandon, abandonAll, suspendAll for more options to auto-navigate after Termination.
-                }
-           }
-        }
-    });
+import { SCOBot } from '@cybercussion/scobot';
 ```
-The above could be within `<script>` tags in your HTML, or put into a javascript file in your project.  Each setting has inherent meaning to how your Shareable Content Object (SCO) will utilize the features.  By setting debug to false, you'll no longer get console messages in the browsers inspector.  By changing the 'exit_type' you may want to finish, instead of suspend.  This all depends greatly on what default behaviors your after, vs. the ones provided.
 
-There are a few events you should listen for in SCOBot so you can tell your SCO Player to similarly kick it's processes off.  Keep in mind my examples below are meant for you to modify.  I typically have a SCO Player or navigation that controls pages in a SCO, but you may just have a single page.  
-
-```javascript
-// Load (ready) event
-//$(SB).on('load', function (e) {                     // in 3.x.x
-SCOBotUtil.addEvent(SB, 'load', function(e) {         // in 4.x.x
-	// SCOBot already took care of connection to the LMS and Initialize!
-	// Do everything else you would do to fire up or resume your content here.
-	player = new SCOPlayer(); // or player.init();  You customize this!
-	return false;
-});
-// Unload Event
-//$(SB).on('unload', function (e) {                   // in 3.x.x
-SCOBotUtil.addEvent(SB, 'unload', function(e) {       // in 4.x.x
-	// You customize this to fit your needs!
-	player.exit();                                // Tell your SCO Player to wrap up?
-	//SB.setBookmark(player.getCurrentPage());    // Set the current bookmark?
-	//SB.happyEnding();                           // Force student to passed, completed and 100%?
-	return false;
-});
-// Resume Event
-// Allows you to prompt the user if they want to resume a prior session (optional)
-SCOBotUtil.addEvent(SB, 'resume', function(e) {       // in 4.1.6
-        // You customize this to fit your needs!
-        // Modal or prompt?
-        // On "no" SB.set('suspend_data', '{pages: []}');
-        // And you may want to empty the scorm value to scorm.setvalue('cmi.suspend_data', "");
-        // And you may even want to ignore the 'cmi.location' aka bookmark.
-        // On "yes", business as usual
-});
-
-// Message Event *optional*
-//$(SB).on('message', function (e) {                   // in 3.x.x
-SCOBotUtil.addEvent(SB, 'message', function(e) {       // in 4.x.x
-	// Required by time_limit_action, if its "message" you need to present the student with it
-	player.showMessage(e.text); // Time Limit Exceeded!, or do your own.
-	return false;
-});
-// Continue Event *optional*
-//$(SB).on('continue', function (e) {                 // in 3.x.x
-SCOBotUtil.addEvent(SB, 'continue', function(e) {       // in 4.x.x
-	// Required by time_limit_action, if its "continue" you may need to make a choice what to do.
-	player.continue(); // Advance past a page?  Do nothing?  Up to you.
-	return false;
-});
-// Comments from LMS *optional*
-//$(SB).on('comments_lms', function(e) {                    // in 3.x.x
-SCOBotUtil.addEvent(SB, 'comments_lms', function(e) {       // in 4.x.x
-	//e.data will return {Array} of {Object(s)}
-});
-// Exception Event
-//$(SB).on('exception', function (e) {                   // in 3.x.x
-SCOBotUtil.addEvent(scorm, 'exception', function(e) {       // in 4.x.x
-	// Do something to notify the student there was a exception (SCORM Failure)
-	// This is thrown when the LMS becomes unresponsive or not compliant with SCORM 2004.  Data loss is possible.
-	return false;
-});
-
-// Optional: Alert user of no LMS Connectivity (this event fires after 1 second)
-SCOBotUtil.addEvent(scorm, 'no_lms', function(e) {       // in 4.x.x
-	alert(e); // Or custom modal/toast etc ...
-});
-
-// Optional for locally logging get/set value. (very chatty in log)
-//$(scorm).on('setvalue, getvalue'), function(e) {       // in 3.x.x
-SCOBotUtil.addEvent(scorm, 'setvalue', function(e) {     // in 4.x.x
-     /* returns:
-     {
-       n : 'namespace',
-       v : 'value',
-       error: {
-           code: 'error code',
-           message: 'The error message',
-           diagnostic: 'Diagnostic from lms'
-       }
-     }
-     */
-	// route to your log.  Remember SCOBot will trace out real errors in the console if debug is enabled.
-});
-```
-You can place this code similarly in the HTML or JavaScript portions of your code set.
-
-#### SCOBotBase Options
-1. **debug** : default is false.  If set to true, will trace messages in the browser console.
-2. **throw_alerts** : default is false.  This will throw JavaScript alert messages when errors are found.
-3. **exit_type**: default is 'suspend'.  You can set this to 'finish' to essentially complete the SCO on exit.
-4. **time_type**: default is 'GMT'.  You can set this to 'UTC' or empty ''.  This will adjust the time format used by Interaction timestamps.
-5. **preferred_API** : default is 'findAPI', but access 'findSCORM12' and 'findSCORM2004'
-6. **use_standalone** : default is true.  If you set this to false, it won't use the Local_API_1484_11 (LMS mimic)
-7. **cmi**: default is null.  If you have a non-LMS solution, you can force runtime data similar to that found in Local_API_1484_11.js with any threshold, behavior changes.  Or this is where you'd push in the runtime data retrieved from local storage, cookie or server call.
-
-#### SCOBot Options
-1. **interaction_mode** : default is 'state'.  Can switch to 'journaled' for interaction history.  Verify your LMS or target LMS can support this.
-2. **launch_data_type** : default is 'querystring'.  I let you also specify json, however the specification doesn't mention allowing it.
-3. **scorm_edition** : default is '3rd'.  You could set this to 4th.  This is mostly a 'just in case' as far as specification support switching.
-4. completion_threshold : default is 0.  You could set this to a range between 0 and 1 that you want to default to.  This will be overridden by a value coming from the LMS however (if one is available).  I can't tell you what complete is, your team must decide this.
-5. **scaled_passing_score** : default is 0.7.  You could set this to a range between 0 and 1 that you want to default to.  This will determine the students 'passed' or 'failed' success_status based on calculating the cmi.score.scaled value (lesser or greater than).
-6. Using Flash as a presentation layer?  You just have to be careful because some rogue characters can mess up the XML communication that is used by ExternalInterface.  Escape or encode characters if this is a problem.
-7. **initiate_timer**: default is true.  You can set this to false if you want to kick the timer off yourself.  Like if you want to make sure everything is fully loaded before you start it.  Else SCOBot will manage it the moment it finishes the 'start' method post load.
-8. **scorm_strict**: default is true.  Certain times you may exceed limits accidentally.  If this happens, data gets lost.  This is a ongoing effort as of March 2013 to begin to truncate areas of common problems so you don't lose student data or interactivity.  If you don't care about this, set it to false.
-9. **base64**: default is true.  SCOBot will encode suspend data and decode suspend data using atob/btoa native functionality present in modern browsers.  IE < 10 will have issues with this, so either a 3rd Party code library that adds atob/btoa functionality will be needed, or you can turn this off.  This simply obfuscates the suspended data so its less readable to the naked eye.
-10. **useJSONSuspendData**: default is true.  SCOBot will use JSON.stringify and parse to re-establish structured suspend data.  If your content player manages this, turn this feature off.  Also JSON support will need to be added for IE < 9.  There are 3rd party libraries via JSON.org for javascript.
-11. **doNotStatusUntilFinish**: default is false.  If set to true SCOBot will set score, status on a finsh/timeout call.  This is a fix for certain platforms that re-launch your content in review mode if 'graded'.  This is simply a workaround for situtations when the need arises.
-
-### Injecting SCOBot Into a Page
-Say you have a page that didn't previously support SCORM.  At minimum it needs to initialize, set score, status, completion, commit and terminate.  Example below is a quickly to make that happen.
+### UMD (script tag, no build step)
 
 ```html
-<!-- Inject into HTML Pages to make SCORM compliant -->
-<script src="js/scorm.bot.pack.js"></script>
+<script src="node_modules/@cybercussion/scobot/dist/scobot.umd.cjs"></script>
+<!-- Exposes the global: SCOBot -->
 <script>
-    var scorm = new SCOBotBase({ 
-            debug: false,                  // true or false
-            time_type: "GMT",              // UTC, GMT or ""
-            exit_type: 'finish',           // suspend, finish
-            success_status: 'passed',      // passed, failed, unknown
-            completion_status: 'completed' // completed, incomplete, not attempted, unknown
-        }),
-        SB    = new SCOBot({
-            interaction_mode: 'journaled',  // state or journaled
-            scaled_passing_score: '0.7',    // uses cmi.score.scaled to equate cmi.success_status
-            completion_threshold: '1'      // uses cmi.progress_measure to equate cmi.completion_status
-        });
-
-    SCOBotUtil.addEvent(SB, 'load', function(e) {
-        // SCOBot is ready, lets auto-score
-        SB.happyEnding();
-        //SB.commit(); // SCOBot will Commit on Terminate.  Auto event on unload.
-    });
+  const scobot = new SCOBot({ use_standalone: true });
 </script>
-<!-- End -->
 ```
 
-### Pre-Flight
+See [[Using-SCOBot-with-AngularJS-and-Angular-2]] (retitled "Using SCOBot with Frameworks & Modules") for import-map and framework-wrapper patterns.
 
->Not all platforms are created equal.  Some physically expose multiple runtime API's at the same time.
-SCOBots default behavior is to look for SCORM 2004, then SCORM 1.2 and if it cannot locate it, fail over locally (no data persistence).  You may need to physically specify your preferred API to 'findSCORM12' or 'findSCORM2004' if this happens.  Some platforms even translate the Runtime calls, but some don't.  
+---
 
-It's very important you make considerations about features and support you're going to look into deploying your content on a Learning Management Server.  Not every LMS is created equal, so you'll want to get a base pulse on what SCORM version they support, as this will either narrow or expand the scope of what you'll be able to do.  The differences in SCORM 1.2 and 2004 are highly notable, and there are subtle differences in some of the namespaces available.
-
-1. What SCORM version/edition does your target LMS Support?
-2. If you're using Interactions, do you want them Journaled, or updated (state)?  Interactions and Objectives within the specification allow us to record several interaction types, latency, correct response patterns, responses and result.  Great for quiz's, tests among others.
-3. Puzzled about whats supported?  Take the QUnit (html) files and reference them in a imsmanifest.xml.  Upload them to your LMS and see if any tests fail.  That will give you an idea what your in store for with your production content.  LMS's should adhere to the standard, don't let them water down your content or make it less portable.
-4. Think about the type of content your offering.  If its mostly presentations or things that aren't necessarily scored, you may not be suspending any data.  You can set the 'exit_type' to finish and the 'success_status' to passed.  This will ensure the student is marked completed and scored properly after they view it.
-5. If your having issues, most modern browsers have a inspector now that allows you to view console messages.  If 'debug' is true, you can see the trace messages coming from these API's and the data they are sending.
-6. You may be running content that will not connect to a LMS.  Due to this, there is a way to check whether or not you actually connected to a LMS. ``` scorm.isLMSConnected() ``` will return true or false.  This can allow you to show/hide navigation or other features you want to hide from the user.  
-
-### Launch Data vs. Launch Parameters
-This can often be confusing.  I've opted to describe this the following way, but it is not the THE way (my interpretation).  With-in a imsmanifest.xml, you can enter in Launch Parameters used by the SCO in order to alter its default behavior.  You could pass in things like 'theme=green' or 'grade=11' etc ...  This just gives you options. Similarly you can pass in Launch Data via SCORM which allows your content to make a 'cmi.launch_data' call to retrieve it.  This is commonly a 1000 character string in the form of a QueryString like '?name=value&interaction_mode&=journaled'.
-I decided to make Launch Parameters more of a SCO Player level behavior(themes, flavors, options), and Launch Data more of a SCORM level behavior (SCORM modes, settings).  That way there is a line in the sand and not any cross contamination.  You can however, use it how you want to.  Main thing is your adding more options to a SCO to make it more diverse.
-
-## API Support
-### Start (default)
+## Initialization — `new SCOBot(options)`
 
 ```javascript
-SB.start(); // Note: SCOBot does this automatically
-```
- 
-Default Behavior triggered on 'load' event of Browser Window.  This will begin to retrieve the Mode, Entry, Bookmark, Suspend Data, success, completion status and will turn the Launch Data into an internal object.
+import { SCOBot } from '@cybercussion/scobot';
 
-### About single calls direct to LMS aka 1:1 calls
-From time to time you may find yourself needing to set/get a value thats not supported by a SCOBot API directly.  I felt it wasn't in my best interest to make a renamed API call for a single 'cmi.x' type request.  To do that, do the following:
-```javascript
-SB.setvalue('cmi.learner_preferences.audio_level', '0.4'); // Beware of the specification character limits and RO/WO access
-//or
-SB.getvalue('cmi.learner_preferences.audio_captioning');
-```
-Depending on your implementation you may do this a bit.  If you find yourself actually having to code logic in your content, send me a email or branch the project and feel free to add the given functionality.
-
-### Set Totals
-This is required if you are using Interactions and or Objectives.  The internal Progress of the SCO will be calculated so it can set cmi.score.scaled, raw, min and max.  As well as cmi.progress_measure, completion_status, and success_status.  If the total number of Objectives is not supplied it will result in a console error/warning.  As a prerequisite you may need to count these values up at creation or author time so that they may be properly set at the beginning.
-
-```javascript
-SB.setTotals({
-	totalInteractions: '0',
-	totalObjectives: '0',
-	scoreMin: '0',
-	scoreMax: '0'
+const scobot = new SCOBot({
+    debug: true,              // verbose console logging
+    use_standalone: true,     // fail over to the built-in mock LMS if none is found
+    compression: true,        // lz-string-compress cmi.suspend_data
+    exit_type: 'suspend',     // suspend | finish | timeout — routes exitSCO()
+    scaled_passing_score: 0.7,
+    completion_threshold: 1
 });
 ```
 
-### Mode (normal, browse, review)
+Options merge in this order — each layer can override the one before it — via a plain `Object.assign` (shallow merge, so a partial nested object like `sequencing: { nav: { request: 'finish' } }` **replaces** the whole `sequencing` object rather than merging into it):
+
+1. `SCOBotBase` connector defaults
+2. `SCOBot` Content API defaults (`scoBotDefaults`, below)
+3. the `options` object you pass to `new SCOBot(options)`
+
+The full merged option surface (both layers, since `new SCOBot(options)` is what you actually call) is in the [Config reference](#config-reference) at the bottom of this page — the highlights:
+
+- **`compression`** (default `false`) — run `cmi.suspend_data` through `lz-string` before writing it. See [[Suspend-Data-and-Compression]].
+- **`base64`** (default `false`) — legacy `atob`/`btoa` obfuscation of suspend data. Off by default in 5.x; `compression` is the modern path. Don't combine both — `start()` checks `compression` first, then `base64`, then falls through to a plain `encodeURIComponent`.
+- **`happyEnding`** (default `true`) — gates whether `happyEnding()` (below) is allowed to run at all.
+- **`exit_type`** (default `''`, inherited from `SCOBotBase`) — `exitSCO()` switches on this to decide `finish()` / `suspend()` / `timeout()`; anything unrecognized (including the default empty string) falls through to `suspend()` as a safety default.
+- **`scaled_passing_score`** (default `0.7`) and **`completion_threshold`** (default `0`) — the inputs `gradeIt()` uses to derive `success_status` and gate `completion_status`. Both get a chance to be overridden by LMS-declared values (`cmi.scaled_passing_score` / `cmi.completion_threshold`) during `start()` — see [Scoring & status](#scoring--status).
+
+---
+
+## Lifecycle summary
+
+SCOBot auto-wires itself to the browser `load`/`beforeunload`/`unload` events in its constructor — for most content you never call `initialize()`/`terminate()` yourself. The full call graph, resume semantics, and `cmi.exit` routing live on [[Lifecycle-and-Sessions]]; the short version:
+
+| Call | What it does |
+|---|---|
+| `scobot.initSCO()` | `initialize()` + `start()` in one call: connects to the LMS, then gathers mode/entry, restores suspend data, syncs thresholds, and pulls LMS comments. Fires `load` on success, `exception` on failure. |
+| `scobot.exitSCO()` | Guarded by `isConnectionActive()`. Fires `unload`, then routes to `finish()` / `suspend()` / `timeout()` per `settings.exit_type` (default: `suspend()`). |
+| `scobot.finish()` | Sets `cmi.exit = 'normal'`, runs `updateStatus(true)`, terminates. Use for a "Done"/"Submit" action. |
+| `scobot.suspend()` | Sets `cmi.exit = 'suspend'`, terminates — no status write. Use for "Save & Exit". |
+| `scobot.timeout()` | Sets `cmi.exit = 'time-out'`, runs `updateStatus(true)`, terminates. |
+
+All three terminating calls (`finish`/`suspend`/`timeout`) check `isConnectionActive()` first and return `'false'` immediately if the session is already closed — you cannot call them twice or resurrect a terminated connection.
+
 ```javascript
-SB.getMode();
+// Manual control instead of auto-wiring (rare — most content just lets the
+// constructor's load/unload listeners drive this):
+const connected = scobot.initSCO();       // 'true' | 'false'
+// ... your content runs ...
+scobot.finish();                          // or scobot.suspend() / scobot.timeout()
 ```
-This will let you know what mode your Shareable Content Object (SCO) is in.  This is normally important incase you want to disable entry or behave differently.
 
-### Entry (ab-initio, resume, "")
+---
+
+## Data access — `setvalue` / `getvalue`
+
+> **All CMI values are strings.** SCORM's Run-Time Environment doesn't know what a number or boolean is — it's a string-typed key/value bus, full stop. Pass `'85'`, not `85`. This applies to every Content API method below too: `setTotals`, `setInteraction`, `setObjective`, `setBookmark` all expect their numeric-looking fields as strings.
+
+For anything the Content API doesn't wrap, drop to the raw connector calls — this is the "1:1" escape hatch:
 
 ```javascript
-SB.getEntry();
+scobot.setvalue('cmi.learner_preferences.audio_level', '0.8');
+scobot.getvalue('cmi.learner_preferences.audio_captioning');
 ```
 
-Some LMS's may not support this and just return an empty string.  Because of this, I coded SCOBot to determine if it got suspend data to put it in a locally set 'resume' mode so its more reliable.  This can stop you from doing a number of things you'd do if you've already done them previously in another session.
+Both `setvalue`/`getvalue` transparently bridge SCORM 1.2 and 2004 syntax so your content code doesn't fork on API version. `getSCORM12Map()` handles this — when the connector is talking to a 1.2 API it rewrites 2004-style names on the way in and out:
 
-### Start Timer
+| 2004 key | 1.2 key |
+|---|---|
+| `cmi.location` | `cmi.core.lesson_location` |
+| `cmi.entry` | `cmi.core.entry` |
+| `cmi.mode` | `cmi.core.lesson_mode` |
+| `cmi.exit` | `cmi.core.exit` |
+| `cmi.score.raw` / `.min` / `.max` | `cmi.core.score.raw` / `.min` / `.max` |
+| `cmi.scaled_passing_score` | `cmi.student_data.mastery_score` |
+| `cmi.max_time_allowed` | `cmi.student_data.max_time_allowed` |
+| `cmi.learner_id` / `cmi.learner_name` | `cmi.core.student_id` / `cmi.core.student_name` |
+| `cmi.session_time` / `cmi.total_time` | `cmi.core.session_time` / `cmi.core.total_time` |
+| `cmi.learner_preferences.audio_level` | `cmi.student_preferences.audio` |
+| `cmi.learner_preferences.delivery_speed` | `cmi.student_preferences.speed` |
+| `cmi.learner_preferences.language` | `cmi.student_preferences.language` |
+| `cmi.learner_preferences.audio_captioning` | `cmi.student_preferences.text` |
+| `cmi.success_status` / `cmi.completion_status` | both collapse to `cmi.core.lesson_status` |
+| `cmi.objectives.N.success_status` / `.completion_status` | `cmi.objectives.N.status` |
+| `cmi.interactions.N.timestamp` | `cmi.interactions.N.time` |
+| `cmi.interactions.N.learner_response` | `cmi.interactions.N.student_response` |
 
-If you decided to start the timer your self, for SCO's that make use of **max_time_allowed**, you can kick this off yourself.  Note, you can't stop this once it starts
+A few keys have no 1.2 equivalent at all and are silently ignored (return `'false'` from `setvalue`/`getvalue`) rather than thrown at a 1.2 LMS: `cmi.comments_from_lms.*`, `cmi.score.scaled`, `cmi.progress_measure`, `adl.nav.*`. `cmi.exit === 'normal'` also translates to an empty string on 1.2 (it has no `'normal'` exit value), and an interaction `result` of `'incorrect'` becomes 1.2's `'wrong'`.
+
+`getvalue()` normalizes a few rough edges for you: `'undefined'`/`null`/`'null'` responses become `''`, and 1.2's empty-time sentinel `"0000:00:00.0"` also becomes `''`. Both `setvalue` and `getvalue` fire matching `setvalue`/`getvalue` events (see [Events](#events)) and return `'false'` outright if called before `initialize()` succeeds — always guard with `isConnectionActive()` if you're not sure.
+
+---
+
+## Bookmarking — `setBookmark` / `getBookmark`
+
+> **Restored in 5.2.0.**
+
+The classic "where was the learner" pointer, backed by `cmi.location` (255 chars on 1.2, 1000 on 2004).
 
 ```javascript
-SB.startTimer();
+scobot.setBookmark('page_5');   // -> 'true' | 'false'
+scobot.getBookmark();           // -> stored location, '' if never set, 'false' if not connected
 ```
 
-Based on the time_limit_action, you will either exit, or continue.  You will either get a message, or no message.  So if you use this feature, understand that SCOBot will fire messages informing you to take action at your player level.  SCOBot makes no attempt to pop alert boxes.  SCOBot will fire a event like unload, if we are commanded to exit, so you can wrap up your player activities, then terminate.
+`getEntry()` (also restored in 5.2.0) tells you whether this is a fresh attempt or a resume — SCOBot determines this more reliably than some LMSs report it natively (see [Session info](#session-info)) below.
 
-### Get Comments From LMS
-This is somewhat of a interesting gem in the specification where the SCO has read-only access to see if the Teacher made some comments about the content they are viewing.  They left space for a 'location' which could imply the page that they are viewing, however the LMS has no real vision into the contents page or page id that its viewing.  Maybe a teacher could type one in, or maybe its somehow tied to values in a imsmanifest...  Never-the-less, if the LMS supported the ability for the teacher to make some comments to the student I set this up to build out an array of comments for you to display in your SCO Player.
+---
+
+## Suspend data — `setSuspendData` / `setSuspendDataByPageID` / `getSuspendDataByPageID`
+
+Full model, compression, and size-limit details live on [[Suspend-Data-and-Compression]]. The short version: SCOBot keeps `settings.suspend_data` as a single JSON object shaped `{ pages: [] }`, and gives you a per-page-ID helper instead of hand-rolling that blob yourself:
 
 ```javascript
-SB.get('comments_from_lms');
-// or as an event you can listen to
-$(SB).on('comments_lms', function(e) {
-    //e.data will return {Array} of {Object(s)}
+// Store or update a page's state — added if the id is new, updated in place otherwise
+scobot.setSuspendDataByPageID('page_5', 'Quiz Page', { answered: true, choice: 'b' });
+
+// Read it back (on relaunch, after start() has restored suspend_data)
+scobot.getSuspendDataByPageID('page_5');   // -> {answered:true, choice:'b'} or 'false'
+```
+
+Both are guarded by `isConnectionActive()` and both call the lower-level `setSuspendData()` internally, which stringifies `settings.suspend_data` and encodes it per your `compression`/`base64` settings before writing `cmi.suspend_data`.
+
+---
+
+## Interactions — `setInteraction` / `getInteraction`
+
+Interactions record a question: timestamp, latency, correct-response pattern(s), the learner's response, and a result — with the wire format differing per interaction type. SCOBot handles the encoding so you pass native JS shapes (arrays, objects) and it produces the SCORM-legal delimited strings (`[,]`, `[.]`, `[:]`, `{case_matters=...}`, etc.) for you, both on write (`encodeInteractionType`) and on read-back (`decodeInteractionType`).
+
+`setInteraction(data)` is a genuine **partial update** — every field is individually gated (`isBadValue`/`undefined` checks), so you only need to send what changed. It writes by numeric index under `cmi.interactions.N.*`; in `interaction_mode: "state"` (default) it looks up an existing index by `data.id` and updates in place, in `"journaled"` mode (or automatically for SCORM 1.2, which is write-mostly by nature) it always appends a new index.
+
+```javascript
+scobot.setInteraction({
+    id: 'q1',                 // required
+    type: 'choice',           // see the 10 types below
+    objectives: [{ id: 'obj1' }],
+    timestamp: new Date(),    // Date object or ISO string — SCOBot formats it per API version
+    correct_responses: [{ pattern: ['a', 'b'] }],
+    weighting: '1',           // note: written as "weighting"; getInteraction reads it back as "weight" (below)
+    learner_response: ['a', 'c'],
+    result: 'incorrect',      // correct | incorrect | neutral
+    latency: new Date(),      // Date object -> auto-computed latency vs. timestamp; or pass a pre-formatted duration string
+    description: 'Which choices would you pick?'
 });
+```
 
-// This will return
-[
-  {
-    comment: 'str value',  {String}
-    location: '2',         {String}
-    timestamp: '2012-03-06T04:06:54.0-08:00' {ISO 8601 Timestamp}
-  }
-  x N
-]
-``` 
+If you pass Date objects for `timestamp`/`latency`, SCOBot computes latency for you and formats both per the active SCORM version (`HH:MM:SS.SS` on 1.2, ISO 8601 duration on 2004). If a `learner_response` is present with no explicit `latency`, SCOBot auto-calculates latency from "now" against the interaction's original timestamp.
 
-### Set Comment From Learner
-The learner is allowed to make comments that are incremented (managed by the LMS).  These include a comment string, a location and a time stamp.
+### The 10 interaction types
+
+SCOBot's encoder supports every type in the SCORM `interactionType` vocabulary. Formats below are still accurate to source — this table is worth keeping bookmarked.
+
+**True-False**
 ```javascript
-var dateObj = new Date();
-SB.setCommentFromLearner('Message', 'Location', dateObj);
-``` 
-
-### Set Bookmark
-This will allow you to set up to 1000 characters for a Bookmark.  This could be as simple as a number, or as rich as something further.  Its up to you.
-
-```javascript
-SB.setBookmark('value');  // {String} up to 1000 chars
-``` 
-
-### Get Bookmark
-This will return a Bookmark you previously set.  Check your mode to see if you need to do it.
-
-```javascript
-SB.getBookmark();  // Returns {String}
-``` 
-### Grade It
-So, if you set cmi.score.raw, min and max and update cmi.progress_measure as they flip thru your Shareable Content Object, you can call SB.gradeIt() to set the cmi.completion_status, cmi.success_status, and cmi.score.scaled so you don't have to bury that code in your content.  Please note, you need to pass scaled_passing_score and completion_threshold defaults into SCOBot to use this feature if these values will not be present in a imsmanifest.xml (CAM Package).  
-```javascript
-SB.gradeIt();  // Returns {String}
-``` 
-### Happy Ending
-I realize not everyone does super rich or complex scoring, and by popular demand I offer a happy ending...
-This will auto-score the student to passed, completed and reflect a 100% score.  You'll want to call this on some criteria that they've watched your movie past a certain point, or answered a question, or visited the content you provided. Its up to you.  If you use Objectives, and Interactions below, SCOBot does scoring based on this so be aware that forcing completion may conflict with SCOBot's evaluation of their score.
-```javascript
-SB.happyEnding();  // Returns {String}
-``` 
-
-### Set Suspend Data By Page ID
-You can store a native data object per page.  This can be as simple as some name/value pairs, or as rich as objects, arrays etc ...  All data is stored to an Suspend Data Object then via JSON is encoded to a string when exiting the SCO automatically.  Data is either added or updated based on the Page ID.
-
-```javascript
-SB.setSuspendDataByPageID(id, title, data);  // id: {String} Page ID, title: {String} "Presentation", data: {Object}
-``` 
-
-### Get Suspend Data By Page ID
-This method will return only the data object back based on the Page ID.
-
-```javascript
-SB.getSuspendDataByPageID(id);  // returns {Object} or 'false'
-``` 
-### Set Objective
-If you are doing assessments, quiz's or have trackable interactions you'll be setting some defined by SCORM 2004.  These can be linked to Interactions (_covered later_).  You'll be responsible for constructing the objective either based on hand coded or authored values.  You may be confused by what some of these are.  That's totally understandable.  The objective's scaled score is the result of doing some math: 
-**score.scaled** =  (raw - min) / (max - min).  Note you may have a division by zero issue.
-The **success_status** is normally calculated by checking to see if the **score.scaled**, is greater than the default **scaled_passing_score**.  There may be a case where **scaled_passing_score** isn't provided so you have to default to something.  But thats how 'passed' or 'failed' is figured out.  **progress_measure** at this level would typically be the amount completed in the objective, divided by the total things you could do in this objective (_might just be 1_).
-Lastly, **completion_status**, would be the act of checking to see if progress measure exceeds the **completion_threshold** either defaulted at the highest level, or if you've made a overriding value available at this low level (not supported by SCORM directly).
-Now you might be thinking, why didn't you do the math for me?  It's because SCORM doesn't support **completion_threshold** and **scaled_passing_score** at this level that I can't assume these things.  You can have values set at these levels because they differ from the highest level.
-
-```javascript
-SB.setObjective({
-   id: '1_1',                                             // {String}
-   score: {                                               // {Object}
-	   scaled: '0',                                       // {String}
-	   raw: '0',                                          // {String}
-	   min: '0',                                          // {String}
-	   max: '1'                                           // {String}
-   },
-   success_status: 'unknown',                             // {String} passed, failed, unknown
-   completion_status: 'not attempted',                    // {String} completed, incomplete, not attempted
-   progress_measure: '0',                                 // {String}
-   description: 'The answer is a true false interaction'  // {String}
-}); 
-``` 
-
-#### Note: Updating an Objective
-You only have to send the items that updated for an objective and don't have to resend the whole object like above.  One common mistake I've seen over the years, is developers take a shortcut and just keep re-posting unchanged information.  So an efficiency here to limit the SCORM chatter would be to only update the items that have changed.
-
-### Get Objective
-This will return your objective if it exists.  It will reconstruct the object your originally passed above or respond 'false' letting you know that the objective doesn't exist.
-
-```javascript
-SB.getObjective('id');  // id: {String} returns {Object} or 'false'
-``` 
-
-### Set Interaction
-Interactions (and there are a few types) can be recorded to show a timestamp, latency, correct response patterns, responses, results etc ...  The format of these can get interesting because based on each interaction type the behavior or formatting changes.  I didn't want everyone to be subjected to this, so I rolled up a API to allow you to pass an object much like setObjective.  However, due to the diversity of interaction types (true-false, choice, matching, fill-in, long-fill-in, sequencing, likert, numeric other) I have to break down what SCOBot is expecting per.
-For Interaction(s) timestamp its marked using a ISO 8601 time stamp.  Based on the selection above that will be recorded in GMT (From GMT) or UTC (at GMT) or default to a base timestamp free from TZD +/- GMT, or a Z designating UTC.
-Latency is recorded in a PTHMS based format.  I allow you to just pass the date objects from your interactions instead of being bothered with this.  If you pass a start time (timestamp) and a end time (latency) I will calculate and format latency for you.
-Please be mindful of each interaction type, as the formats for what they are expecting differ from type to type.  If you encounter any problems, its most likely due to passing a object where an array was expected as an example.  Console log should help you clear up any issues, since there is a bit of data to convey. 
-
-Please keep in mind the values that exceed the SPM (Smallest Permitted Maximum) could knock out you of compliance which in turns shaves down your portability to other LMS systems.  You can make decisions to break these, if you know the LMS supports more.  The LMS may truncate the values, as a result.  ADL makes mention that this is the lowest number they want people to support, but they can choose to support a higher number.
-
-#### True False
-
-```javascript
-SB.setInteraction({
-	id: '1',                             // {String}
-	type: 'true-false',                  // {String}
-	objectives: [                        // {Array}
-		{                                // {Object}
-			id: '1_1'                    // {String}
-		}
-	],
-	timestamp: startTime,                // {Object} date start
-	correct_responses: [                 // {Array} ** Only supports one correct answer **
-		{                                // {Object}
-			pattern: 'true'              // {String} true or false 
-		}
-	],
-	weighting: '1',                      // {String}
-	learner_response: 'true',            // {String} true or false
-	result: 'correct',                   // {String} correct, incorrect, neutral
-	latency: endTime,                    // {Object} date end (optional)
-	description: 'This is the question?' // {String} question commonly
+scobot.setInteraction({
+    id: '1', type: 'true-false',
+    objectives: [{ id: '1_1' }],
+    timestamp: startTime,
+    correct_responses: [{ pattern: 'true' }],   // only one correct answer supported
+    weighting: '1',
+    learner_response: 'true',
+    result: 'correct',
+    latency: endTime,
+    description: 'This is the question?'
 });
-``` 
+```
 
-#### Note: Updating an Interaction
-You only have to send the items that updated for an interaction, and don't have to resend the whole object like above.  One common mistake I've seen over the years, is developers take a shortcut and just keep re-posting unchanged information.  In some cases with interactions this results in SCORM Errors to be triggered because your attempting to align to objectives already posted.  So an efficiency here to limit the SCORM chatter would be to only update the items that have changed.
-
-#### Choice
-The order of short identifiers in the answer (pattern or response) is insignificant
-This is a lot like Sequence, but this is where they have distinction
-
+**Choice** — order of the short identifiers is *insignificant*.
 ```javascript
-SB.setInteraction({
-	id: '2',                                     // {String}
-	type: 'choice',                              // {String}
-	objectives: [                                // {Array}
-		{                                        // {Object}
-			id: '2_1'                            // {String}
-		}
-	],
-	timestamp: startTime,                        // {Object} date start
-	correct_responses: [                         // {Array} ** Only supports 10 patterns **
-		{                                        // {Object}
-			pattern: ["a","b"]                   // {Array} of short identifier types SPM: 10, max length of 36
-		}
-	],
-	weighting: '1',                              // {String}
-	learner_response: ["a","c"],                 // {Array}
-	result: 'incorrect',                         // {String} correct, incorrect, neutral
-	latency: endTime,                            // {Object} date end
-	description: 'Which choices would you pick?' // {String} question commonly
+scobot.setInteraction({
+    id: '2', type: 'choice',
+    objectives: [{ id: '2_1' }],
+    timestamp: startTime,
+    correct_responses: [{ pattern: ['a', 'b'] }],   // SPM: 10 patterns, ids max 36 chars
+    weighting: '1',
+    learner_response: ['a', 'c'],
+    result: 'incorrect',
+    latency: endTime,
+    description: 'Which choices would you pick?'
 });
-``` 
+```
 
-#### Matching
-
+**Sequencing** — order of the short identifiers *is* significant (this is the distinction from Choice).
 ```javascript
-SB.setInteraction({
-	id: '6',                                                // {String}
-	type: 'matching',                                       // {String}
-	objectives: [                                           // {Array}
-		{                                                   // {Object}
-			id: '6_1'                                       // {String}
-		}
-	],
-	timestamp: startTime,                                   // {Object} date start
-	correct_responses: [                                    // {Array}
-		{                                                   // {Object}
-			pattern: [                                      // {Array} ** Only supports 5 patterns **
-				["tile_1", "target_2"],                     // {Array} of {String} Short Identifiers SPM 10 with a max length of 36
-				["tile_2", "target_1"],
-				["tile_3", "target_3"]
-			]
-		}
-	],
-	weighting: '1',                                         // {String}
-	learner_response: [                                     // {Array}
-				["tile_1", "target_2"],                     // {Array} of {String}s
-				["tile_2", "target_1"],
-				["tile_3", "target_3"]
-			],
-	result: 'correct',                                      // {String} correct, incorrect, neutral
-	latency: endTime,                                       // {Object} date end (optional)
-	description: "Place these steps in the matching order." // {String} question commonly
+scobot.setInteraction({
+    id: '5', type: 'sequencing',
+    objectives: [{ id: '5_1' }],
+    timestamp: startTime,
+    correct_responses: [{ pattern: ['c', 'b', 'a'] }],   // SPM: 5 patterns, ids max 36 chars
+    weighting: '1',
+    learner_response: ['a', 'c', 'b'],
+    result: 'incorrect',
+    latency: endTime,
+    description: 'Place these options in order'
 });
-``` 
+```
 
-#### Sequencing
-The order of short identifiers in the answer (pattern or response) is significant
-
+**Matching**
 ```javascript
-SB.setInteraction({
-	id: '5',                                    // {String}
-	type: 'sequencing',                         // {String}
-	objectives: [                               // {Array}
-		{                                       // {Object}
-			id: '5_1'                           // {String}
-		}
-	],
-	timestamp: startTime,                       // {Object} date start
-	correct_responses: [                        // {Array} ** Only supports 5 patterns
-		{                                       // {Object}
-			pattern: ["c","b","a"]              // {Array} Short Identifiers SPM 10, max length 36
-		}
-	],
-	weighting: '1',                             // {String}
-	learner_response: ["a","c","b"],            // {Array}
-	result: 'incorrect',                        // {String} correct, incorrect, neutral
-	latency: endTime,                           // {Object} date end (optional)
-	description: 'Place these options in order' // {String}
+scobot.setInteraction({
+    id: '6', type: 'matching',
+    objectives: [{ id: '6_1' }],
+    timestamp: startTime,
+    correct_responses: [{
+        pattern: [                      // SPM: 5 patterns
+            ['tile_1', 'target_2'],
+            ['tile_2', 'target_1'],
+            ['tile_3', 'target_3']
+        ]
+    }],
+    weighting: '1',
+    learner_response: [
+        ['tile_1', 'target_2'],
+        ['tile_2', 'target_1'],
+        ['tile_3', 'target_3']
+    ],
+    result: 'correct',
+    latency: endTime,
+    description: 'Place these steps in the matching order.'
 });
-``` 
+```
 
-#### Fill In
-
+**Fill-In**
 ```javascript
-SB.setInteraction({
-	id: '3',                                       // {String}
-	type: 'fill-in',                               // {String}
-	objectives: [                                  // {Array}
-		{                                          // {Object}
-		   id: '3_1'                               // {String}
-		}
-	],
-	timestamp: startTime,                          // {Object} date start
-	correct_responses: [                           // {Array}
-		{                                          // {Object}
-		   pattern: {                              // {Object}
-			   case_matters: true,                 // {Boolean} (optional)
-			   order_matters: true,                // {Boolean} (optional)
-			   lang: 'en',                         // {String} 2 or 3 letter lang code (optional)
-			   words: ["car","automobile"]         // {Array} of {String}s
-			}
-		}
-	],
-	weighting: '1',                                // {String}
-	learner_response: {                            // {Object}
-		lang: 'en',                                // {String} 2 or 3 letter lang code
-		words:["car","automobile"]                 // {Array} of {String}s
-	},
-	result: 'correct',                             // {String} correct, incorrect, neutral
-	latency: endTime,                              // {Object} date end
-	description: 'Which choices would you pick?'   // {String} question commonly
+scobot.setInteraction({
+    id: '3', type: 'fill-in',
+    objectives: [{ id: '3_1' }],
+    timestamp: startTime,
+    correct_responses: [{
+        pattern: {
+            case_matters: true,       // optional
+            order_matters: true,      // optional
+            lang: 'en',                // optional, 2-3 letter code
+            words: ['car', 'automobile']
+        }
+    }],
+    weighting: '1',
+    learner_response: { lang: 'en', words: ['car', 'automobile'] },
+    result: 'correct',
+    latency: endTime,
+    description: 'Which choices would you pick?'
 });
-``` 
+```
 
-#### Long Fill In
-
+**Long Fill-In**
 ```javascript
-SB.setInteraction({
-	id: '4',                                               // {String}
-	type: 'long-fill-in',                                  // {String}
-	objectives: [                                          // {Array}
-		{                                                  // {Object}
-			id: '4_1'                                      // {String}
-		}
-	],
-	timestamp: startTime,                                  // {Object} date start
-	correct_responses: [                                   // {Array}
-		{                                                  // {Object}
-			pattern: {                                     // {Object}
-				lang: 'en',                                // {String} lang code (optional)
-				case_matters: false,                       // {Boolean} (optional)
-				text: "It's been a long day"               // {String}
-			}
-		}
-	],
-	weighting: '1',                                          // {String}
-	learner_response: {                                      // {Object}
-		lang: 'en',                                          // {String} lang code (optional)
-		text: "There was one, but it's been a long day."     // {String}
-	},
-	result: 'correct',                                       // {String} correct, incorrect, neutral
-	latency: endTime,                                        // {Object} date end (optional)
-	description: 'Which choices would you pick?'             // {String} question commonly
+scobot.setInteraction({
+    id: '4', type: 'long-fill-in',
+    objectives: [{ id: '4_1' }],
+    timestamp: startTime,
+    correct_responses: [{
+        pattern: { lang: 'en', case_matters: false, text: "It's been a long day" }
+    }],
+    weighting: '1',
+    learner_response: { lang: 'en', text: "There was one, but it's been a long day." },
+    result: 'correct',
+    latency: endTime,
+    description: 'Which choices would you pick?'
 });
-``` 
+```
+> SCORM 1.2 has no `long-fill-in` type — `setInteraction` silently downgrades it (and `other`) to `fill-in` when talking to a 1.2 API.
 
-#### Performance
-
+**Performance** — accepts step/value pairs, including numeric ranges per step.
 ```javascript
-SB.setInteraction({
-	id: '7',                                            // {String}
-	type: 'performance',                                // {String}
-	objectives: [                                       // {Array}
-		{                                               // {Object}
-			id: '7_1'                                   // {String}
-		}
-	],
-	timestamp: startTime,                               // {Object} date start
-	correct_responses:  [                               // {Array} Support for 5
-		{                                               // {Object}
-			pattern: {                                  // {Object}
- 				order_matters: false,                   // {Boolean}
-				answers: [                              // {Array} Up to 125 choice(10), literal(250)
-  					["step_1", {min: 5, max: 6}],       // {Array} that accepts {String} or {Object} number range
-					["step_2", "answer_1"],
- 	 	 	 	 	["step_3", "answer_3"]
- 	 	 	 	]
-			}
-		}
-	],
-	weighting: '1',                                     // {String}
-	learner_response: [                                 // {Array}
-		["step_1", "5.148"],
-		["step_2", "answer_1"],
-		["step_3", "answer_3"]
-	]
-	result: 'correct',                                  // {String} correct, incorrect, neutral
-	latency: endTime,                                   // {Object} date end (optional)
-	description: "Match some values and fill in a decimal."  // {String} question commonly
+scobot.setInteraction({
+    id: '7', type: 'performance',
+    objectives: [{ id: '7_1' }],
+    timestamp: startTime,
+    correct_responses: [{
+        pattern: {
+            order_matters: false,
+            answers: [                  // up to 125 choice-style, 250 literal
+                ['step_1', { min: 5, max: 6 }],
+                ['step_2', 'answer_1'],
+                ['step_3', 'answer_3']
+            ]
+        }
+    }],
+    weighting: '1',
+    learner_response: [
+        ['step_1', '5.148'],
+        ['step_2', 'answer_1'],
+        ['step_3', 'answer_3']
+    ],
+    result: 'correct',
+    latency: endTime,
+    description: 'Match some values and fill in a decimal.'
 });
-``` 
-#### Numeric
+```
 
+**Numeric**
 ```javascript
-SB.setInteraction({
-	id: '8',                                            // {String}
-	type: 'numeric',                                    // {String}
-	objectives: [                                       // {Array}
-		{                                               // {Object}
-			id: '8_1'                                   // {String}
-		}
-	],
-	timestamp: startTime,                               // {Object} date start
-	correct_responses:  [                               // {Array}
-		{                                               // {Object}
-			pattern: {                                  // {Object} number range, only one allowed
-  				min: 10,
-				max: 11
-			}
-		}
-	],
-	weighting: '1',                                     // {String}
-	learner_response: "10.5",                           // {String}
-	result: 'correct',                                  // {String} correct, incorrect, neutral
-	latency: endTime,                                   // {Object} date end (optional)
-	description: "Fill in a random decimal like 10.5."  // {String} question commonly
+scobot.setInteraction({
+    id: '8', type: 'numeric',
+    objectives: [{ id: '8_1' }],
+    timestamp: startTime,
+    correct_responses: [{ pattern: { min: 10, max: 11 } }],   // only one range allowed
+    weighting: '1',
+    learner_response: '10.5',
+    result: 'correct',
+    latency: endTime,
+    description: 'Fill in a random decimal like 10.5.'
 });
-``` 
+```
 
-#### LikeRT (Survey)
-
+**Likert** (survey-style)
 ```javascript
-SB.setInteraction({
-	id: '9',                                       // {String}
-	type: 'likert',                                // {String}
-	objectives: [                                  // {Array}
-		{                                          // {Object}
-			id: '9_1'                              // {String}
-		}
-	],
-	timestamp: startTime,                          // {Object} date start
-	correct_responses: [                           // {Array} ** Only supports 1 correct answer pattern
-		{                                          // {Object}
-			pattern: "strongly_agree"              // {String} SPM 10
-		}
-	],
-	weighting: '1',                                // {String}
-	learner_response: "strongly_agree",            // {String} a unique identifier for the group
-	result: 'correct',                             // {String} correct, incorrect, neutral
-	latency: endTime,                              // {Object} date end (optional)
-	description: "Do you like to answer surveys?"  // {String} question commonly
+scobot.setInteraction({
+    id: '9', type: 'likert',
+    objectives: [{ id: '9_1' }],
+    timestamp: startTime,
+    correct_responses: [{ pattern: 'strongly_agree' }],   // SPM: 1 pattern
+    weighting: '1',
+    learner_response: 'strongly_agree',
+    result: 'correct',
+    latency: endTime,
+    description: 'Do you like to answer surveys?'
 });
-``` 
+```
 
-#### Other
-
+**Other** — the escape hatch for anything that doesn't fit the above.
 ```javascript
-SB.setInteraction({
-	id: '10',                                             // {String}
-	type: 'other',                                        // {String}
-	objectives: [                                         // {Array}
-		{                                                 // {Object}
-			id: '10_1'                                    // {String}
-		}
-	],
-	timestamp: startTime,                                 // {Object} date start
-	correct_responses: [
-		{                                                 // {Object}
-			pattern: "Anything we want."                  // {String}
-		}
-	],		
-	weighting: '1',                                       // {String}
-	learner_response: "Anything we want.",                // {String}
-	result: 'correct',                                    // {String} correct, incorrect, neutral
-	latency: endTime,                                     // {Object} date end (optional)
-	description: "What is the 'other' interaction type?"  // {String} question commonly
+scobot.setInteraction({
+    id: '10', type: 'other',
+    objectives: [{ id: '10_1' }],
+    timestamp: startTime,
+    correct_responses: [{ pattern: 'Anything we want.' }],
+    weighting: '1',
+    learner_response: 'Anything we want.',
+    result: 'correct',
+    latency: endTime,
+    description: "What is the 'other' interaction type?"
 });
-``` 
+```
 
 ### Get Interaction
-The response of this will generate the object highlighted above.
+
+> **Restored in 5.2.0.**
 
 ```javascript
-SB.getInteraction('id'); // id {String} returns {Object} or 'false'
-``` 
+scobot.getInteraction('q1');   // -> decoded object, or 'false' if not found
+```
 
-### Progress
-Every time a objective is set this gets updated.  Its actively calculating the cmi.score.scaled, progress_measure, completion_status and success_status.  It will return back with a response object so if you have in your SCO Player that needs to reflect this information you can retrieve it.
-
-Your Scoring/Progress goals may differ from the ones I present.  You are completely open to adjust these to fit your needs.  In my approach completion status and success status are completely independent. Meaning you could be complete, but fail or incomplete and pass.
+Returns:
 
 ```javascript
-SB.getProgress(); // returns {Object}
-
 {
-	score_scaled: '0',               // 0 - 1 as a decimal
-	success_status: 'failed',        // or passed
-	completion_status: 'incomplete', // or completed
-	progress_measure: '0'            // 0 - 1 as a decimal
+    id, type,
+    learner_response,   // decoded back through decodeInteractionType()
+    result,
+    weight,              // note: reads cmi.interactions.N.weighting, but the key is "weight" here — not "weighting"
+    latency,             // '' on SCORM 1.2 (not exposed there)
+    timestamp,           // reads .time on 1.2, .timestamp on 2004
+    description          // '' on SCORM 1.2 (not exposed there)
 }
-``` 
+```
 
-### Commit
-You may need to call commit between page turns.  You may even have a interval in which you commit data to the LMS in the event of a network or power outage.  When you do this, you'll need to call:
+The `weighting` → `weight` field-name mismatch between what you *send* (`setInteraction`'s `data.weighting`) and what you *get back* (`getInteraction`'s `.weight`) is a real asymmetry in the source, not a typo in this doc — code against it accordingly.
 
-```javascript
-SB.commit();
-``` 
+Decoding is fully implemented for `true-false`, `choice`, `sequencing`, `matching`, `fill-in`, and `performance`; `numeric`, `likert`, `long-fill-in`, and `other` come back as their raw stored strings (no structured decode).
 
-### Suspend
-!! This is a terminating call !!
-This may be your default exit type.  But if you have a navigational option to let them save for later, this would be the method you'd want to call.
+> Reading interactions back is a SCORM 2004 feature. SCORM 1.2 is effectively write-only for `cmi.interactions` — most 1.2 LMSs won't let you read them, so treat `getInteraction()` as a 2004-era convenience, not a cross-version guarantee.
 
-```javascript
-SB.suspend();
-``` 
+---
 
-### Finish
-!! This is a terminating call !!
-This may be your default exit type.  But if you have a "Done" or "Submit" style button in your content you'd want to point it to this method.
+## Objectives — `setObjective` / `getObjective`
 
 ```javascript
-SB.finish();
-``` 
+scobot.setObjective({
+    id: '1_1',
+    score: { scaled: '0', raw: '0', min: '0', max: '1' },   // optional block — omit entirely to skip score
+    success_status: 'unknown',        // passed | failed | unknown
+    completion_status: 'not attempted', // completed | incomplete | not attempted
+    progress_measure: '0',
+    description: 'The answer is a true-false interaction'
+});
+```
 
-### Timeout
-!! This is a terminating call !!
-Timed session?  This is the method you'd want to call to end it.
+> **Unlike `setInteraction`, `setObjective` is NOT a partial-field API.** Only the `score` block is conditional (`if (data.score)`); `success_status`, `completion_status`, `progress_measure`, and `description` are written unconditionally on every call — omit one and SCOBot writes the string `"undefined"` into that CMI element. Always pass the full objective shape on every call, even when "updating."
+
+`getObjective(id)` reconstructs the object you passed, or returns `'false'` if the id doesn't exist:
 
 ```javascript
-SB.timeout();
-``` 
+scobot.getObjective('1_1');
+// -> { id, score: {scaled, raw, min, max}, success_status, completion_status, progress_measure, description }
+// -> 'false' if not found or not connected
+```
+
+### Progress measure maintenance (restored essence, 5.2.0)
+
+If you've declared totals via `setTotals` (below), `setObjective` automatically maintains `cmi.progress_measure` for you: every time you mark an objective `completion_status: 'completed'`, SCOBot recounts how many objectives are `completed` out of `settings.totalObjectives` and writes the ratio to `cmi.progress_measure`. You never compute this yourself — just call `setTotals` once, then `setObjective` per question.
+
+```javascript
+scobot.setTotals({ totalObjectives: '2', scoreMin: '0', scoreMax: '100' });
+scobot.setObjective({ id: 'obj1', completion_status: 'completed', /* ... */ });
+// cmi.progress_measure is now 0.5
+scobot.setObjective({ id: 'obj2', completion_status: 'completed', /* ... */ });
+// cmi.progress_measure is now 1
+```
+
+---
+
+## Scoring & status — `setTotals` / `gradeIt` / `updateStatus` / `happyEnding`
+
+Full walkthrough (including the 100%-gate consumer pattern) lives on [[Status-Scoring-and-Progress]]. Summary:
+
+### `setTotals(data)` — restored in 5.2.0
+
+Declare totals **once**, right after connecting, so SCOBot can manage scoring and progress on your behalf. This also flips on `SCOBotManagedStatus` internally, which `updateStatus()` checks at exit.
+
+```javascript
+scobot.setTotals({
+    totalInteractions: '3',
+    totalObjectives: '3',
+    scoreMin: '0',
+    scoreMax: '100'
+});
+```
+
+### `gradeIt()` — the completion gate restored in 5.2.0
+
+Derives `cmi.score.scaled` from raw/min/max, then gates `cmi.completion_status` against `completion_threshold` and `cmi.success_status` against `scaled_passing_score`:
+
+```javascript
+scobot.setvalue('cmi.score.raw', '90');   // gradeIt's input
+scobot.gradeIt();                          // -> 'true'
+```
+
+- **`score.scaled`** = `(raw - min) / (max - min)`, written to `cmi.score.scaled`. If `max === min`, scaled is forced to `1` (avoids a divide-by-zero).
+- **`completion_status`** — reads `cmi.progress_measure` from the CMI directly (falling back to the in-memory buffer only if the CMI hasn't been written yet, e.g. before any `setObjective` call), compares it against the effective `completion_threshold`, and sets `'completed'` or `'incomplete'`. Reading CMI first (rather than trusting the in-process buffer) matters on a *resumed* session where a new `SCOBot` instance never saw the prior session's `setObjective` calls — the persisted CMI value is the only authoritative source there.
+- **`success_status`** — compares the freshly-computed `scaled` against `scaled_passing_score` and sets `'passed'`/`'failed'`. Skipped (left alone) if `success_status` was already `'passed'`.
+
+`completion_threshold` honors an LMS-declared value: during `start()`, if `cmi.completion_threshold` is present and not `'false'`/`'-1'`, SCOBot writes it straight into the grading buffer `gradeIt()` reads — the course-authored default only applies when the LMS doesn't declare one. `scaled_passing_score` gets a similar look-up during `start()`, with an extra legacy conversion: if the LMS reports a value greater than `1` (a 0–100 scale some 1.2-era platforms use), SCOBot divides it down into a 0–1 decimal before use.
+
+### `updateStatus(ending)`
+
+Called internally by `finish()`/`timeout()` (with `ending = true`) — not usually something you call directly. If `SCOBotManagedStatus` is on (i.e., you called `setTotals`) and `doNotStatusUntilFinish` is set, this is where the buffered score/progress/status values actually get written to the CMI (deferred until exit — useful for platforms that re-launch graded content in review mode). Otherwise it fills in `success_status`/`completion_status` defaults from your configured option strings, but only where the LMS doesn't already have a real value set, and skips entirely if `happyEnding()` already ran (`happyEndingRequest` flag).
+
+### `happyEnding()`
+
+The blunt instrument: force `passed`, `completed`, and a 100% score in one call. Gated by the `happyEnding` option (default `true` — set it `false` to disable the method entirely, which the reference player does since it uses `gradeIt()` as its honest scoring path instead).
+
+```javascript
+scobot.happyEnding();   // -> 'true' | 'false'
+```
+
+If you're also using Objectives/Interactions, be aware `happyEnding()` and SCOBot's own scoring math can disagree — it's a shortcut for content that genuinely doesn't need graded scoring (a video, a presentation), not a substitute for `gradeIt()`.
+
+---
+
+## Session info
+
+```javascript
+scobot.getMode();                 // 'normal' | 'browse' | 'review' — captured by start()
+scobot.getEntry();                // '' | 'ab-initio' | 'resume' — restored in 5.2.0
+scobot.getSecondsFromStart();     // elapsed seconds since start(), 2-decimal round — restored in 5.2.0
+```
+
+`getMode()` is overridden at the `SCOBot` level — the `SCOBotBase` connector's own `getMode()` reads `API.mode`, a field that's never actually populated by the connector, so always call it on your `SCOBot` instance, not a bare `SCOBotBase`.
+
+Some LMSs don't report `cmi.entry` reliably. SCOBot compensates: if `entry` comes back empty *and* suspend data was successfully restored, it locally sets `entry` to `'resume'` so your content can trust `getEntry()` over the raw CMI value.
+
+### `isConnectionActive()` vs. `isLMSConnected()` — do not conflate
+
+These answer different questions and diverge after `terminate()`:
+
+- **`isConnectionActive()`** — is the session live *right now*? Backed by `API.isActive`, which flips `true` on a successful `initialize()` and back to `false` on `terminate()`. This is the guard every Content API method uses internally before writing.
+- **`isLMSConnected()`** — was an LMS API ever found? Backed by `API.connection`, set once during `init()`'s API search and never reset. It stays `true` even after the session terminates — useful for "should I show LMS-only UI at all," not "can I write right now."
+
+Full connector-level surface (`checkLatency()`, `debug()`, `isBadValue()`/`trueRound()` as public prototype helpers, etc.) lives on [[Utility-Methods]].
+
+---
+
+## Comments
+
+Full API (including the 4.x auto-timestamp signature change and the Moodle instructor-feedback flow) is on [[The-Comments-API]]. Quick reference:
+
+```javascript
+scobot.getCommentsFromLMS();          // -> [{comment, location, timestamp}] or 'false'
+scobot.getCommentsFromLearner();      // -> [{comment, location, timestamp}] or []
+scobot.addLearnerComment('Great course!', 'page_5');   // location is optional, timestamp is automatic
+```
+
+`start()` also pulls LMS comments automatically and fires a `comments_lms` event (below) if any exist — you don't have to call `getCommentsFromLMS()` yourself just to know whether there's something to show.
+
+---
+
+## Events
+
+SCOBot fires DOM-style custom events via `SCOBotUtil.addEvent`/`triggerEvent`. Every event below is a real `triggerEvent` call site, verified against source — nothing here is aspirational:
+
+```javascript
+SCOBotUtil.addEvent(scobot, 'load', (e) => {
+    // initSCO() succeeded — safe to start rendering content now
+});
+```
+
+| Event | Fired from | Payload | Notes |
+|---|---|---|---|
+| `load` | `initSCO()` | — | The primary "safe to begin" signal. Fires only after `initialize()` reports connected. |
+| `unload` | `exitSCO()` | — | Fires before the terminating call (`finish`/`suspend`/`timeout`) runs — your last chance to wrap up. |
+| `resume` | `start()` | `{ suspend_data }` | Fires when a prior session's suspend data was found and successfully parsed. |
+| `comments_lms` | `start()` | `{ data }` | Fires when `getCommentsFromLMS()` (run automatically during `start()`) returns anything other than `'false'`. |
+| `exception` | `initSCO()` | `{ error }` | Fires when `initialize()` fails — the LMS API couldn't be reached or didn't report success. |
+| `nolms` | `SCOBotBase.init()` | `{ msg }` | Fires ~1 second after construction if no LMS API could be located at all (and `use_standalone` isn't rescuing it). |
+| `terminated` | `terminate()` | — | Low-level connector event; fires after a successful terminate call. |
+| `getvalue` / `setvalue` | every `getvalue()` / `setvalue()` call | `{ n, v, error: {code, message, diagnostic} }` | Chatty — useful for a debug/trace log, not for normal content flow. |
+| `StoreData` | the standalone mock API | (mock-specific) | Only fires when `use_standalone: true` and no real LMS was found — rebroadcast from the mock so you can observe local persistence. |
+
+---
+
+## Config reference
+
+The full merged option surface for `new SCOBot(options)` — connector layer first, then the Content API layer on top of it.
+
+### Connector options (`SCOBotBase`)
+
+| Option | Default | Notes |
+|---|---|---|
+| `debug` | `false` | Enables console logging via `debug(msg, lvl)` (levels: 1 error, 2 warn, 3 info, 4 log). |
+| `throw_alerts` | `false` | Accepted but currently a no-op — nothing in source reads it. |
+| `prefix` | `'SCOBotBase'` | Log-line prefix. **Not** auto-changed to `'SCOBot'` by the Content API layer — pass `{ prefix: 'SCOBot' }` explicitly if you want that (the reference player does). |
+| `exit_type` | `''` | `suspend` \| `finish` \| `timeout`. Empty/unrecognized falls through to `suspend()` in `exitSCO()`. |
+| `success_status` | `''` | Default fill-in value `updateStatus()` uses if the LMS has no real value yet. |
+| `use_standalone` | `false` | If no LMS API is found, fail over to the built-in mock (`SCOBot_API_1484_11`) with `localStorage` persistence instead of failing outright. |
+| `time_type` | `'UTC'` | `UTC` \| `GMT` \| `''`. Affects interaction timestamp formatting. |
+| `cmi` | `null` | Pass a pre-seeded runtime object into the mock API for non-LMS testing. |
+
+### Content API options (`SCOBot` — `scoBotDefaults`)
+
+| Option | Default | Notes |
+|---|---|---|
+| `interaction_mode` | `'state'` | `'state'` updates an interaction by id in place; `'journaled'` always appends a new entry (history). SCORM 1.2 always behaves as journaled regardless of this setting. |
+| `launch_data_type` | `'querystring'` | `'querystring'` (spec-standard) or `'json'` — how `cmi.launch_data` gets parsed into `settings.launch_data`. |
+| `initiate_timer` | `true` | Reserved for `max_time_allowed` timer management. |
+| `scorm_strict` | `true` | Intended to truncate values exceeding common LMS length limits. |
+| `scorm_edition` | `'3rd'` | SCORM 2004 edition hint. |
+| `scorm_status_persist` | `'success_status'` | On SCORM 1.2, controls whether `updateStatus()` treats `completion_status` as the persisted value in the collapsed `lesson_status` field. |
+| `useJSONSuspendData` | `true` | `JSON.stringify`/`parse` the suspend-data object. Turn off only if you manage the shape entirely yourself. |
+| `suspend_data` | `{ pages: [] }` | The live suspend-data object; see [[Suspend-Data-and-Compression]]. |
+| `base64` | **`false`** | Legacy `atob`/`btoa` obfuscation. Default flipped to `false` in 5.x (`compression` is preferred). |
+| `compression` | `false` | `lz-string`-compress `cmi.suspend_data`. |
+| `happyEnding` | `true` | Gates whether `happyEnding()` is callable. |
+| `doNotStatusUntilFinish` | `false` | Defer score/status writes until `finish()`/`timeout()` instead of writing as you go. |
+| `sequencing.nav.request` | `'_none_'` | If set to a real SCORM 2004 navigation request, `finish()` writes it to `adl.nav.request` before terminating. |
+| `scaled_passing_score` | `0.7` | Input to `gradeIt()`'s success calculation; overridable by an LMS-declared `cmi.scaled_passing_score`. |
+| `completion_threshold` | `0` | Input to `gradeIt()`'s completion gate; overridable by an LMS-declared `cmi.completion_threshold`. |
+| `max_time_allowed` | `''` | Captured from `cmi.max_time_allowed` during `start()`. |
+
+---
+
+## Related pages
+
+- [[Lifecycle-and-Sessions]] — the full initSCO/start/exit call graph and `cmi.exit` semantics
+- [[Suspend-Data-and-Compression]] — the `{pages:[]}` model, compression, and size limits
+- [[Status-Scoring-and-Progress]] — the totals → objectives → gradeIt pipeline in depth
+- [[The-Comments-API]] — LMS/learner comments and the Moodle instructor-feedback flow
+- [[Utility-Methods]] — the connector-level surface: latency, debug, and internal helpers
+- [Axiom SCOBot Player 2 Integration Guide](https://github.com/cybercussion/axiom/blob/scobot-player2/SCOBot_README.md) — worked example
