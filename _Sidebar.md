@@ -2,12 +2,12 @@
 
 **Getting Started**
 * [[Quick-Start]]
-* [[Using-SCOBot-with-AngularJS-and-Angular-2|Frameworks & Modules]]
-* [[Editing-the-QUnit-tests|Testing (vitest)]]
-* [[What's-SCOBot-doing-exactly?|What's SCOBot doing?]]
+* [[Frameworks & Modules|Using-SCOBot-with-AngularJS-and-Angular-2]]
+* [[Testing (vitest)|Editing-the-QUnit-tests]]
+* [[What's SCOBot doing?|What's-SCOBot-doing-exactly?]]
 
 **API**
-* [[SCORM-SCOBot-Documentation|Core Reference]]
+* [[Core Reference|SCORM-SCOBot-Documentation]]
 * [[Lifecycle-and-Sessions]]
 * [[The-Comments-API]]
 * [[Status-Scoring-and-Progress]]
@@ -15,10 +15,10 @@
 * [[Utility-Methods]]
 
 **SCORM Knowledge**
-* [[SCORM-2004-Content-Aggregation-Model|CAM]]
-* [[SCORM-Modes,-Credit-&-Behaviors|Modes, Credit & Behaviors]]
-* [[Developing-for-SCORM-2004,-but-rolling-back-to-SCORM-1.2|2004 → 1.2 Rollback]]
-* [[Single-Pages-Managed-by-LMS-Navigation|Single Pages / LMS Nav]]
+* [[CAM|SCORM-2004-Content-Aggregation-Model]]
+* [[Modes, Credit & Behaviors|SCORM-Modes,-Credit-&-Behaviors]]
+* [[2004 → 1.2 Rollback|Developing-for-SCORM-2004,-but-rolling-back-to-SCORM-1.2]]
+* [[Single Pages / LMS Nav|Single-Pages-Managed-by-LMS-Navigation]]
 * [[Is-SCORM-Secure?]]
 
 **Troubleshooting**
@@ -33,4 +33,4 @@
 * [[The-Anti-Library]]
 * [[Instructional-Design-Planning]]
 * [[Elearning-Titles-and-Responsibilities]]
-* [[SCOBot-removal-of-jQuery-dependency-(Audit)-for-Version-4.0.0|jQuery Audit (2014)]]
+* [[jQuery Audit (2014)|SCOBot-removal-of-jQuery-dependency-(Audit)-for-Version-4.0.0]]

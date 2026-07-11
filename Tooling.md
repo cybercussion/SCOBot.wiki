@@ -2,7 +2,7 @@ Building a production SCORM course means more than writing code. You integrate S
 
 ## SCOBot Packager
 
-[The Packager](https://cybercussion.com/scobot/packager) is a Rust-based tool available for macOS, Linux, and Windows. It bundles your course content and previews it against real SCORM Runtime APIs, locally—no LMS account or upload cycle required to see your [[Quick-Start|SCOBot integration]] running.
+[The Packager](https://cybercussion.com/scobot/packager) is a Rust-based tool available for macOS, Linux, and Windows. It bundles your course content and previews it against real SCORM Runtime APIs, locally—no LMS account or upload cycle required to see your [[SCOBot integration|Quick-Start]] running.
 
 ## The LMS
 
@@ -13,8 +13,8 @@ Building a production SCORM course means more than writing code. You integrate S
 The [axiom scobot-player2 branch](https://github.com/cybercussion/axiom/tree/scobot-player2) is a complete example of how to wire SCOBot into a real learning environment end-to-end:
 
 - **Schema-validated content.** Run `npm run scorm` in the player repo to build course packages. The packager validates the course content (`data/scobot.json`) against the project's JSON Schemas with Ajv and refuses to zip the package if validation fails. The generated `imsmanifest.xml` references the ADL/IMS schemas, but the manifest itself is not XSD-validated by the toolchain.
-- **Conversational authoring.** [AUTHORING.md](https://github.com/cybercussion/axiom/blob/scobot-player2/AUTHORING.md) is the player's page-authoring contract: describe a page to any coding agent, get schema-validated JSON with a human-confirmed answer key. The SCORM integration itself is walked through in [SCOBot_README.md](https://github.com/cybercussion/axiom/blob/scobot-player2/SCOBot_README.md) (the [[SCORM-SCOBot-Documentation|Content API]] in a real consumer).
-- **Real patterns for [[Lifecycle-and-Sessions|lifecycle management]] and [[Status-Scoring-and-Progress|scoring logic]].** The player demonstrates course launch, learner resume, question interactions, per-question objective tracking, and completion gating.
+- **Conversational authoring.** [AUTHORING.md](https://github.com/cybercussion/axiom/blob/scobot-player2/AUTHORING.md) is the player's page-authoring contract: describe a page to any coding agent, get schema-validated JSON with a human-confirmed answer key. The SCORM integration itself is walked through in [SCOBot_README.md](https://github.com/cybercussion/axiom/blob/scobot-player2/SCOBot_README.md) (the [[Content API|SCORM-SCOBot-Documentation]] in a real consumer).
+- **Real patterns for [[lifecycle management|Lifecycle-and-Sessions]] and [[scoring logic|Status-Scoring-and-Progress]].** The player demonstrates course launch, learner resume, question interactions, per-question objective tracking, and completion gating.
 
 Use this as your reference implementation when building your own SCOBot integration.
 

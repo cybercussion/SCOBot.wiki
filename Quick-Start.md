@@ -1,6 +1,6 @@
 All the configuration, all the APIs, all the docs = fatigue. Totally get it.
 
-Bypassing the full [[SCORM-SCOBot-Documentation|core reference]], this is as lean as it gets — the same sequence the [npm README](https://github.com/cybercussion/SCOBot#readme)'s quick start walks through, condensed.
+Bypassing the full [[core reference|SCORM-SCOBot-Documentation]], this is as lean as it gets — the same sequence the [npm README](https://github.com/cybercussion/SCOBot#readme)'s quick start walks through, condensed.
 
 ## 1. Install
 
@@ -12,7 +12,7 @@ npm install @cybercussion/scobot
 import { SCOBot } from '@cybercussion/scobot';
 ```
 
-No bundler? See [[Using-SCOBot-with-AngularJS-and-Angular-2|Using SCOBot with Frameworks & Modules]] for native `<script type="module">`, import maps, and the UMD script-tag fallback.
+No bundler? See [[Using SCOBot with Frameworks & Modules|Using-SCOBot-with-AngularJS-and-Angular-2]] for native `<script type="module">`, import maps, and the UMD script-tag fallback.
 
 ## 2. Initialize and connect
 
@@ -110,7 +110,7 @@ Both transparently bridge SCORM 1.2 ↔ 2004 syntax — see [[SCORM-SCOBot-Docum
 
 ## No LMS handy? Develop against the standalone mock
 
-`use_standalone: true` (already set above) fails over to SCOBot's built-in mock LMS — same `SCOBot_API_1484_11` mock the test suite uses (see [[Editing-the-QUnit-tests|Testing SCOBot (vitest)]]) — persisting everything to `localStorage` under the key `SCOBot_Mock_Data`. Everything in steps 2–6 behaves identically against it: `initSCO()`, `commit()`, bookmarking, interactions, the works. This is the fastest dev loop — no LMS, no package, no upload, just a browser tab and a refresh.
+`use_standalone: true` (already set above) fails over to SCOBot's built-in mock LMS — same `SCOBot_API_1484_11` mock the test suite uses (see [[Testing SCOBot (vitest)|Editing-the-QUnit-tests]]) — persisting everything to `localStorage` under the key `SCOBot_Mock_Data`. Everything in steps 2–6 behaves identically against it: `initSCO()`, `commit()`, bookmarking, interactions, the works. This is the fastest dev loop — no LMS, no package, no upload, just a browser tab and a refresh.
 
 ## UMD (script tag, no build step)
 
@@ -135,6 +135,6 @@ Both transparently bridge SCORM 1.2 ↔ 2004 syntax — see [[SCORM-SCOBot-Docum
 ## Related pages
 
 - [[SCORM-SCOBot-Documentation]] — the full Content API reference
-- [[Using-SCOBot-with-AngularJS-and-Angular-2|Using SCOBot with Frameworks & Modules]] — ESM, import maps, and framework wrapping
-- [[Editing-the-QUnit-tests|Testing SCOBot (vitest)]] — the mock APIs and how the test suite runs
+- [[Using SCOBot with Frameworks & Modules|Using-SCOBot-with-AngularJS-and-Angular-2]] — ESM, import maps, and framework wrapping
+- [[Testing SCOBot (vitest)|Editing-the-QUnit-tests]] — the mock APIs and how the test suite runs
 - [[Lifecycle-and-Sessions]] · [[Status-Scoring-and-Progress]] · [[Suspend-Data-and-Compression]] — the mechanics behind steps 2, 3/6, and 4 above

@@ -18,7 +18,7 @@ import { SCOBot } from '@cybercussion/scobot';
 
 ## What the Content API actually buys you
 
-SCOBot sits on top of the raw SCORM 1.2/2004 Runtime API and trades `cmi.*` string plumbing for a purpose-built surface: `setBookmark`/`setSuspendDataByPageID` for resume state, `setInteraction`/`setObjective` for question-level tracking, and `setTotals`/`gradeIt` to derive score and completion — while still bridging SCORM 1.2 and 2004 underneath so your content code doesn't fork by version. Two things worth knowing before you write a line of code: every value the Runtime API accepts is a **string** (`scobot.setvalue('cmi.score.raw', String(90))`, not `90` — and that rule reaches into every Content API call above too), and you don't need an LMS on hand to develop against it — `use_standalone: true` fails over to a built-in mock LMS backed by `localStorage`, so `initSCO()`, bookmarking, interactions, and grading all work from a bare browser tab. Start with [[Quick-Start]] for the five-step walkthrough, or [[SCORM-SCOBot-Documentation|the full reference]] for everything else.
+SCOBot sits on top of the raw SCORM 1.2/2004 Runtime API and trades `cmi.*` string plumbing for a purpose-built surface: `setBookmark`/`setSuspendDataByPageID` for resume state, `setInteraction`/`setObjective` for question-level tracking, and `setTotals`/`gradeIt` to derive score and completion — while still bridging SCORM 1.2 and 2004 underneath so your content code doesn't fork by version. Two things worth knowing before you write a line of code: every value the Runtime API accepts is a **string** (`scobot.setvalue('cmi.score.raw', String(90))`, not `90` — and that rule reaches into every Content API call above too), and you don't need an LMS on hand to develop against it — `use_standalone: true` fails over to a built-in mock LMS backed by `localStorage`, so `initSCO()`, bookmarking, interactions, and grading all work from a bare browser tab. Start with [[Quick-Start]] for the five-step walkthrough, or [[the full reference|SCORM-SCOBot-Documentation]] for everything else.
 
 > Looking for the LMS side of the equation — an actual Runtime API to test against? Head to [scobot.cybercussion.com](https://scobot.cybercussion.com).
 
@@ -28,12 +28,12 @@ SCOBot sits on top of the raw SCORM 1.2/2004 Runtime API and trades `cmi.*` stri
 
 ### Getting Started
 * [[Quick-Start]] — npm install to a working SCO in five steps
-* [[Using-SCOBot-with-AngularJS-and-Angular-2|Using SCOBot with Frameworks & Modules]] — ESM, import maps, and framework wrapping
-* [[Editing-the-QUnit-tests|Testing SCOBot (vitest)]] — how the test suite runs, and the mock APIs it runs against
-* [[What's-SCOBot-doing-exactly?|What's SCOBot doing, exactly?]] — the 5.x feature pillars, high level
+* [[Using SCOBot with Frameworks & Modules|Using-SCOBot-with-AngularJS-and-Angular-2]] — ESM, import maps, and framework wrapping
+* [[Testing SCOBot (vitest)|Editing-the-QUnit-tests]] — how the test suite runs, and the mock APIs it runs against
+* [[What's SCOBot doing, exactly?|What's-SCOBot-doing-exactly?]] — the 5.x feature pillars, high level
 
 ### API Reference
-* [[SCORM-SCOBot-Documentation|Core API Reference]] — the full Content API: install, options, lifecycle, data access, scoring
+* [[Core API Reference|SCORM-SCOBot-Documentation]] — the full Content API: install, options, lifecycle, data access, scoring
 * [[Lifecycle-and-Sessions]] — initSCO, start, exitSCO, resume, and `cmi.exit` routing
 * [[The-Comments-API]] — learner comments and LMS instructor feedback
 * [[Status-Scoring-and-Progress]] — setTotals, setObjective, gradeIt, updateStatus, happyEnding
@@ -59,7 +59,7 @@ SCOBot sits on top of the raw SCORM 1.2/2004 Runtime API and trades `cmi.*` stri
 * [[The-Anti-Library]] — do you even need a library for this content?
 * [[Instructional-Design-Planning]] — scoring approach and planning, for non-developers
 * [[Elearning-Titles-and-Responsibilities]] — where the roles blur on an e-learning project
-* [[SCOBot-removal-of-jQuery-dependency-(Audit)-for-Version-4.0.0|jQuery Dependency Removal Audit (4.0.0)]] — historical, 2014
+* [[jQuery Dependency Removal Audit (4.0.0)|SCOBot-removal-of-jQuery-dependency-(Audit)-for-Version-4.0.0]] — historical, 2014
 
 ***
 
