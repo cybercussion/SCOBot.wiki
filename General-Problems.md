@@ -26,10 +26,10 @@ Workaround:
 e.preventDefault(); // in button click function/event
 ```
 ### Flash course in a SCO data not saving
-Seen on an LMS running HTTPS/SSL, reported on IE8. There are documented issues with cache headers in this situation — the fix is to correct the server's headers. See [no-cache issue via HTTPS/SSL](http://helpx.adobe.com/flash-player/kb/flash-player-issues-secure-sockets.html#main_Data_Lloading_fails_when_using_a_no_cache_header_Pragma).
+Seen on an LMS running HTTPS/SSL, reported on IE8. There are documented issues with cache headers in this situation — the fix is to correct the server's headers. See [no-cache issue via HTTPS/SSL](http://helpx.adobe.com/flash-player/kb/flash-player-issues-secure-sockets.html#main_Data_Lloading_fails_when_using_a_no_cache_header_Pragma). (Early-2010s, IE8/Flash — Flash is EOL since Dec 2020 and IE retired in 2022; kept for the archaeology.)
 
 ### Flash movie misbehaving in IE 11
-[ActiveX Filtering](http://ie.microsoft.com/testdrive/browser/activexfiltering/about.html) can prevent it from working. More [here](http://www.infoworld.com/article/2609519/microsoft-windows/ie11-leaves-flash-media-hanging-on-youtube--more-major-sites.html).
+[ActiveX Filtering](http://ie.microsoft.com/testdrive/browser/activexfiltering/about.html) can prevent it from working. More [here](http://www.infoworld.com/article/2609519/microsoft-windows/ie11-leaves-flash-media-hanging-on-youtube--more-major-sites.html). (2016-era; Flash is EOL since Dec 2020 and IE11 retired in 2022 — archival.)
 
 ### `<body>` events reliability bug
 Certain legacy Mozilla deployments had trouble firing the `unload` event reliably on the `body` tag. SCOBot shifts this to `window` instead (`document` for IE8 reliability), managed through SCOBotUtil.js and baked in if you use the full SCOBot package. This is a fairly common issue across other libraries too.

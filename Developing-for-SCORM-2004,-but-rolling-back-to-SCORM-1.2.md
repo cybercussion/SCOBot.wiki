@@ -6,7 +6,7 @@ There are a number of differences between the SCORM 1.2 and 2004 specs. The big 
 
 Most of the SCORM 1.2 spec is optional. If you're only recording session time, total time, light scoring, and a status of pass/fail/complete/incomplete, you should be safe. But if you're using Objectives, Interactions, or student data/preferences, the LMS may not support them.
 
-There are also character limits to consider. Suspend data drops from 64K characters to 4096. Bookmarking goes from 1000 to 100. You lose the ability to *read* interactions back — you're essentially just posting them with no way to retrieve stored data. One glaring gap: SCORM 1.2 has no `description` field for objectives or interactions, so the context behind them is lost. You'll know the student interacted with something, and have latency and a result, but the actual answer means nothing on its own — "a" is just "a," "t" for true, but true about what? SCORM 2004 fixed this.
+There are also character limits to consider. Suspend data drops from 64K characters to 4096. Bookmarking goes from 1000 to 255. You lose the ability to *read* interactions back — you're essentially just posting them with no way to retrieve stored data. One glaring gap: SCORM 1.2 has no `description` field for objectives or interactions, so the context behind them is lost. You'll know the student interacted with something, and have latency and a result, but the actual answer means nothing on its own — "a" is just "a," "t" for true, but true about what? SCORM 2004 fixed this.
 
 Success Status and Completion Status roll up into a single Lesson Status in 1.2 — passed, failed, complete, or incomplete — which leaves some LMSs unable to mark the SCO "completed." Mileage varies here, and it's a well-known, widely reported issue.
 
@@ -31,7 +31,7 @@ That's why some platforms seem to ignore `cmi.core.exit` types. If you set `'sus
 
 ### Location (Bookmarking)
 
-* SCORM 1.2 uses `cmi.core.lesson_location`, reduced to 100 characters vs. 1000 in SCORM 2004.
+* SCORM 1.2 uses `cmi.core.lesson_location` (a `CMIString255`), reduced to 255 characters vs. 1000 in SCORM 2004.
 
 ### Max Time Allowed (part of student data)
 

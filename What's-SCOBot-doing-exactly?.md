@@ -9,7 +9,7 @@ SCOBot 5.2.1 is an ES6 class-based Content API (`import { SCOBot } from '@cyberc
 
 Plus the load-bearing detail work underneath all four:
 
-* Auto-initializes on `window` load and auto-exits on `beforeunload`/`unload` — you don't have to wire that up yourself, though you can call `initSCO()`/`exitSCO()` explicitly if you need finer control.
+* Auto-initializes on `window` load and auto-exits on `beforeunload`/`unload` — you don't have to wire that up yourself, though you can call `initSCO()`/`exitSCO()` explicitly if you need finer control. (Heads up: `unload`/`beforeunload` have grown unreliable on mobile browsers thanks to bfcache and the Page Lifecycle API — where the host LMS allows it, don't lean on them alone for exit-critical saves.)
 * Evaluates the very first time you enter the SCO, or subsequent times based on entry and suspend data.
 * Warns (via `debug`) when you're pushing suspend data past the SCORM-version character limit, which the LMS itself may or may not enforce.
 * `debug(msg, lvl)` is callable — both an internal logging channel and a public method you can use yourself. See [[How-to-Debug]].

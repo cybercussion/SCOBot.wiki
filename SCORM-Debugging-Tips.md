@@ -22,6 +22,8 @@ You can forget to commit the student's attempt, or a bad network connection can 
 
 SCOBot's `debug` boolean increases logging when needed — it can saturate the console fast, so use it deliberately.
 
+For a repeatable harness away from the LMS, construct SCOBot with `use_standalone: true` to run your calls against the in-memory mock runtime instead of hunting for a real one — see [[Tooling]].
+
 ## Technical Support
 Once you have definitive proof your content isn't the issue, take it to the LMS's technical staff. SCORM's been around since 2001 (AICC even earlier), and a large share of content only needs the "I was here" level of support — a status, maybe a score, and an exit. Richer interactivity and data tracking start stressing the LMS Runtime implementation, and results vary widely by platform, since each one competes on different features that aren't always the SCORM Runtime API. That's part of why SCORM gets used as a marketing checkbox by some and dismissed as a buzzword by others.
 

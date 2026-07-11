@@ -30,7 +30,7 @@ Note: open `imsmanifest.xml` itself to see the actual XML formatting — this li
         * **Default** – Points to your default organization identifier.
         * **Organization**
             * **Identifier** – Unique ID within the manifest. When doing this by hand, I typically follow an `ORG-000`, `ORG-001` convention for readability.
-            * **Adlseq:objectiveGlobalToSystem** (optional) – Defaults to true.
+            * **Adlseq:objectivesGlobalToSystem** (optional) – Defaults to true.
             * **Title** – 200-character limit for this tier's title.
                 * **Item** – Can nest many levels, typically mirroring your table-of-contents structure; appears 0 or more times. If you have one or more SCOs at this level, add them here.
                     * **Identifier** – Your own internal SCO ID, e.g. `ACT-000`, `ACT-001`.
@@ -38,7 +38,7 @@ Note: open `imsmanifest.xml` itself to see the actual XML formatting — this li
                     * **Isvisible** (optional) – Defaults to true; set false to hide it from the structure.
                     * **Parameters** (optional) – `?name=value&#038;state=WA` format, pushed into the SCO's launching file, 1000-character limit. Use it to pass a theme, grade, or other values that change the SCO's look or behavior. `&#038;` is the entity for an ampersand — a raw `&` breaks the XML markup.
                     * **Structure** (optional) – Defaults to hierarchical, 200-character limit.
-                    * **Adlseq:objectiveGlobalToSystem** (optional) – Defaults to true.
+                    * **Adlseq:objectivesGlobalToSystem** (optional) – Defaults to true.
                     * **Title** – 200-character limit for the SCO's title.
                     * _Advanced optional values at this level also include Launch Data, completion threshold, scaled passing score, time limit, time limit action, and attempt limit — covered later._
     * **Resources**

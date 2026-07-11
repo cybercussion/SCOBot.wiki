@@ -1,7 +1,7 @@
 ![Production Bubbles](https://cybercussion.com/css/img/production-bubbles.png)
 E-learning touches Instruction, Curriculum, Multimedia, Compliance, Accessibility, and more. The size and number of those bubbles shifts depending on your project, staff, and skillsets.
 
-Off-the-shelf tools let people build single- or multi-page content without technical staff, but come with limitations — often deploying to Adobe Flash (a dead end if mobile is on your roadmap) or mobile-only (leaving your LMS unable to tell desktop-ready material from mobile-ready). Audit these tools for whether they meet your academic requirements and deliver a real return on investment.
+Off-the-shelf tools let people build single- or multi-page content without technical staff, but come with limitations — often deploying to Adobe Flash (a dead end — Flash has been EOL since Dec 2020, and doubly so if mobile is on your roadmap) or mobile-only (leaving your LMS unable to tell desktop-ready material from mobile-ready). Audit these tools for whether they meet your academic requirements and deliver a real return on investment.
 
 Another approach: curriculum trainers or instructors write up requirements, and it falls to a data-entry role to populate the content. That can also fall to custom development requiring technical staff for UI work and other logic or service-based programming — or you may offload the whole thing to an external vendor.
 
