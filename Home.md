@@ -65,11 +65,9 @@ SCOBot sits on top of the raw SCORM 1.2/2004 Runtime API and trades `cmi.*` stri
 
 ## SCORM Support/Guidance links
 * [SCOBot SCORM Standards Breakdown](http://bit.ly/2BunXpZ)
-* [ADL SCORM 2004 3rd Edition](http://www.adlnet.gov/capabilities/scorm/scorm-2004-3rd#tab-resources)
 * [Claude Oystn](http://www.scribd.com/doc/59315414/SCORM-Interactions)
 * [Visual Guide SCORM 1.2 & 2004](http://bit.ly/zKxBFr)
 * [SCORM Poster](http://scorm.com/wp-content/assets/scorm_ref_poster/RusticiSCORMPoster.pdf)  Please note: at the time I linked this there are some discrepancies in this document.
 * [Brandon Bradley's XMind Diagram](http://www.xmind.net/share/brandonbradley/xmind-421310/)
 * [Gist example: CMI Object Post session](https://gist.github.com/4675334)
 * [LMS Runtime](http://scorm.com/scorm-explained/technical-scorm/run-time/)
-* [Test Wrapper](http://www.ostyn.com/standards/scorm/samples/scorm2004testwrapwrap.htm)
