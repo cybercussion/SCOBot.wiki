@@ -13,8 +13,8 @@ Building a production SCORM course means more than writing code. You integrate S
 The [axiom scobot-player2 branch](https://github.com/cybercussion/axiom/tree/scobot-player2) is a complete example of how to wire SCOBot into a real learning environment end-to-end:
 
 - **Schema-validated content.** Run `npm run scorm` in the player repo to build course packages. The packager validates the course content (`data/scobot.json`) against the project's JSON Schemas with Ajv and refuses to zip the package if validation fails. The generated `imsmanifest.xml` references the ADL/IMS schemas, but the manifest itself is not XSD-validated by the toolchain.
-- **Conversational authoring guide.** The [AUTHORING.md](https://github.com/cybercussion/axiom/blob/scobot-player2/AUTHORING.md) walks through the [[SCORM-SCOBot-Documentation|Content API]] feature by feature with working code examples pulled directly from the player. No abstract cookbook—just follow the narrative and learn by doing.
-- **Real patterns for [[Lifecycle-and-Sessions|lifecycle management]] and [[Status-Scoring-and-Progress|scoring logic]].** The player demonstrates how to handle course launch, learner resume, question interactions, objective tracking, and completion exactly as production courses require.
+- **Conversational authoring.** [AUTHORING.md](https://github.com/cybercussion/axiom/blob/scobot-player2/AUTHORING.md) is the player's page-authoring contract: describe a page to any coding agent, get schema-validated JSON with a human-confirmed answer key. The SCORM integration itself is walked through in [SCOBot_README.md](https://github.com/cybercussion/axiom/blob/scobot-player2/SCOBot_README.md) (the [[SCORM-SCOBot-Documentation|Content API]] in a real consumer).
+- **Real patterns for [[Lifecycle-and-Sessions|lifecycle management]] and [[Status-Scoring-and-Progress|scoring logic]].** The player demonstrates course launch, learner resume, question interactions, per-question objective tracking, and completion gating.
 
 Use this as your reference implementation when building your own SCOBot integration.
 
