@@ -55,7 +55,7 @@ const scobot = new SCOBot({
     compression: true,        // lz-string-compress cmi.suspend_data
     exit_type: 'suspend',     // suspend | finish | timeout — routes exitSCO()
     scaled_passing_score: 0.7,
-    completion_threshold: 1
+    completion_threshold: 1   // set conditionally in real courses — see [[Status-Scoring-and-Progress]]
 });
 ```
 
@@ -71,7 +71,7 @@ The full merged option surface (both layers, since `new SCOBot(options)` is what
 - **`base64`** (default `false`) — legacy `atob`/`btoa` obfuscation of suspend data. Off by default in 5.x; `compression` is the modern path. Don't combine both — `start()` checks `compression` first, then `base64`, then falls through to a plain `encodeURIComponent`.
 - **`happyEnding`** (default `true`) — gates whether `happyEnding()` (below) is allowed to run at all.
 - **`exit_type`** (default `''`, inherited from `SCOBotBase`) — `exitSCO()` switches on this to decide `finish()` / `suspend()` / `timeout()`; anything unrecognized (including the default empty string) falls through to `suspend()` as a safety default.
-- **`scaled_passing_score`** (default `0.7`) and **`completion_threshold`** (default `0`) — the inputs `gradeIt()` uses to derive `success_status` and gate `completion_status`. Both get a chance to be overridden by LMS-declared values (`cmi.scaled_passing_score` / `cmi.completion_threshold`) during `start()` — see [Scoring & status](#scoring--status).
+- **`scaled_passing_score`** (default `0.7`) and **`completion_threshold`** (default `0`) — the inputs `gradeIt()` uses to derive `success_status` and gate `completion_status`. `completion_threshold` is overridden by an LMS-declared `cmi.completion_threshold` during `start()`; `scaled_passing_score` is NOT (except via a legacy >1 branch) — see [Scoring & status](#scoring--status) and [[Status-Scoring-and-Progress]] for the asymmetry.
 
 ---
 
@@ -476,7 +476,7 @@ scobot.gradeIt();                          // -> 'true'
 - **`completion_status`** — reads `cmi.progress_measure` from the CMI directly (falling back to the in-memory buffer only if the CMI hasn't been written yet, e.g. before any `setObjective` call), compares it against the effective `completion_threshold`, and sets `'completed'` or `'incomplete'`. Reading CMI first (rather than trusting the in-process buffer) matters on a *resumed* session where a new `SCOBot` instance never saw the prior session's `setObjective` calls — the persisted CMI value is the only authoritative source there.
 - **`success_status`** — compares the freshly-computed `scaled` against `scaled_passing_score` and sets `'passed'`/`'failed'`. Skipped (left alone) if `success_status` was already `'passed'`.
 
-`completion_threshold` honors an LMS-declared value: during `start()`, if `cmi.completion_threshold` is present and not `'false'`/`'-1'`, SCOBot writes it straight into the grading buffer `gradeIt()` reads — the course-authored default only applies when the LMS doesn't declare one. `scaled_passing_score` gets a similar look-up during `start()`, with an extra legacy conversion: if the LMS reports a value greater than `1` (a 0–100 scale some 1.2-era platforms use), SCOBot divides it down into a 0–1 decimal before use.
+`completion_threshold` honors an LMS-declared value: during `start()`, if `cmi.completion_threshold` is present and not `'false'`/`'-1'`, SCOBot writes it straight into the grading buffer `gradeIt()` reads — the course-authored default only applies when the LMS doesn't declare one. `scaled_passing_score` gets a look-up during `start()` too, but the result is asymmetric: only the legacy branch (LMS value greater than `1`, a 0–100 scale some 1.2-era platforms use, divided down to a 0–1 decimal) reaches the grading buffer. An ordinary ≤ 1 LMS-declared value lands in `settings`, which `gradeIt()` never reads — the constructor option effectively stands. Full detail on [[Status-Scoring-and-Progress]].
 
 ### `updateStatus(ending)`
 
