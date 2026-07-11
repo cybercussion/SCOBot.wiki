@@ -1,84 +1,87 @@
 ### SCOBot Integration with other Technologies
-It's important to note if you are using the full SCOBot package, it is locating the LMS Runtime.  All to often the rest of your page is in the process of loading, and in some cases if you don't wait for the 'load' event from SCOBot, you may end up in an out-of-order situation.  Do not begin to communicate with SCOBot until 'load is fired.  Typically, its recommended you do not initiate your content presentations until that occurs, or create some management to make sure it occurs.  This includes plugins, or other presentation technology like WebGL, Canvas etc ...
-The Asynchronous nature of loading assets and resources is fine, but in this case, your presentation is relying on a prepared connection to the LMS Runtime, just like it may rely on external data (JSON, XML, CSV or otherwise).
+If you're using the full SCOBot package, it has to locate the LMS Runtime first. The rest of your page is often still loading in parallel, and if you don't wait for SCOBot's `load` event, you can end up communicating out of order. Don't start your content presentation — including plugins or other presentation tech like WebGL or Canvas — until `load` fires, or build some management to guarantee it.
+
+Asynchronous loading of other assets (JSON, XML, CSV, etc.) is fine on its own, but your presentation is also relying on a prepared connection to the LMS Runtime, and that has to be respected the same way.
 
 ### Learning Curve
-Not all features and functionality of SCORM are apparent.  All to often this leads to proprietary decisions being made, and in turn making your content less portable.  Research what it is that needs to be built, and if SCORM fits your use case.  Just like you'd review any other technology, know that SCORM is entirely a string based communication model using JavaScript, and there are read/write, as well as character limits within the specification.
+Not all of SCORM's features are apparent, which often leads to proprietary decisions that make your content less portable. Research what needs to be built and whether SCORM fits the use case. SCORM is an entirely string-based communication model over JavaScript, with read/write and character limits baked into the spec — treat it like any other technology you'd evaluate before committing to.
 
 ### LMS Player vs SCO Player
-Typically when building several presentations you may want to chain them together to create a single SCO with many 'pages'.  Another approach is to build single pages out and let the LMS manage it.  This is an important distinction since the approach for presenting multiple pages within a SCO requires the use of AJAX, or a IFRAME/Frameset.  Since the Content API connects to the LMS Runtime, loading and unloading individual pages will cause you to have to keep invoking and locating this runtime API, and would require to you maintain when to exit and terminate.  Once the Runtime API is terminated, you cannot reconnect to it and start making requests again.
-A LMS Player is typically a navigation hierarchy (tree, or tabs/sub tabs).  It can also be something custom like accordion or dropdown boxes.  LMSs commonly launch SCOs in IFRAMEs or new windows, tabs or popup windows.  This is necessary since they are interactive standalone web pages.
-A SCO Player typically includes next, previous and other options much like a video player would.  The theme, layout and navigation is entirely custom and its support for mobile or other screen sizes rests entirely on the not only the SCO's support, but also the LMS which is commonly housing it.  The portability of the SCO is of great importance, as all necessary files need to either be fully qualified or apart of the package.
+When building several presentations, you can chain them into a single SCO with many "pages," or build single pages and let the LMS manage navigation between them. The distinction matters: presenting multiple pages within one SCO requires AJAX or an IFRAME/frameset. Since the Content API connects to the LMS Runtime, loading and unloading individual pages means repeatedly invoking and locating that runtime API, and you have to manage when to exit and terminate. Once the Runtime API is terminated, you cannot reconnect and resume making requests.
+
+An LMS Player is typically a navigation hierarchy (tree, or tabs/sub-tabs), though it can be custom — accordion, dropdown, etc. LMSs commonly launch SCOs in IFRAMEs, new windows, tabs, or popups, since SCOs are interactive standalone web pages.
+
+An SCO Player typically has next/previous controls like a video player. Theme, layout, and navigation are entirely custom, and mobile/screen-size support rests on both the SCO and the LMS hosting it. Portability matters a lot here — every file the SCO needs must be fully qualified or bundled in the package.
 
 ### HTTP, HTTPS, and Local
-Protocol-relative paths is where you opt to ship with a protocol free script or asset reference.  If you package up the QUnit tests and they all point to http and serve the SCO on a https connection any CDN or media server request will fail.  Switch the paths to "//" vs "http://" and now it will work for http and https.
-However, now locally this will fail because it's looking for file:// and these files aren't locally.
-Things to keep in mind.
+Protocol-relative paths let you ship a script or asset reference without hardcoding a protocol. If you package the QUnit tests pointing to `http://` and serve the SCO over HTTPS, any CDN or media-server request will fail. Switch the paths to `//` instead of `http://` and it works for both HTTP and HTTPS.
 
-### `<a href="#"`... triggers unload event
-Any HTML links possibly used by bootstrap buttons or other, may cause a '#' to get tacked on to your SCO.  This can often cause a false positive and may cause your SCO to terminate due to the unload event firing.
+Locally, though, that same `//` path will fail, because it resolves against `file://` and there's nothing there. Worth keeping in mind.
+
+### `<a href="#">`... triggers unload event
+Any HTML link — commonly a Bootstrap button or similar — that leaves a bare `#` in the URL can cause a false positive on the unload event and terminate your SCO.
+
 Workaround:
 ```javascript
 e.preventDefault(); // in button click function/event
 ```
 ### Flash course in a SCO data not saving
-The LMS had a HTTPS / SSL and it was reported on IE 8.  There are some documented issues with the cache header in this situation.  Common fix, is to correct the servers headers.  Documented link - [no-cache issue via HTTPS/SSL](http://helpx.adobe.com/flash-player/kb/flash-player-issues-secure-sockets.html#main_Data_Lloading_fails_when_using_a_no_cache_header_Pragma)
+Seen on an LMS running HTTPS/SSL, reported on IE8. There are documented issues with cache headers in this situation — the fix is to correct the server's headers. See [no-cache issue via HTTPS/SSL](http://helpx.adobe.com/flash-player/kb/flash-player-issues-secure-sockets.html#main_Data_Lloading_fails_when_using_a_no_cache_header_Pragma).
 
 ### Flash movie misbehaving in IE 11
-[ActiveX Filtering](http://ie.microsoft.com/testdrive/browser/activexfiltering/about.html) can prevent it working.  More on this [here](http://www.infoworld.com/article/2609519/microsoft-windows/ie11-leaves-flash-media-hanging-on-youtube--more-major-sites.html)
+[ActiveX Filtering](http://ie.microsoft.com/testdrive/browser/activexfiltering/about.html) can prevent it from working. More [here](http://www.infoworld.com/article/2609519/microsoft-windows/ie11-leaves-flash-media-hanging-on-youtube--more-major-sites.html).
 
 ### `<body>` events reliability bug
-It was spotted that certain legacy mozilla deployments were having issues with the JavaScript event 'on unload' firing on the body tag.  SCOBot shifts this to 'window' instead, but for IE 8 'document' is used for reliability.  This is now managed through SCOBotUtil.js, and is baked in if you use the full SCOBot package.  This is a fairly popular issue with other libraries.
+Certain legacy Mozilla deployments had trouble firing the `unload` event reliably on the `body` tag. SCOBot shifts this to `window` instead (`document` for IE8 reliability), managed through SCOBotUtil.js and baked in if you use the full SCOBot package. This is a fairly common issue across other libraries too.
 
 ### Strict Mode in JavaScript blocks `arguments.callee.caller`
-In order for some legacy LMS systems to attempt to research who/what is calling the SCORM API/API_1484_11, they make this reference.  With the compiled SCOBot packed or minified code this will fail.  Work around would be to download the source code, and remove the `"use strict";` statement from the function objects. See
-[Strict Mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions_and_function_scope/Strict_mode).
+Some legacy LMS systems try to identify who's calling the SCORM API/API_1484_11 by referencing `arguments.callee.caller`. With SCOBot's compiled/minified code, strict mode blocks this and it fails. Workaround: use the source build and remove the `"use strict";` statement from the function objects. See [Strict Mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions_and_function_scope/Strict_mode).
 
 ### SCORM 1.2 deployment not marked 'completed' on LMS
-SCORM 1.2 uses a single 'lesson_status' which comprises of 'passed, failed, completed, incomplete'.  Due to this, some LMS systems will not mark the SCO completed as a result if the last status was 'passed'.
+SCORM 1.2 rolls everything into a single `lesson_status`: passed, failed, completed, or incomplete. Some LMS systems won't mark the SCO completed if the last status recorded was "passed."
 
 ### Mime-types stressing server or service API's support
-Utilizing file types like JSON on a legacy system may pose an issue.  Because of this it's normally recommended you use '.js' vs '.json' to keep your compatibility/portability up.  You may even be using a RESTful API which speaks JSON and when you request the file it causes issues.  These area all issues that occur server-side so they may be more challenging to get fixed.
+Using JSON files can trip up legacy systems, so it's generally safer to serve `.js` over `.json` for portability. This can also bite you if you're calling a RESTful API that speaks JSON. These are server-side issues, so they're often harder to get fixed.
 
 ### LMS Exposes SCORM 1.2 and 2004 Simultaneously
-This has happened a few times on platforms and it makes it harder for your find API algorithm to locate the intended SCORM version.  Normally, a platform should only expose the API that in intends to conduct communication on normally based on how the content was packaged.  However, some shortcuts often get made and you may need to actualy force your SCO to only look for a specific version of SCORM.
+This happens on a few platforms and makes your find-API algorithm's job harder. Normally a platform should expose only the API it intends to use, based on how the content was packaged, but shortcuts get made — you may need to force your SCO to look for a specific SCORM version.
 
-Also noted are several platforms which added SCORM 2004 support by name only.  They created the API_1484_11, but whats underneath it all has the substance of SCORM 1.2.  You may suddenly find yourself unable to exit a SCO in 'normal' mode, terminate.  Only to return and it keeps loading your old attempt. You may even find other behaviors that differ from the specification.
+Some platforms have also added SCORM 2004 support in name only: they exposed `API_1484_11`, but the implementation underneath is still SCORM 1.2. You may find you can't exit a SCO in "normal" mode/terminate — it just returns and reloads your old attempt — or hit other behaviors that diverge from spec.
 
 ### SCORM Latency
-This commonly occurs on some platforms that have implemented a non-cached Student Attempt via the Runtime API.  The end result can commonly be an hour glass or beach ball spinning with no real reason why you can click on buttons or scroll.  This video dives a bit more into it at a high level.
+This shows up on platforms with a non-cached Student Attempt behind the Runtime API — commonly an hourglass or beachball with no obvious reason, since the student can still click buttons and scroll. This video covers it at a high level:
 
 [![SCORM Latency Presentation](https://i.ytimg.com/vi/NPcOh348jLQ/2.jpg)](https://www.youtube.com/embed/NPcOh348jLQ)
 
-Non-Cached essentially means every get/set is making a round trip to the server which is highly latent and can hurt the students user experience.  Your platform team may ask you to stop making so many calls to SCORM.  This is simply a sign they are almost being hit with a Denial Of Service attack on their server due to how they implemented the SCORM Runtime. 
+Non-cached means every get/set makes a round trip to the server, which is latent and hurts the student's experience. If your platform team asks you to make fewer SCORM calls, that's usually a sign they're nearly self-inflicting a denial-of-service on their own server because of how they implemented the Runtime.
 
-Aside from how the SCO->LMS->Server communicates, there is the fact that every time the SCO calls 'commit' the LMS is suppose to save the current student attempt.  You normally won't know how the LMS is doing this, but SCOBot has latency detection and you can request `scorm.checkLatency()` to get a average latency between commits. SCOverseer bookmarklet will also represent latency.  
+Beyond the SCO→LMS→server chain, every `commit` call is supposed to save the current student attempt on the LMS side — you usually won't see how the LMS does that, but SCOBot has latency detection: call `scorm.checkLatency()` to get the average latency between commits. The SCOverseer bookmarklet also surfaces latency.
 
 ### You can't get attempts (count) from the LMS or SCORM
-There was no exposed method of finding out how many times the content has been launched.  So people took extraordinary measures to try to support this use case.  But what is an attempt anyway?
-An attempt occurs from the time the SCO initializes in normal mode (vs. browse or review) until it Terminates with a exit type of "", "normal", "logout" or "timeout".  If it exists with "suspend" it is still the same attempt, resumed at a later time.
+There's no exposed method for finding out how many times content has been launched, which has led people to extraordinary measures to support this use case anyway — but what actually counts as an attempt?
 
-For SCORM 2004 it went as far as trying to create a global objective, which to most is considered a dark art.  It's a more difficult task trying into the Sequence & Navigation spec of SCORM 2004, and when you're attempting to move over a larger Table of Contents becomes a bit more problematic.
-There was also Shared State Persistence, which if supported by the LMS may be a place to track this.  But it was an add-on to SCORM and is a somewhat rare feature.
+An attempt runs from the SCO initializing in normal mode (as opposed to browse or review) until it terminates with exit type `""`, `"normal"`, `"logout"`, or `"timeout"`. Exiting with `"suspend"` is still the same attempt, resumed later.
 
-Cookies, Local Storage are all single machine based approaches.  If your student uses multiple computers, they won't be able to rely on it.
+For SCORM 2004, some have gone as far as building a global objective to track attempts — considered a dark art by most, since it means working into the Sequence & Navigation spec, which gets more painful with a larger table of contents. Shared State Persistence, where supported, is another possible place to track it, but it's a rare, optional add-on to SCORM.
 
-So within the content some have used the option of creating a retry button and not setting the exit type to "normal" until the student hits a "finish", "done" or certificate page.  This allows you to internally track and also score adjust the student based on the number of times they hit retry.  You'll lose the historical nature of the attempts the LMS was tracking, but you'll gain the use case you were seeking.
+Cookies and local storage are both single-machine approaches — no good if the student switches computers.
 
-This also leads us to another common issue...
+Some content instead uses a retry button and withholds `"normal"` exit type until the student hits a finish/done/certificate page. That lets you track attempts internally and adjust scoring based on retry count, at the cost of losing the LMS's own historical attempt tracking.
+
+Which leads to the next issue.
 
 ### Attempt can't end (or finish)
-There are platforms out there that do not offer the student the option to retry.  This is an unfortunate admin level activity that requires you to email, phone or beg your teacher to allow you another attempt.  Content can often be part of the problem, but it can also be part of the solution.  Many times while debugging content, it exits in 'suspend' mode.  But, the content didn't offer any ability to re-take the activity, quiz or exam.  There are reasons why allowing the student to keep retaking content is undesirable, but there are the occasional reasons it should be allowed.  Those may require the occasional pleading with your teacher. 
-If the content was authored in a way that its default exit type is "suspend" and you fail the attempt, you can no longer change your score or outcome.  You are stuck on the score review page, and the LMS looks at it as "in progress" with a 33% failing grade.  Some platforms went to the extent of putting a "done" button on the Table of Contents so you could signify you were finished.  Ultimately, you may need to evaluate the content to find out how you can set the exit type to 'normal' or '' on the final page, or allow the student to re-take the activity.
+Some platforms don't give the student a retry option — getting another attempt becomes an admin-level ask: email, phone, or begging the teacher. Content can be part of the problem here too. It's common to see content exit in "suspend" mode with no way to retake the activity, quiz, or exam. There are legitimate reasons to restrict retakes, and occasional reasons to allow them — that's a conversation with the teacher.
+
+If the content's default exit type is "suspend" and the student fails the attempt, they can get stuck on the score-review page with no way to change the outcome — the LMS treats it as "in progress" with, say, a 33% failing grade. Some platforms added a "done" button on the table of contents so students could explicitly signal completion. Ultimately, you may need to evaluate the content to set the exit type to "normal" or `""` on the final page, or let the student retake the activity.
 
 ### Rogue Objective
-Wider reports of a single empty objective being present when a Shareable Content Object first starts.  After looking into the issue its unclear why certain platforms do this.  It commonly goofs up the objective count and auto-score feature within the SCOBot API.  Currently, the only way to work around this issue is to review this with the Platform to find out if they can fix it.  Reviewing other options for detecting and ignoring the roque objective.
+A single empty objective sometimes shows up when a SCO first starts, on certain platforms, for reasons that remain unclear. It throws off objective counts and SCOBot's auto-score feature. Currently the only fix is reviewing it with the platform, or building in detection to ignore the rogue objective.
 
 ### Duplication of Assets
-SCORM's portability goals does not necessarily mean you have to keep replicating all your shared files from SCO to SCO.  The process of packaging your content means you have to come up with new publishing models to consider taking advantage of CDNs, or static content servers to host these files.  It is highly probable when dealing with JavaScript frameworks/libraries that each SCO would have this code nested in it.  This causes the student to have to keep downloading the same files over and over again.
-Another way to handle this would be to take advantage of the "common files" so they are all added to the imsmanifest.xml to allow all SCOs to access them.
-Obviously, you can't always rely on access to CDNs either due to network constraints or otherwise, but this is a good thing to consider when designing your publishing options.
+SCORM's portability goal doesn't mean every SCO needs its own copy of every shared file. Packaging content means finding publishing models that take advantage of CDNs or static content servers. When SCOs share a JavaScript framework or library, it's common for each one to bundle its own copy, forcing students to re-download the same files repeatedly. The alternative: register "common files" in imsmanifest.xml so all SCOs can access them. You can't always rely on CDN access due to network constraints, but it's worth considering when designing your publishing options.
 
 ### Third Party Content and Implementation
-Often content implementations use other SCORM libraries or frameworks, and each implementation is unique. Due to this, there are challenges troubleshooting what the content is communicating and when and how it choses to communicate it.  There have been implementations that specifically check for SCORM Error codes and if they don't receive the right error code, the content breaks.  This typically requires evaluation of the JavaScript and if you are unfamiliar with this, you'll often need assistance to debug and correct the issue.
-SCOBot has been used in conjunction with weak or limited designed SCORM implementations to mimic the original functionality, but expand the capabilities as well as support SCORM 1.2 and or SCORM 2004.  All without re-coding.  This assists in the conversion or converting SCORM 2004 to SCORM 1.2.  Converting from SCORM 1.2 to SCORM 2004 will typically require a converter since SCOBot speaks SCORM 2004, with rollback to 1.2 support.  When used in conjunction with the SCOBot Packager, this allows you to quickly make necessary edits/file replacements and bundle the content for the desired delivery version.
+Content built on other SCORM libraries or frameworks is often unique in how and when it communicates, which complicates troubleshooting. Some implementations check for specific SCORM error codes and break if they don't get the exact one expected — that typically means digging into the content's JavaScript, and you may need help if you're unfamiliar with it.
+
+SCOBot has been used alongside weak or limited SCORM implementations to mimic their original functionality while adding SCORM 1.2 and/or 2004 support, without recoding the content. This helps with converting SCORM 2004 down to 1.2. Converting 1.2 up to 2004 typically still needs a converter, since SCOBot speaks 2004 natively with rollback support to 1.2. Combined with the SCOBot Packager, this lets you quickly make edits or file replacements and bundle content for whichever delivery version you need.

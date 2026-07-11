@@ -1,76 +1,74 @@
-This will give you a general overview of what a SCORM CAM can accomplish. _Note: You may also hear this called a "PIF" a Package Interchange File._  Though its not necessarily meant to be manually created, you can do this with some basic tools.
-* A zipping tool (commonly built into the operating system).  Tip: Some LMS's are lets say temperamental about the format of the zip.  Hidden files like .DS_Store, .svn, .git etc.. can some times cause the package to invalidate.  I have a SCOZipper tool for OS X (Mac) linked back on the Wiki Home page.
-* A text editor like notepad, text edit, or something more advanced like Ultraedit, Oxygen, or Aptana Studio for editing the XML manifest.
+This gives a general overview of what a SCORM CAM can accomplish. _Note: you may also hear this called a "PIF," a Package Interchange File._ It's not necessarily meant to be manually created, but you can do this with some basic tools:
+* A zipping tool (commonly built into the OS). Tip: some LMSs are temperamental about zip format — hidden files like `.DS_Store`, `.svn`, `.git`, etc. can invalidate the package. I have a SCOZipper tool for OS X (Mac) linked on the Wiki Home page.
+* A text editor — Notepad, TextEdit, or something more advanced like UltraEdit, Oxygen, or Aptana Studio for editing the XML manifest.
 
-A CAM is the mechanism of delivering a content package to a Learning Management Server that supports SCORM 2004.  It uses a manifest of information about that package called an imsmanifest.xml.  These include the sequence and navigation describing the organization of your content, resources they use, along with optional parameters to help better control the behaviors of your content.
+A CAM is the mechanism for delivering a content package to an LMS that supports SCORM 2004. It uses a manifest, `imsmanifest.xml`, describing the package: the sequence and navigation of your content's organization, the resources it uses, and optional parameters to control content behavior.
 
 ![CAM Directory](https://cybercussion.com/css/img/CAMDirectory.png "CAM Directory")
 
-Along with the manifest, are all the schemas that validate the markup and metadata.  These are required to be found in the root of your package.  It would have been nice if they were in there own folder, but unfortunately the result ends up looking like what you see.
+Alongside the manifest are all the schemas that validate the markup and metadata, required to sit in the root of your package. It would've been nice if they lived in their own folder, but that's not how it works — the root ends up looking cluttered.
 
-This entire package needs to be self-contained.  Do not zip the parent folder that houses these files.  If you do, the package may fail to import due to the LMS being unable to locate the imsmanifest.xml in a sub folder of your package.
+The package needs to be self-contained. Don't zip the parent folder that houses these files — if you do, the LMS may fail to import it because it can't find `imsmanifest.xml` inside a subfolder of your package.
 
-You will notice a folder called “content”.  This is the only folder in that entire package that I placed in this directory.  It contains the Shareable Content Object(s) I plan to bundle with this package.  You can place the files directly in the root of the package, but for organizational purposes I recommend you place the content in a folder that makes sense so you don’t cross-contaminate with all the files required by the CAM.  So to recap – all the other files in this package are required by the CAM to ensure a successful and compatible import.
+You'll notice a folder called "content." This is the only folder I place directly in the package root — it holds the Shareable Content Object(s) being bundled. You can place files directly in the package root instead, but for organization I recommend a dedicated content folder so it doesn't cross-contaminate with the files the CAM itself requires. To recap: everything else in the package exists to make the import succeed.
 
 ## Designing your delivery
-The scope of a manifest is suppose to be something that can stand on its own or apart of a course, or convey many courses.  Problem is, there are issues with trying to actually push a very large CAM. The specification has been stated that there was no consensus on how to push a huge course because of the methods repositories use to store content.  Essentially, we also have a problem because we need to use either FTP or HTTP to transfer these large packages.  But, do you even need to bundle your content into a CAM/PIF? The imsmanifest.xml leaves you the ability to point back to a fully qualified URL which could be where you host the content, like a content repository.  Course, if you have security wrapped around that, you'll have some other hurdles to get around.
- 
+A manifest's scope is meant to stand on its own, be part of a course, or convey many courses. The spec doesn't offer consensus on how to push a very large CAM, largely because repositories vary in how they store content, and you're stuck moving large packages over FTP or HTTP either way. But you don't necessarily need to bundle content into a CAM/PIF at all — `imsmanifest.xml` can point to a fully qualified URL, like a content repository you host separately. If that repository has security wrapped around it, that's its own set of hurdles.
+
 ## Manifest: imsmanifest.xml
-This file has a series of mandatory and optional contents.  This depends greatly on how simple or complex your package is.  Think of it as structured inventory or something that allows you to define a table of contents.  XML like HTML is a tag based system to convey structure.  You’re required to open “tag” and close “tag” like ``` <tag identifier=”001”></tag> ```.  There are Attributes in tags, which are also called nodes or elements.  If you don’t close a tag or quotes or typo tag names, the result will be an invalid markup which will fail to import.  You can use advanced tools I listed above to keep this from happening.  You can also launch the XML in Internet Explorer, FireFox, Chrome, or Safari to see if it loads properly if you don’t use these tools.
+This file has mandatory and optional contents depending on how simple or complex your package is. Think of it as a structured inventory, or a table of contents. XML, like HTML, is tag-based: you open and close tags like `<tag identifier="001"></tag>`, with attributes (also called nodes or elements) inside them. An unclosed tag, mismatched quotes, or a typo in a tag name produces invalid markup that will fail to import — the tools above help avoid that, or you can open the XML directly in a browser (IE, Firefox, Chrome, Safari) to confirm it loads.
 
 ## Mandatory parameters with some optional values to consider:
-Note: Please open the imsmanifest.xml to review the XML Formatting.  I will use bullet points here to keep from trying to write markup in my document.
+Note: open `imsmanifest.xml` itself to see the actual XML formatting — this list keeps things to bullet points rather than embedding markup in prose.
 * **Manifest**
-    * **Identifier** – This identifies the manifest and is unique within the manifest.  I’ve often been asked if it has to be globally unique, and based on everything I’ve read, its only unique within the manifest itself.  Identifiers are normally handed out by systems so if your doing this by hand, take care in making sure you don’t duplicate any identifiers in your entire package.  Identifiers do not contain spaces.
-    * **Version** – You can increment your version as you release the CAM to distinguish between manifests with the same identifier.  Think of this like software releases ..1.0, 1.1, 2.0 etc… This has a max character value of 20.
+    * **Identifier** – Identifies the manifest; unique only within the manifest itself, not globally (a common question). Identifiers are normally handed out by authoring systems, so if you're doing this by hand, take care not to duplicate any across the package. No spaces allowed.
+    * **Version** – Increment as you release the CAM to distinguish between manifests sharing an identifier — think software release numbers (1.0, 1.1, 2.0…). Max 20 characters.
     * **Metadata**
-        * **Schema** – “ADL SCORM” : This will rarely change.
-        * **SchemaVersion** – “2004 3rd Edition” : This will rarely change, unless you plan to publish in 4th edition.  This depends greatly on the LMS Support for SCORM Editions.
+        * **Schema** – "ADL SCORM": rarely changes.
+        * **SchemaVersion** – "2004 3rd Edition": rarely changes unless you're publishing in 4th edition, which depends on the LMS's SCORM edition support.
     * **Organizations**
-        * **Default** – Points to your default organization identifier
+        * **Default** – Points to your default organization identifier.
         * **Organization**
-            * **Identifier** – Unique ID within the manifest.  When manualy doing this, I typically follow a ORG-000, ORG-001 type naming convention so its more easily read.  ORG = organization.
-            * **Adlseq:objectiveGHlobalToSystem** (optional) : defaults to true
-            * **Title** – This is a 200 character limit value for the title of this tier in your organization.  
-                * **Item** – This element can be nested and many levels.  This is typically based on the structure of your TOC (table of contents) and can appear within your structure 0 or more times.  Essentially – if you have 1 or many SCO’s at this level, you could add them here.
-                    * **Identifier** – You could use your own internal SCO ID for this level, or something like ACT-000, ACT-001 etc … 
-                    * **Identifierref** – This will point to the resource identifier for this item (SCO).
-                    * **Isvisible** (optional) defaults to true, you could hide it from the structure by setting it to false.
-                    * **Parameters** (optional) “?name=value&#038;state=WA” -  format to push parameters into the launching file of the SCO, limit 1000.  Passed a theme, grade or other values into the content this way to extend the behavior of a SCO to look or function different when desired. “&#038;” is an entity used as a ampersand.  If just a “&” was used, it would break the XML Markup.
-                    * **Structure** (optional) : defaults to hierarchical, limit 200
-                    * **Adlseq:objectiveGlobalToSystem** (optional) : defaults to true
-                    * **Title** – This is a 200 character limit value for the title of your SCO.
-                    * _Advanced optional values at this level also include the ability to specify Launch Data, set a completion threshold, scaled passing score, time limit, time limit action and attempt limit.  I will make note of these later in another section._
+            * **Identifier** – Unique ID within the manifest. When doing this by hand, I typically follow an `ORG-000`, `ORG-001` convention for readability.
+            * **Adlseq:objectiveGlobalToSystem** (optional) – Defaults to true.
+            * **Title** – 200-character limit for this tier's title.
+                * **Item** – Can nest many levels, typically mirroring your table-of-contents structure; appears 0 or more times. If you have one or more SCOs at this level, add them here.
+                    * **Identifier** – Your own internal SCO ID, e.g. `ACT-000`, `ACT-001`.
+                    * **Identifierref** – Points to the resource identifier for this item (SCO).
+                    * **Isvisible** (optional) – Defaults to true; set false to hide it from the structure.
+                    * **Parameters** (optional) – `?name=value&#038;state=WA` format, pushed into the SCO's launching file, 1000-character limit. Use it to pass a theme, grade, or other values that change the SCO's look or behavior. `&#038;` is the entity for an ampersand — a raw `&` breaks the XML markup.
+                    * **Structure** (optional) – Defaults to hierarchical, 200-character limit.
+                    * **Adlseq:objectiveGlobalToSystem** (optional) – Defaults to true.
+                    * **Title** – 200-character limit for the SCO's title.
+                    * _Advanced optional values at this level also include Launch Data, completion threshold, scaled passing score, time limit, time limit action, and attempt limit — covered later._
     * **Resources**
         * **Resource**
-            * **Identifier** – Unique ID.  I typically use RES-000, RES-001 etc …
-            * **Type** – webcontent (I haven’t found another setting for this)
-            * **Adlcp:scormType** – sco (or asset if your setting up shared dependancies *See comment below about shared assets)
-            * **Xml:base** – (Optional) but this allows you to specify your folder like “content/QUnit_Tests/” so you don’t have to keep re-entering it per file below.  Keep in mind all these could be stored on a media server so this could be a fully qualified URL to that media server which means you wouldn’t have to include the SCO’s in your CAM package.  Just the imsmanifest.xml. (food for thought)
-            * **Href** – typically index.html, player.html or whatever your launching file is for the SCO.
-            * **Dependency** – element (optional)
-            * **Identifierref** – “common_files” or the name of your shared asset resource
-            * **File** – element x (number of files used by SCO)
-            * **Href** – index.html
+            * **Identifier** – Unique ID. I typically use `RES-000`, `RES-001`, etc.
+            * **Type** – `webcontent` (I haven't found another setting used for this).
+            * **Adlcp:scormType** – `sco`, or `asset` for shared dependencies (see Shared Assets below).
+            * **Xml:base** (optional) – Specify a folder, e.g. `content/QUnit_Tests/`, so you don't re-enter it per file below. This could even be a fully qualified URL to a media server, meaning the SCOs themselves don't have to ship inside your CAM package — just the `imsmanifest.xml` (food for thought).
+            * **Href** – Typically `index.html`, `player.html`, or whatever your launching file is.
+            * **Dependency** (optional element)
+            * **Identifierref** – `common_files` or the name of your shared asset resource.
+            * **File** (one element per file used by the SCO)
+            * **Href** – `index.html`
 
 ## Shared Assets/Resources
-This typically would be managed by a system, but you can do this manually.
-You may have a case where several SCO’s are using the same core files like Cascading Style Sheets (CSS), JavaScript (JS) or even Hyper Text Markup Language (HTML).  They may even share audio files, images, video’s or beyond.
-This commonly saves the end-user bandwidth by allowing each SCO to pull from an asset pool you include with your CAM Package.  This can save file size on your CAM Package to boot.  The following has to be accomplished to take advantage of this –
+Typically managed by a system, but doable by hand. You may have several SCOs sharing core files — CSS, JS, HTML — or audio, images, video. This saves the student bandwidth by letting each SCO pull from a shared asset pool included with the CAM package, and shrinks the package's overall file size. To take advantage of it:
 
-* Evaluate shared files between all SCO’s in your package
-* Adjust index/player.html file paths to go back a directory to locate their assets from the shared location since they will no longer be relative to the launching file.  This is accomplished by doing a “../” to go backwards in a directory tree.  Example: ```html <script src=”js/jquery-1.8.3.min.js”> ``` now becomes ```html <script src=”../shared/js/jquery-1.8.3.min.js”> ```
-* Consider making sweeping changes to the design of your SCO(s) by including a base path or domain variable to add to all your file paths.  This could even come from launch parameters (above).  Or hard code it.  It all depends on your needs.
-* Consider at an Authoring level, designating a shared/common asset vs. one that is local.  Possibly even having to promote a file to ‘shared’ and adjusting it for all SCO’s that used it by CAM package.
+* Evaluate which files are shared between all SCOs in your package.
+* Adjust the `index`/`player.html` file paths to go back a directory, since assets are no longer relative to the launching file — use `../` to walk up the tree. Example: `<script src="js/jquery-1.8.3.min.js">` becomes `<script src="../shared/js/jquery-1.8.3.min.js">`.
+* Consider a base-path or domain variable added to all your file paths — from launch parameters (above) or hardcoded — for sweeping design changes later.
+* Consider designating shared vs. local assets at the authoring level, including a workflow for promoting a file to "shared" and updating every SCO in the CAM package that used it.
 
 ## Advanced Optional Values
-Every item within the manifest can have a series of parameters added to increase your control over how they behave.
+Every item in the manifest can carry a series of parameters to increase control over its behavior.
 
-1. **Launch Data** – they called this “adlcp:dataFromLMS” within the manifest.  This allows you to pass in (much like parameters) a name=value pairs considered Query String.  You can use this to change the behavior of the SCO as long as the SCO is hooked to actually read the values your making available.  You will need to get with your SCO Developer(s) to document what these parameters are.
-1. **Completion Threshold** – You can specify in a decimal / percentage form (0-1) on how much content the student needs to view to be considered “complete”.  Example: you set it to 0.9 so the student will either need to complete 90% of there objectives or view 90% of the pages depending on how the SCO is tooled to be “completed”.  Beware: this allows the LMS to manage completion of your SCO's cmi.progress_measure value.
-1. **Scaled Passing Score** – You can specify in a decimal / percentage from (0 – 1) how the student has to do to “pass”.  Example: you specify 0.6 so the student will need to score 60% or higher to be considered “passed”.
-1. **Limit Conditions** – You can specify how many times the student can view the SCO by setting an “attemptLimit”.  This attempt limit is managed by the LMS.  Also you can set an “attemptAbsoluteDurationLimit” in the PTHMS time format for how long the student has to complete the SCO.  This is managed by the SCO.  So you will need to verify that the LMS supports the attempt limit parameter, and that the SCO your attempting to place a time limit on, actually has the timer implemented.  Else, these may just be suggestions.
-1. **Flow Control** - You can specify whether or not the SCO is allowed to auto-advance to the next SCO, and or if you want to limit there movement forward only or even their ability to choose.
+1. **Launch Data** – Called `adlcp:dataFromLMS` in the manifest. This passes name=value pairs, formatted as a query string, into the SCO — usable as long as the SCO is built to read the values. Document these parameters with your SCO developer(s).
+1. **Completion Threshold** – A decimal/percentage (0–1) for how much content the student needs to view to be "complete." Example: set 0.9 and the student needs to complete 90% of their objectives or view 90% of the pages, depending on how the SCO defines "complete." Beware: setting this lets the LMS manage completion via the SCO's `cmi.progress_measure`.
+1. **Scaled Passing Score** – A decimal/percentage (0–1) for how well the student needs to do to "pass." Example: set 0.6 and the student needs 60% or higher.
+1. **Limit Conditions** – `attemptLimit` caps how many times the student can view the SCO, managed by the LMS. `attemptAbsoluteDurationLimit`, in PTHMS time format, caps how long the student has to complete the SCO, managed by the SCO. Verify the LMS actually supports the attempt-limit parameter, and that the SCO has a timer implemented — otherwise these are just suggestions.
+1. **Flow Control** – Specify whether the SCO can auto-advance to the next SCO, and/or restrict the student's movement to forward-only or limit their ability to choose.
 
 ### Examples
 [Sequence & Navigation: Prerequisite Example with status and scoring](https://gist.github.com/cybercussion/11192402)

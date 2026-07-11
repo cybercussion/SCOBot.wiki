@@ -19,8 +19,10 @@ Plus the load-bearing detail work underneath all four:
 
 
 ## SCORM Runtime API vs Content API
-Anyone new to SCORM should be aware that the Runtime API provided by the LMS will enforce the SCORM Specification.  This is completely separate from what the content uses to communicate with the Runtime API.
-This project includes a very light weight local mimic of that runtime that IS NOT the actual Runtime API.  This creates a JSON Object which includes the CMI, and ADL namespaces.  Please keep in mind you cannot really use the ADL Sequence and Navigation feature locally in a single SCO.  This feature typically would require a Table of Contents or other hierarchical structure for a Course, Lesson, Unit, Topic, Chapter, Module etc ...
-Developers have used this to store data, and write it to `localStorage` or route it to a endpoint.  There are many options here in a non-LMS scenario, but its important to note this project does not include any further libraries for those options.  It does however expose event triggers you can listen to, and handle on your own without having to edit SCOBot.
+If you're new to SCORM: the Runtime API provided by the LMS enforces the SCORM specification, and that's completely separate from what the content uses to talk to it.
 
-A full SCORM Runtime API for SCORM 1.2 and SCORM 2004 is provided at https://scobot.cybercussion.com.  This includes a sample Lesson Viewer, and other tips parsing imsmanifest files and integrating it into your portal.
+This project includes a lightweight local mimic of that runtime — it is **not** the actual Runtime API. It builds a JSON object with the CMI and ADL namespaces, but you can't meaningfully exercise ADL Sequence and Navigation locally in a single SCO — that feature needs a table of contents or other hierarchical structure (Course, Lesson, Unit, Topic, Chapter, Module, etc.) to mean anything.
+
+Developers have used this mock to store data, writing it to `localStorage` or routing it to an endpoint. There are plenty of options for a non-LMS scenario, but this project doesn't bundle further libraries for them — it does expose event triggers you can listen to and handle on your own without editing SCOBot itself.
+
+A full SCORM Runtime API for SCORM 1.2 and 2004 is provided at https://scobot.cybercussion.com, including a sample Lesson Viewer and tips on parsing imsmanifest files and integrating it into your portal.
