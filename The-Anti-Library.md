@@ -17,6 +17,8 @@ Specially with mobile devices and low bandwidth situations you'd want to maximiz
 Couple solutions to lighten the load and take advantage of the users caching ability would be to point all your content to CDN's or a central media server.  You gain a dependency on that domain/server being available, but it beats pushing the same file into all your SCO's.  Sites like Cloudflare.com are great examples of free ways to host or work with already hosted scripts like http://cdnjs.com.
 
 ## Example
+> **Naming coincidence:** this example defines its own `initSCO()`, `exitSCO()` and `findAPI()` functions from scratch. This page predates SCOBot 5.x, and those names now happen to match *real* methods on the `SCOBot`/`SCOBotBase` classes (`initSCO()`, `exitSCO()`, and an internal `findAPI()`). They are not the same code — this is a hand-rolled, jQuery-era mini-library written to illustrate what a bare-metal SCORM integration looks like without any library at all, not a preview of SCOBot's own implementation. If you're looking for the real 5.x methods, see [[SCORM-SCOBot-Documentation]] and [[Lifecycle-and-Sessions]].
+
 Please note the following example is void of error management, and mostly assumes a connection.  That could be tacked on, but for now its going to try to connect to the API_1484_11 (LMS) and then initialize.  On exit, it will set the exit type, completion, success, score scaled, commit and terminate.
 ``` javascript
 var API {

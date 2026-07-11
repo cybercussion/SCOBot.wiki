@@ -23,19 +23,27 @@ Where you place this in your imsmanifest.xml and organization structure matters.
 In order to jump around 'choice', the SCO needs to make some requests.  And in order for that to happen beyond 'continue' and 'previous', this requires the page to effectively know about its other identifiers in the CAM package.  You can get around this by pushing in these values in launch data so its not something you have to manually code change if you re-ordered the pages in the XML.  But this means the development of these pages needs to support reading in launch data and or launch parameters to pull out behavior.
 
 ```javascript
-var canContinue = SB.getvalue('adl.nav.request_valid.choice.{target=PAGE-D}');
+var canContinue = scobot.getvalue('adl.nav.request_valid.choice.{target=PAGE-D}');
 if (canContinue === 'true') {
-    SB.setvalue('adl.nav.request', '{target=PAGE-D}choice'); // On Terminate LMS will auto advance
+    scobot.setvalue('adl.nav.request', '{target=PAGE-D}choice'); // On Terminate LMS will auto advance
 } else {
     // Failover
-    canContinue = SB.getvalue('adl.nav.request_valid.continue');
+    canContinue = scobot.getvalue('adl.nav.request_valid.continue');
     if(canContinue === 'true') {
-        SB.setvalue('adl.nav.request', 'continue');
+        scobot.setvalue('adl.nav.request', 'continue');
     } else {
         // choice must be 'false' or someone missed control mode on a tier in the XML
     }
 }
 ```
-When the SCO terminates the LMS will take this request and auto launch the next SCO in line. This can be handy even on multi-page SCO's when you want to naturally progress the student thru a lesson or unit/chapter without leaving them to push the next button. 
+When the SCO terminates the LMS will take this request and auto launch the next SCO in line. This can be handy even on multi-page SCO's when you want to naturally progress the student thru a lesson or unit/chapter without leaving them to push the next button.
+
+## 5.2.1 note: `sequencing.nav.request` does this for you on exit
+Verified against source (`src/core/SCOBot.js`, `finish()`): the `scoBotDefaults` block carries a `sequencing: { nav: { request: '_none_' } }` option, and `finish()` checks it — if `settings.sequencing.nav.request !== '_none_'`, it calls `setvalue('adl.nav.request', ...)` for you as part of the normal exit sequence, before it sets `cmi.exit` and terminates. So instead of (or in addition to) calling `setvalue('adl.nav.request', ...)` directly like the snippet above, you can set the pending request once you know it (e.g. after the choice/continue check) and let the library fire it on exit:
+```javascript
+scobot.settings.sequencing.nav.request = '{target=PAGE-D}choice';
+// ... later, on unload/finish, SCOBot writes adl.nav.request for you.
+```
+Either approach is valid — `setvalue('adl.nav.request', ...)` still works exactly like any other CMI element write. This just saves you from having to remember to set it yourself in every exit path. See [[SCORM-SCOBot-Documentation]] for the full config reference.
 
 Sample Package: [One Page Progression.zip](http://bit.ly/2Bu9iLs)

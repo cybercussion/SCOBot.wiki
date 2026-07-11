@@ -4,20 +4,38 @@ I typically advocate using the Inspector/FireBug/Console to review trace message
 Sometimes you don't have debug enabled.  In those situations I recommend using my [SCOverseer](https://cybercussion.com/bookmarklets/SCORM) Bookmarklet.  This was coded to work with SCORM 1.2, 2004 and AICC.
 I had to make it work from the top down, and the bottom up on a LMS Platform.  SCO's are normally loaded within IFRAMEs, new Windows, new Tabs or nested neck deep in (cough) frame sets.  So if you run into a issue using this bookmarklet [make contact](https://cybercussion.com/scobot).
 
-When using SCOBot with debug set to true, you'll see trace messages in the console.
+When using SCOBot with `debug: true` set on construction, you'll see trace messages in the console. Every log line is prefixed with a single shared `settings.prefix` value, which defaults to `'SCOBotBase'` — it is **not** automatically changed to `'SCOBot'` for the Content API layer's own messages, so a stock instance's logs read `SCOBotBase: ...` across the board, connector and Content API layer alike. If you want `SCOBot: ...` lines instead (the way the reference player does it), pass `prefix: 'SCOBot'` explicitly in your options — that relabels every line, not just some of them, since both layers read the same `settings.prefix`. See [[Utility-Methods]] for the full `debug`/`prefix` picture.
+
+First run (`cmi.entry` is `ab-initio`, `cmi.mode` is `normal`) looks like this with the default prefix:
 
 ```
-SCOBotBase: Initialize Called. 
-   version: 4.0.7
-   modified: 03/11/2015 16:25PM
-
-SCOBot: SCO Loaded from window.onload true
-SCOBot: I am starting...
-SCOBot: Launch Data:
-SCOBot: First time running this SCO based on LMS entry value.
+SCOBotBase: Initialize Called.
+SCOBotBase: SCO is initialized.
+SCOBotBase: SCO Loaded. Connected: true
+SCOBotBase: Starting...
 ```
 
-This lets you know SCOBot has started.  Your version and date should appear letting you know which one your using.  First run you'll see something like the above.  If its the second, third or beyond time the student has come back to a SCO and you 'suspend' on exit, they will be in 'resume' entry when they return.
+Returning to a SCO you previously `suspend()`'d (entry is `resume`, or blank) or one launched in `review` mode adds a resume step where SCOBot restores suspend data:
+
+```
+SCOBotBase: Initialize Called.
+SCOBotBase: SCO is initialized.
+SCOBotBase: SCO Loaded. Connected: true
+SCOBotBase: Starting...
+SCOBotBase: Resuming...
+```
+
+This lets you know SCOBot has started and whether it's treating this as a fresh attempt or a resume. If its the second, third or beyond time the student has come back to a SCO and you 'suspend' on exit, they will be in 'resume' entry when they return.
+
+## Calling `debug()` yourself
+
+`debug(msg, lvl)` isn't just an internal implementation detail — it's a public method on the instance, so your own code can write to the same trace stream SCOBot uses, gated by the same `settings.debug` switch:
+
+```javascript
+scobot.debug('Reached page 3 of the module', 3);
+```
+
+`lvl` picks the console method: `1` → `console.error`, `2` → `console.warn`, `3` → `console.info`, `4` (or anything else) → `console.log`. If `settings.debug` is `false`, the call is a silent no-op — yours and SCOBot's internal calls alike.
 
 ## Launch Data
 
@@ -36,18 +54,18 @@ When the student first enters the SCO `cmi.entry` should be 'ab-initio'.  And if
 SCOBot bakes in suspend, finish and timeout.  These would be triggered uniquely based on the defaults.
 
 ```
-SCOBot: SCO is being unloaded, forcing exit ...
+SCOBotBase: Unloading/Exiting...
 ```
 
-This is a sign the browser is exiting.  Or a popupwindow or tab.  In single page apps, it may be a sign the IFRAME is unloading.  What will follow after, is SCOBot going thru its spin down process.
+This is a sign the browser is exiting.  Or a popupwindow or tab.  In single page apps, it may be a sign the IFRAME is unloading.  What will follow after, is SCOBot going thru its spin down process (verified against `exitSCO()`/`finish()`/`suspend()`/`timeout()`/`terminate()` in the 5.2.1 source):
 
-1. log the type of exit
-1. set the exit type
-1. begin the termination process
-1. log the completion and success status
-1. commit the students data (save to the LMS)
-1. log "Terminated"
-1. log "SCOBot is done unloading"
+1. log "Unloading/Exiting..." and fire the `unload` event
+2. route by `exit_type` (`'finish'`, `'suspend'`, or `'timeout'` — an unrecognized or unset value defaults to `suspend`, the safe choice)
+3. set `cmi.exit` accordingly (`'normal'` for finish, `'suspend'` for suspend, `'time-out'` for timeout), and for `finish` only, write the pending `adl.nav.request` first if `sequencing.nav.request` is configured (see [[Single-Pages-Managed-by-LMS-Navigation]])
+4. update completion/success status and score (`finish` and `timeout` call this; `suspend` deliberately skips it so the attempt stays open to resume)
+5. commit the student's data — sets `cmi.session_time`, then calls `LMSCommit`/`Commit`
+6. call `LMSFinish`/`Terminate`, log "Terminated.", and fire the `terminated` event
+7. the connection closes — `isConnectionActive()` now returns `false`
 
 Any thing that has to get done, has to occur prior to this getting called.  Commit will save what ever has changed to the student attempt and once Terminate has finished that is **the end** of the communication with the SCORM Runtime.
 
